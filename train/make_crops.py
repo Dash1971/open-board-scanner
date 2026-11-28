@@ -36,7 +36,7 @@ def set_names() -> list[str]:
 
 
 def _make_shard(job: tuple) -> tuple[int, float]:
-    seed, start, count, crops, holdout, out, only, kinds = job
+    seed, start, count, crops, holdout, out, only, kinds, marks = job
     images_path = Path(out) / f"images-{start:07d}.npy"
     labels_path = Path(out) / f"labels-{start:07d}.npz"
     if labels_path.exists():
@@ -55,7 +55,7 @@ def _make_shard(job: tuple) -> tuple[int, float]:
     for offset in range(count):
         index = start + offset
         scene = kinds[int(np.random.default_rng([seed, index, 99]).integers(len(kinds)))] if kinds else None
-        sample = generate(seed, index, kind=scene, long_side=640, board_fraction=(0.55, 0.92), piece_sets=allowed)
+        sample = generate(seed, index, kind=scene, long_side=640, board_fraction=(0.55, 0.92), piece_sets=allowed, marks=marks)
         for crop in range(crops):
             row = offset * crops + crop
             rng = np.random.default_rng([seed, index, 1 + crop])
@@ -88,6 +88,7 @@ def main() -> None:
     parser.add_argument("--holdout", action="store_true", help="exclude the held-out piece sets")
     parser.add_argument("--sets", help="comma-separated piece sets to draw from; 'open' means every set that allows commercial use")
     parser.add_argument("--kinds", help="comma-separated kinds of scene to draw from (default: the generator's own mix)")
+    parser.add_argument("--marks", type=float, default=0.0, help="share of book and e-book diagrams drawn with a teacher's marks (dots, crosses, arrows, faded pieces)")
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
@@ -100,7 +101,7 @@ def main() -> None:
             raise SystemExit(f"unknown piece sets: {sorted(unknown)}")
     kinds = tuple(args.kinds.split(",")) if args.kinds else None
     jobs = [
-        (args.seed, start, min(args.shard, args.start + args.count - start), args.crops, args.holdout, args.out, only, kinds)
+        (args.seed, start, min(args.shard, args.start + args.count - start), args.crops, args.holdout, args.out, only, kinds, args.marks)
         for start in range(args.start, args.start + args.count, args.shard)
     ]
     began = time.time()

@@ -361,6 +361,84 @@ def render_book_board(
     return BoardImage(image, _playing_area_corners(m, n), meta)
 
 
+def add_teaching_marks(rng: np.random.Generator, board: BoardImage, style: BookStyle, visual: list[str]) -> list[str]:
+    """Draw what a teacher adds to a diagram; returns the kinds of mark drawn.
+
+    Dots and crosses on squares a piece may move to, arrows, lines along a
+    rank, file or diagonal, numbers and letters, shaded or ringed squares,
+    and pieces drawn faintly where one stood or will stand. None of them is a
+    piece, so the labels stay as they were.
+    """
+    sq, m = style.sq, style.margin
+    n = 8 * sq
+    area = board.image[m : m + n, m : m + n]
+    empty = [i for i, symbol in enumerate(visual) if not symbol]
+    colour = style.ink if rng.random() < 0.75 else np.asarray(ARROW_COLOURS[int(rng.integers(len(ARROW_COLOURS)))], np.float32)
+    centre = lambda index: (int((index % 8 + 0.5) * sq), int((index // 8 + 0.5) * sq))  # noqa: E731
+    some = lambda pool, most: [int(i) for i in rng.choice(pool, size=min(len(pool), int(rng.integers(1, most + 1))), replace=False)]  # noqa: E731
+    mask = np.zeros((n, n), np.uint8)
+    thin = max(1, int(round(sq * rng.uniform(0.03, 0.08))))
+    wanted = [str(kind) for kind in rng.choice(["dots", "crosses", "arrows", "lines", "text", "shade", "rings", "ghosts"], size=int(rng.integers(1, 4)), replace=False)]
+    drawn = []
+    for kind in wanted:
+        if kind in ("dots", "crosses", "text", "ghosts") and not empty:
+            continue
+        drawn.append(kind)
+        if kind == "dots":
+            radius, hollow = max(1, int(round(sq * rng.uniform(0.06, 0.2)))), rng.random() < 0.25
+            for index in some(empty, 14):
+                cv2.circle(mask, centre(index), radius, 255, thin if hollow else -1, cv2.LINE_AA)
+        elif kind == "crosses":
+            reach, star = int(sq * rng.uniform(0.15, 0.36)), rng.random() < 0.25
+            for index in some(empty, 8):
+                x, y = centre(index)
+                cv2.line(mask, (x - reach, y - reach), (x + reach, y + reach), 255, thin, cv2.LINE_AA)
+                cv2.line(mask, (x - reach, y + reach), (x + reach, y - reach), 255, thin, cv2.LINE_AA)
+                if star:
+                    cv2.line(mask, (x - reach, y), (x + reach, y), 255, thin, cv2.LINE_AA)
+                    cv2.line(mask, (x, y - reach), (x, y + reach), 255, thin, cv2.LINE_AA)
+        elif kind == "arrows":
+            for _ in range(int(rng.integers(1, 5))):
+                a, b = (int(i) for i in rng.choice(64, size=2, replace=False))
+                (x0, y0), (x1, y1) = centre(a), centre(b)
+                length = max(1.0, float(np.hypot(x1 - x0, y1 - y0)))
+                if visual[a]:  # an arrow starts at the edge of the piece it moves
+                    x0, y0 = int(x0 + (x1 - x0) * 0.35 * sq / length), int(y0 + (y1 - y0) * 0.35 * sq / length)
+                cv2.arrowedLine(mask, (x0, y0), (x1, y1), 255, thin, cv2.LINE_AA, tipLength=min(0.5, sq * rng.uniform(0.2, 0.4) / length))
+        elif kind == "lines":
+            for _ in range(int(rng.integers(1, 3))):
+                (x0, y0), way = centre(int(rng.integers(64))), int(rng.integers(4))
+                dx, dy = ((1, 0), (0, 1), (1, 1), (1, -1))[way]
+                cv2.line(mask, (x0 - dx * n, y0 - dy * n), (x0 + dx * n, y0 + dy * n), 255, thin, cv2.LINE_AA)
+        elif kind == "rings":
+            for index in some(list(range(64)), 4):
+                if rng.random() < 0.5:
+                    cv2.circle(mask, centre(index), int(sq * 0.45), 255, thin, cv2.LINE_AA)
+                else:
+                    x, y = centre(index)
+                    cv2.rectangle(mask, (x - sq // 2 + thin, y - sq // 2 + thin), (x + sq // 2 - thin, y + sq // 2 - thin), 255, thin)
+        elif kind == "shade":
+            strength = rng.uniform(0.1, 0.35)
+            for index in some(list(range(64)), 8):
+                rows, cols = _square_slice(0, sq, *divmod(index, 8))
+                area[rows, cols] = area[rows, cols] * (1 - strength) + colour * strength
+        elif kind == "ghosts":
+            faint = rng.uniform(0.12, 0.38)
+            piece_size = max(6, int(round(sq * style.piece_scale)))
+            for index in some(empty, 3):
+                rgb, alpha = _print_piece(style, str(rng.choice(list("KQRBNPkqrbnp"))), piece_size)
+                row, col = divmod(index, 8)
+                x, y = m + col * sq + (sq - alpha.shape[1]) // 2, m + row * sq + (sq - alpha.shape[0]) // 2
+                paste_premultiplied(board.image, rgb * faint, alpha * faint, x, y)
+    if "text" in drawn:
+        font = assets.font(style.coord_font, max(6, int(sq * rng.uniform(0.3, 0.6))))
+        signs = "123456789" if rng.random() < 0.5 else "acdexACDX?!+"  # not the letters some diagrams use as pieces
+        items = [(m + centre(i)[0], m + centre(i)[1], str(rng.choice(list(signs))), font, colour, "mm") for i in some(empty, 6)]
+        board.image[:] = draw_texts(board.image, items)
+    blend(area, colour, mask.astype(np.float32) / 255.0 * rng.uniform(0.7, 1.0))
+    return drawn
+
+
 # --- on-screen boards --------------------------------------------------------
 
 

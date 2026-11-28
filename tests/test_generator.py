@@ -252,3 +252,14 @@ def test_bitmap_and_inset_sets_draw_every_piece(name):
         assert piece.shape == (96, 96, 4)
         assert 0.05 < (piece[..., 3] > 0.5).mean() < 0.9
     assert len({piece.tobytes() for piece in pieces}) == 12
+
+
+@pytest.mark.parametrize("kind", ["book", "ebook"])
+def test_teaching_marks_change_pixels_but_not_labels(kind):
+    for index in range(4):
+        plain = generate(31, index, kind=kind, long_side=480, degrade=False, turns=False)
+        marked = generate(31, index, kind=kind, long_side=480, degrade=False, turns=False, marks=1.0)
+        assert marked.squares == plain.squares and marked.placement == plain.placement
+        assert np.allclose(marked.corners, plain.corners)
+        assert marked.meta["marks"] and "marks" not in plain.meta
+        assert not np.array_equal(marked.image, plain.image)

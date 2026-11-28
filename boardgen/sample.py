@@ -76,6 +76,7 @@ def generate(
     piece_sets: tuple[str, ...] | None = None,
     turns: bool = True,
     overlays: bool = True,
+    marks: float = 0.0,
 ) -> Sample:
     """Generate sample `index` of the stream identified by `seed`.
 
@@ -84,7 +85,8 @@ def generate(
     board_fraction is the range of the board's width as a share of the photo's
     shorter side. piece_sets limits which piece sets may be drawn. turns=False
     keeps every photo upright. overlays=False leaves out mouse pointers and
-    end-of-game badges on screens.
+    end-of-game badges on screens. marks is the share of book and e-book
+    diagrams that get a teacher's marks: dots, crosses, arrows, faded pieces.
     """
     rng = np.random.default_rng([seed, index])
     drawn = str(rng.choice(KINDS, p=KIND_WEIGHTS))
@@ -139,6 +141,10 @@ def generate(
         ink = (rng.uniform(8, 75) * np.array([1.0, 0.98, 0.95])).astype(np.float32)
         style = board_module.sample_book_style(rng, sq, paper, ink, piece_sets)
         flat = board_module.render_book_board(rng, style, visual, white_at_bottom)
+        # Marks use their own random stream, like overlays: without them the sample is the same picture.
+        marks_rng = np.random.default_rng([seed, index, 9])
+        if marks_rng.random() < marks:
+            flat.meta["marks"] = board_module.add_teaching_marks(marks_rng, flat, style, visual)
         view, corners, scene_meta = scene.make_book_page(rng, style, flat, fraction, printed)
         if rng.random() < 0.7:  # slight ink spread and softness from printing or scanning
             view = cv2.GaussianBlur(view, (0, 0), max(0.3, sq / 48 * rng.uniform(0.3, 0.9)))
