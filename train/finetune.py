@@ -36,18 +36,21 @@ from .train import augment
 FOUR_TURNS = (0, 1, 2, 3)  # reading a crop at every quarter turn and averaging costs four passes
 
 
-def split(boards, test_sources: list[str], fold: tuple[int, int] | None, seed: int, fold_pool: int | None = None):
+def split(boards, test_sources: list[str], fold: tuple[int, int] | None, seed: int, fold_pool: int | None = None, test_photos=()):
     """Divide labelled boards into (train, test).
 
     Boards from `test_sources` are held out, and so is every k-th board of
     `fold`. With `fold_pool`, the fold is drawn from the first that many
     boards only, so that a later run with more photos holds out exactly the
-    boards an earlier run did.
+    boards an earlier run did. Every board on a photo named in `test_photos`
+    is held out too: that keeps a few pages of a book for testing while the
+    rest of the book is trained on.
     """
     unknown = set(test_sources) - {board.source for board in boards}
     if unknown:
         raise SystemExit(f"no labelled boards from {sorted(unknown)}")
-    held: set[int] = {i for i, board in enumerate(boards) if board.source in test_sources}
+    test_photos = set(test_photos)
+    held: set[int] = {i for i, board in enumerate(boards) if board.source in test_sources or board.board_id.partition("#")[0] in test_photos}
     if fold:
         index, folds = fold
         pool = len(boards) if fold_pool is None else fold_pool
@@ -69,6 +72,7 @@ def main() -> None:
     parser.add_argument("--synthetic-test", help="folder of synthetic test crops, to check nothing was forgotten")
     parser.add_argument("--out", required=True)
     parser.add_argument("--test-source", action="append", default=[])
+    parser.add_argument("--test-photos", help="JSON file with a list \"photos\": every board on those photos is held out")
     parser.add_argument("--fold", type=int, nargs=2, metavar=("I", "K"))
     parser.add_argument("--fold-sets", type=int, help="draw the fold from the first this-many --labels files only")
     parser.add_argument("--compare", action="append", default=[], help="another checkpoint to score on the same held-out boards (repeatable)")
@@ -87,7 +91,8 @@ def main() -> None:
     generator = torch.Generator(device=device).manual_seed(args.seed)
 
     fold_pool = len(load_labelled_sets(args.labels[: args.fold_sets], args.photos[: args.fold_sets], boards_only=True)) if args.fold_sets else None
-    train, test = split(load_labelled_sets(args.labels, args.photos, boards_only=True), args.test_source, tuple(args.fold) if args.fold else None, args.seed, fold_pool)
+    test_photos = json.loads(Path(args.test_photos).read_text())["photos"] if args.test_photos else ()
+    train, test = split(load_labelled_sets(args.labels, args.photos, boards_only=True), args.test_source, tuple(args.fold) if args.fold else None, args.seed, fold_pool, test_photos)
     if not train:
         raise SystemExit("no labelled boards left to train on")
     model = BoardNet().to(device)

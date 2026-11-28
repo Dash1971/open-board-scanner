@@ -23,7 +23,7 @@ def pick_device() -> torch.device:
 
 
 @torch.no_grad()
-def predict(model: BoardNet, images: np.ndarray, device: torch.device, batch_size: int = 256):
+def predict(model: BoardNet, images: np.ndarray, device: torch.device, batch_size: int = 32):
     """Return predicted classes (N x 64), White-at-bottom probabilities (N) and quarter turns (N)."""
     model.eval()
     squares, white, turns = [], [], []

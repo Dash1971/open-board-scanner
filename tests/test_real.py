@@ -140,3 +140,20 @@ def test_a_large_board_is_shrunk_and_still_cuts_the_same():
     assert max(part.shape[:2]) < 480 and abs(np.linalg.norm(moved[1] - moved[0]) - 320) < 2
     whole, kept = rectify(page, corners, 256).astype(int), rectify(part, moved, 256).astype(int)
     assert np.abs(whole - kept).mean() < 2.0
+
+
+def test_unsettled_squares_are_neither_trained_on_nor_scored(tmp_path):
+    from train.real import NOT_COUNTED, _real_summary
+
+    cv2.imwrite(str(tmp_path / "p.png"), np.zeros((200, 200, 3), np.uint8))
+    record = {"photo": "p.png", "corners": [[20, 20], [180, 20], [180, 180], [20, 180]], "quarter_turns": 1, "seen": "K7/8/8/8/8/8/8/7p",
+              "white_at_bottom": True, "source": "a", "status": "done", "unsure": ["a8"]}  # fmt: skip
+    (tmp_path / "labels.json").write_text(json.dumps({"version": 1, "photos": "x", "boards": {"p.png": record}}))
+    (loaded,) = load_labelled(tmp_path / "labels.json", tmp_path)
+    upright = np.rot90(loaded.labels(), loaded.quarter_turns)
+    assert upright[0, 0] == NOT_COUNTED and (upright != NOT_COUNTED).sum() == 63
+    assert (loaded.crop()[1] == NOT_COUNTED).sum() == 1
+    assert (loaded.crop(np.random.default_rng(0))[1] == NOT_COUNTED).sum() == 1
+    reading = loaded.squares.reshape(1, 64).copy()
+    reading[0, np.flatnonzero(loaded.labels().reshape(64) == NOT_COUNTED)] = 5  # a different piece on the unsettled square
+    assert _real_summary([loaded], reading, np.array([1]))["exact_boards"] == 1

@@ -4,6 +4,10 @@
     python tools/compare_models.py --others data/external/others --renders data/external/boards \\
         --labels eval/private/labels/a.json --photos eval/private/a --fold 0 5 --out results/comparison
 
+With --test-source and --fold the real test is the boards a training run held
+out, and --also scores the reader from that run beside the released one. One
+photo is in memory at a time.
+
 Every model is given the same input: the board already cut out, upright, as a
 512 x 512 image. A board counts as exact when all 64 squares match, either
 as they appear or turned half round, so no model is judged on which side it
@@ -27,6 +31,7 @@ import json
 import sys
 import time
 from pathlib import Path
+from types import SimpleNamespace
 
 import cv2
 import numpy as np
@@ -106,9 +111,11 @@ def wrong(seen: np.ndarray, truth: np.ndarray) -> int:
 
     ChessQ writes a board shown from Black's side as if seen from White's.
     That is a correct reading of the position, so either way up is accepted,
-    for every model.
+    for every model. Squares marked -1 in the truth are ones the print does
+    not settle; they are not counted.
     """
-    return int(min((seen != truth).sum(), (seen[::-1, ::-1] != truth).sum()))
+    counted = truth >= 0
+    return int(min(((seen != truth) & counted).sum(), ((seen[::-1, ::-1] != truth) & counted).sum()))
 
 
 def tally(rows: list[tuple[str, int, float]]) -> dict:
@@ -117,77 +124,130 @@ def tally(rows: list[tuple[str, int, float]]) -> dict:
     return {**summary(rows), "milliseconds_per_board": round(1000 * sum(row[2] for row in rows) / max(1, len(rows)), 1), "by_group": {group: summary([row for row in rows if row[0] == group]) for group in groups}}
 
 
+def labelled(labels: str, photos: str) -> list[SimpleNamespace]:
+    """Every labelled board of one label file, in file order, without opening any image."""
+    records = json.loads(Path(labels).read_text())["boards"].values()
+    return [SimpleNamespace(source=record["source"], record=record, photo=Path(photos) / record["photo"]) for record in records if record["status"] == "done"]
+
+
+def real_cases(boards: list[SimpleNamespace], around: float | None = None):
+    """(group, upright crop, truth, whole photo, quarter turns) for each board, one photo in memory at a time.
+
+    With `around`, the whole photo is replaced by the part of it round the board, with that share of the
+    board's side as margin: a book page holds several diagrams, and a reader's screenshot holds one.
+    """
+    from label.store import crop_as_it_lies
+    from train.real import around_board
+
+    path, image = None, None
+    for board in boards:
+        if board.photo != path:
+            loaded = cv2.imread(str(board.photo), cv2.IMREAD_COLOR)
+            if loaded is None:
+                raise FileNotFoundError(board.photo)
+            path, image = board.photo, cv2.cvtColor(loaded, cv2.COLOR_BGR2RGB)
+        turns = int(board.record["quarter_turns"])
+        crop = np.ascontiguousarray(np.rot90(rectify(image, np.asarray(board.record["corners"], np.float32), SIDE), turns))
+        scene = image if around is None else around_board(image, np.asarray(board.record["corners"], np.float32), around)[0]
+        truth = np.rot90(crop_as_it_lies(board.record), turns).copy()
+        for name in board.record.get("unsure", []):  # squares named as the board is displayed, like "d1"
+            truth[8 - int(name[1]), "abcdefgh".index(name[0])] = -1
+        yield board.source, crop, truth, scene, turns
+
+
+def render_cases(renders: Path):
+    for line in (renders / "manifest.jsonl").read_text().splitlines():
+        item = json.loads(line)
+        image = cv2.cvtColor(cv2.imread(str(renders / item["image"]), cv2.IMREAD_COLOR), cv2.COLOR_BGR2RGB)
+        left, top, right, bottom = item["board_box_xyxy"]
+        crop = cv2.resize(image[top:bottom, left:right], (SIDE, SIDE), interpolation=cv2.INTER_AREA if right - left > SIDE else cv2.INTER_LINEAR)
+        truth = np.array([0 if symbol == "." else SYMBOLS.index(symbol) for symbol in item["screen_labels_row_major"]]).reshape(8, 8)
+        yield item["piece_set"], crop, truth, None, 0
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--others", type=Path, required=True, help="folder holding the three other projects' model files")
     parser.add_argument("--finder", default=str(ROOT / "runs/finder-v1/boardfinder-int8.onnx"))
-    parser.add_argument("--reader", default=str(ROOT / "runs/boardnet-v4/boardnet-int8.onnx"))
+    parser.add_argument("--reader", default=str(ROOT / "runs/boardnet-v6/boardnet-int8.onnx"))
+    parser.add_argument("--also", action="append", default=[], metavar="NAME=READER", help="another of our readers to score beside the main one, such as a run with the test boards held out")
     parser.add_argument("--renders", type=Path, help="rendered boards with manifest.jsonl (see train/evaluate_renders.py)")
     parser.add_argument("--labels", action="append", default=[])
     parser.add_argument("--photos", action="append", default=[])
     parser.add_argument("--fold", type=int, nargs=2, metavar=("I", "K"))
+    parser.add_argument("--fold-sets", type=int, help="draw the fold from the first this-many --labels files only")
+    parser.add_argument("--test-source", action="append", default=[], help="keep every board of this source (repeatable)")
+    parser.add_argument("--extra", action="append", nargs=3, default=[], metavar=("NAME", "LABELS", "PHOTOS"), help="one more real test, using every labelled board of a label file")
+    parser.add_argument("--around-board", type=float, metavar="MARGIN", help="for the --extra tests, give the whole-image route the part of the page round each board, with this share of the board's side as margin")
+    parser.add_argument("--held-back", type=Path, metavar="FILE", help="split each --extra test in two: NAME_held_back for the boards on the pages this file lists (as train.finetune --test-photos), NAME for the rest")
+    parser.add_argument("--note", help="what our readers were trained on, written into the output")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
+    if len(args.labels) != len(args.photos):
+        raise SystemExit("give one --photos folder for every --labels file")
 
-    finder, reader = onnx_finder(args.finder), onnx_reader(args.reader)
+    finder = onnx_finder(args.finder)
+    readers = {"open-board-scanner": onnx_reader(args.reader), **{name: onnx_reader(path) for name, path in (pair.split("=", 1) for pair in args.also)}}
     whole_chessq = chessq(args.others / "chessq-lite-v4-int8.onnx")
     models = {
-        "open-board-scanner": ours(reader),
+        **{name: ours(reader) for name, reader in readers.items()},
         "chessq-lite-v4-int8": whole_chessq,
         "fenshot": fenshot(args.others / "fenshot-chess-tiles-v2.onnx"),
         "fenify": fenify(args.others / "fenify-model.pt"),
     }
-    cases: dict[str, list] = {"real_photos": [], "rendered_boards": []}  # (group, crop, truth, whole image or None)
+    # The two projects that can take a whole photo. ChessQ does not turn the board, so it is given the photo upright.
+    routes = {
+        **{name: (lambda image, turns, reader=reader: read_board(reader, image, find_board(finder, image)[0])[0]) for name, reader in readers.items()},
+        "chessq-lite-v4-int8": lambda image, turns: whole_chessq(np.ascontiguousarray(np.rot90(image, turns))),
+    }
+
+    tests: dict = {}
     if args.labels:
         from train.finetune import split
-        from train.real import load_labelled_sets
 
-        boards = load_labelled_sets(args.labels, args.photos)
-        if args.fold:
-            boards = split(boards, [], tuple(args.fold), 0)[1]
-        for board in boards:
-            crop = np.ascontiguousarray(np.rot90(rectify(board.image, board.corners, SIDE), board.quarter_turns))
-            cases["real_photos"].append((board.source, crop, np.rot90(board.squares, board.quarter_turns), board.image))
+        sets = [labelled(*pair) for pair in zip(args.labels, args.photos)]
+        boards = [board for group in sets for board in group]
+        if args.fold or args.test_source:
+            pool = sum(len(group) for group in sets[: args.fold_sets]) if args.fold_sets else None
+            boards = split(boards, args.test_source, tuple(args.fold) if args.fold else None, 0, pool)[1]
+        tests["real_photos"] = (len(boards), real_cases(boards))
+    held_back = set(json.loads(args.held_back.read_text())["photos"]) if args.held_back else set()
+    for name, labels, photos in args.extra:
+        boards = labelled(labels, photos)
+        kept = [board for board in boards if board.record["photo"] in held_back]
+        if kept:
+            tests[name + "_held_back"] = (len(kept), real_cases(kept, args.around_board))
+            boards = [board for board in boards if board.record["photo"] not in held_back]
+        tests[name] = (len(boards), real_cases(boards, args.around_board))
     if args.renders:
-        for line in (args.renders / "manifest.jsonl").read_text().splitlines():
-            item = json.loads(line)
-            image = cv2.cvtColor(cv2.imread(str(args.renders / item["image"]), cv2.IMREAD_COLOR), cv2.COLOR_BGR2RGB)
-            left, top, right, bottom = item["board_box_xyxy"]
-            crop = cv2.resize(image[top:bottom, left:right], (SIDE, SIDE), interpolation=cv2.INTER_AREA if right - left > SIDE else cv2.INTER_LINEAR)
-            truth = np.array([0 if symbol == "." else SYMBOLS.index(symbol) for symbol in item["screen_labels_row_major"]]).reshape(8, 8)
-            cases["rendered_boards"].append((item["piece_set"], crop, truth, None))
+        tests["rendered_boards"] = (None, render_cases(args.renders))
 
     report: dict = {"input": "board cut out, upright, 512 x 512", "threads": 2}
-    for test, items in cases.items():
-        if not items:
-            continue
-        report[test] = {}
-        for name, read in models.items():
-            rows = []
-            for group, crop, truth, _ in items:
+    if args.note:
+        report["note"] = args.note
+    for test, (count, items) in tests.items():
+        cut, whole = {name: [] for name in models}, {name: [] for name in routes}
+        for done, (group, crop, truth, image, turns) in enumerate(items, 1):
+            for name, read in models.items():
                 began = time.perf_counter()
                 seen = read(crop)
-                rows.append((group, wrong(seen, truth), time.perf_counter() - began))
-            report[test][name] = tally(rows)
-            print(test, name, report[test][name]["exact"], "of", len(rows), flush=True)
-    if cases["real_photos"]:
-        report["real_photos_whole_image"] = {}
-        routes = {
-            "open-board-scanner": lambda image: read_board(reader, image, find_board(finder, image)[0]),
-            "chessq-lite-v4-int8": lambda image: (whole_chessq(image), None, 0, None),
-        }
-        for name, route in routes.items():
-            rows = []
-            for board, (group, _, truth, image) in zip(boards, cases["real_photos"]):
-                began = time.perf_counter()
-                if name == "chessq-lite-v4-int8":  # it does not turn the board, so it is given the photo upright
-                    image = np.ascontiguousarray(np.rot90(image, board.quarter_turns))
-                seen = route(image)[0]
-                rows.append((group, wrong(seen, truth), time.perf_counter() - began))
-            report["real_photos_whole_image"][name] = tally(rows)
-            print("whole image", name, report["real_photos_whole_image"][name]["exact"], "of", len(rows), flush=True)
-    args.out.mkdir(parents=True, exist_ok=True)
-    (args.out / "comparison.json").write_text(json.dumps(report, indent=1) + "\n")
+                cut[name].append((group, wrong(seen, truth), time.perf_counter() - began))
+            if image is not None:
+                for name, route in routes.items():
+                    began = time.perf_counter()
+                    seen = route(image, turns)
+                    whole[name].append((group, wrong(seen, truth), time.perf_counter() - began))
+            if done % 200 == 0:
+                print(test, done, "of", count or "?", flush=True)
+        report[test] = {name: tally(rows) for name, rows in cut.items()}
+        for name in models:
+            print(test, name, report[test][name]["exact"], "of", report[test][name]["boards"], flush=True)
+        if any(whole.values()):
+            report[test + "_whole_image"] = {name: tally(rows) for name, rows in whole.items()}
+            for name in routes:
+                print(test, "whole image", name, report[test + "_whole_image"][name]["exact"], "of", len(whole[name]), flush=True)
+        args.out.mkdir(parents=True, exist_ok=True)
+        (args.out / "comparison.json").write_text(json.dumps(report, indent=1) + "\n")  # after every test, so a stopped run keeps what it finished
 
 
 if __name__ == "__main__":

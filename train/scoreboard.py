@@ -11,6 +11,7 @@ Rows:
     photos            private labelled photos, from the whole photo, by source
     wikisource        printed diagrams from public-domain books, outline given
     archive scans     printed diagrams from Internet Archive scans, outline given
+    new books         printed diagrams on the pages of 33 books held back from training, outline given
     chess.com app     phone screenshots, from the whole screenshot
     lichess           browser captures, from the whole screenshot
     rendered boards   clean boards in many piece sets, from the whole image
@@ -103,6 +104,29 @@ def archive(finder, reader) -> dict | None:
     return tally.report()
 
 
+def new_books(finder, reader) -> dict | None:
+    """The held-back pages of the books in assets/book_diagrams.json. Squares the print does not settle are not counted."""
+    from label.store import rows_to_grid
+
+    folder = EXTERNAL / "books"
+    if not (folder / "held-back.json").exists():
+        return None
+    held_back = set(json.loads((folder / "held-back.json").read_text())["photos"])
+    tally, page, name = Tally(), None, None
+    for labels in ("labels.json", "labels-marks.json"):
+        for record in json.loads((folder / labels).read_text())["boards"].values():
+            if record["status"] != "done" or record["photo"] not in held_back:
+                continue
+            if record["photo"] != name:  # boards of one page follow each other
+                name, page = record["photo"], load(folder / record["photo"])
+            seen = read_board(reader, page, np.asarray(record["corners"], np.float32))[0]
+            truth, counted = rows_to_grid(record["seen"]), np.ones((8, 8), bool)
+            for square in record.get("unsure", []):
+                counted[8 - int(square[1]), "abcdefgh".index(square[0])] = False
+            tally.add(record["source"], bool(((seen == truth) | ~counted).all()))
+    return tally.report()
+
+
 def chesscom(finder, reader) -> dict | None:
     labels = PRIVATE / "labels" / "chesscom-2026-11-23.json"
     if not labels.exists():
@@ -164,6 +188,7 @@ TESTS = (
     ("photos", photos),
     ("wikisource", wikisource),
     ("archive scans", archive),
+    ("new books", new_books),
     ("chess.com app", chesscom),
     ("lichess", lichess),
     ("rendered boards", rendered),

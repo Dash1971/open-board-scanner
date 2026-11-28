@@ -21,6 +21,7 @@ from label.store import crop_as_it_lies
 from .model import BoardNet
 
 BOARD_SIDE_KEPT = 320  # pixels a board keeps in memory during training
+NOT_COUNTED = -100  # label of a square the print does not settle; cross-entropy passes over it
 
 
 @dataclass
@@ -32,6 +33,11 @@ class RealBoard:
     squares: np.ndarray  # 8 x 8 class numbers, as the board lies in the photo
     quarter_turns: int
     white_at_bottom: bool
+    counted: np.ndarray | None = None  # 8 x 8, False where the print does not settle the square; None when every square counts
+
+    def labels(self) -> np.ndarray:
+        """The 8 x 8 labels as the board lies, with NOT_COUNTED on squares the print does not settle."""
+        return self.squares if self.counted is None else np.where(self.counted, self.squares, NOT_COUNTED)
 
     def crop(self, rng: np.random.Generator | None = None, size: int = 256):
         """One crop with its labels: (image, 64 squares, white_at_bottom, quarter_turns).
@@ -40,10 +46,10 @@ class RealBoard:
         extra quarter turn, with the labels turned to match.
         """
         if rng is None:
-            return rectify(self.image, self.corners, size), self.squares.reshape(64), self.white_at_bottom, self.quarter_turns
+            return rectify(self.image, self.corners, size), self.labels().reshape(64), self.white_at_bottom, self.quarter_turns
         extra = int(rng.integers(4))
         image = np.rot90(rectify(self.image, self.corners, size, rng, jitter=0.025, max_margin=0.06), extra)
-        squares = np.rot90(self.squares, extra)
+        squares = np.rot90(self.labels(), extra)
         return np.ascontiguousarray(image), squares.reshape(64), self.white_at_bottom, (self.quarter_turns - extra) % 4
 
 
@@ -92,6 +98,12 @@ def load_labelled(labels: str | Path, photos: str | Path, boards_only: bool = Fa
         if boards_only:
             image, corners = around_board(image, corners, max_side=BOARD_SIDE_KEPT)
             cache = {photo: cache[photo]}  # boards of one photo follow each other; let earlier pages go
+        counted = None
+        if record.get("unsure"):  # squares named as the board is displayed, like "d1"
+            upright = np.ones((8, 8), bool)
+            for name in record["unsure"]:
+                upright[8 - int(name[1]), "abcdefgh".index(name[0])] = False
+            counted = np.ascontiguousarray(np.rot90(upright, -int(record["quarter_turns"])))
         boards.append(
             RealBoard(
                 board_id=board_id,
@@ -101,6 +113,7 @@ def load_labelled(labels: str | Path, photos: str | Path, boards_only: bool = Fa
                 squares=np.ascontiguousarray(crop_as_it_lies(record)),
                 quarter_turns=int(record["quarter_turns"]),
                 white_at_bottom=bool(record["white_at_bottom"]),
+                counted=counted,
             )
         )
     return boards
@@ -158,8 +171,8 @@ def read_boards(model: BoardNet, boards: list[RealBoard], device: torch.device, 
     """
     model.eval()
     read_squares, read_turns = [], []
-    for start in range(0, len(boards), 128):  # in parts: a thousand boards at once do not fit on the GPU
-        images = torch.from_numpy(np.stack([board.crop()[0] for board in boards[start : start + 128]])).to(device).permute(0, 3, 1, 2).float()
+    for start in range(0, len(boards), 32):  # in small parts: scoring should need no more of the GPU than training does
+        images = torch.from_numpy(np.stack([board.crop()[0] for board in boards[start : start + 32]])).to(device).permute(0, 3, 1, 2).float()
         squares, rotation = 0.0, 0.0
         for extra in turns:
             logits, _, turn_logits = model(torch.rot90(images, extra, dims=(2, 3)))
@@ -172,15 +185,21 @@ def read_boards(model: BoardNet, boards: list[RealBoard], device: torch.device, 
     return np.concatenate(read_squares), np.concatenate(read_turns)
 
 
+def _wrong(boards: list[RealBoard], predicted: np.ndarray) -> np.ndarray:
+    """N x 64, True where a reading differs from the label on a square that counts."""
+    truth = np.stack([board.labels().reshape(64) for board in boards])
+    return (predicted != truth) & (truth != NOT_COUNTED)
+
+
 def _real_summary(boards: list[RealBoard], predicted: np.ndarray, turns: np.ndarray) -> dict:
-    truth = np.stack([board.squares.reshape(64) for board in boards])
-    wrong = (predicted != truth).sum(axis=1)
+    missed = _wrong(boards, predicted)
+    wrong = missed.sum(axis=1)
     return {
         "boards": len(boards),
         "exact_boards": int((wrong == 0).sum()),
         "boards_with_at_most_1_error": int((wrong <= 1).sum()),
         "wrong_squares": int(wrong.sum()),
-        "square_accuracy": round(float((predicted == truth).mean()), 5),
+        "square_accuracy": round(float(1 - missed.mean()), 5),
         "quarter_turns_right": int((turns == np.array([board.quarter_turns for board in boards])).sum()),
     }
 
@@ -191,8 +210,7 @@ def score_real(model: BoardNet, boards: list[RealBoard], device: torch.device, t
         return {"boards": 0}
     predicted, read_turns = read_boards(model, boards, device, turns)
     report = _real_summary(boards, predicted, read_turns)
-    truth = np.stack([board.squares.reshape(64) for board in boards])
-    report["wrong_by_board"] = {board.board_id: int(count) for board, count in zip(boards, (predicted != truth).sum(axis=1)) if count}
+    report["wrong_by_board"] = {board.board_id: int(count) for board, count in zip(boards, _wrong(boards, predicted).sum(axis=1)) if count}
     report["by_source"] = {}
     for source in sorted({board.source for board in boards}):
         chosen = [index for index, board in enumerate(boards) if board.source == source]
