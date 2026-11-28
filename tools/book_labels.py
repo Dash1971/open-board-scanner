@@ -15,10 +15,11 @@ publishers' previews and have their own names.
 
 The positions were read by BoardNet v5 and then every board was checked by
 eye twice, the second time with the print and the label side by side. Squares
-on which three other readers agreed against the label were looked at a third
-time without showing the label. A board that could not be read is marked
-"skip". A square the print does not settle, such as a queen printed the same
-for both sides, is listed under "unsure": it is not trained on or scored.
+on which two other projects' readers agreed against the label were looked at
+a third time without showing the label. A board that could not be read is
+marked "skip". A square the print does not settle, such as a queen printed
+the same for both sides, is listed under "unsure": it is not trained on or
+scored.
 
 restore writes three files in the labelling tool's format (label/store.py):
 labels.json, labels-marks.json for the boards with arrows, circles or other

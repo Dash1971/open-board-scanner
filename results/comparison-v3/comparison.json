@@ -1,0 +1,5781 @@
+{
+ "input": "board cut out, upright, 512 x 512",
+ "threads": 2,
+ "note": "open-board-scanner is BoardNet v6. It trained on the boards in new_books and new_books_marked, and on other pages of the same books for the two held_back tests. open-board-scanner-v5 and open-board-scanner-v4 are the earlier releases and the other three projects' models; none of those trained on any of these books, though the labels began as v5's readings. Squares the print does not settle are not counted.",
+ "new_books_held_back": {
+  "open-board-scanner": {
+   "boards": 212,
+   "exact": 198,
+   "wrong_squares": 26,
+   "milliseconds_per_board": 5.5,
+   "by_group": {
+    "062 Scach D'amor In English (2015)": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "1000 Chess Exercises Mate In 2 Moves (2018)": {
+     "boards": 11,
+     "exact": 11,
+     "wrong_squares": 0
+    },
+    "1001 Combinaciones De Mate": {
+     "boards": 12,
+     "exact": 11,
+     "wrong_squares": 1
+    },
+    "A Primer Of Chess (1935)": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "Ajedrez En Primaria": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 2,
+     "exact": 2,
+     "wrong_squares": 0
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "Ajedrez y su ense\u00f1anza: libro de aperturas (2010)": {
+     "boards": 8,
+     "exact": 8,
+     "wrong_squares": 0
+    },
+    "Berliner Schach-erinnerungen nebst den Spielen des Greco und (1859)": {
+     "boards": 7,
+     "exact": 7,
+     "wrong_squares": 0
+    },
+    "Chess For Young Beginners (1975)": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 4,
+     "exact": 4,
+     "wrong_squares": 0
+    },
+    "Chess Visualization Course - Book 1: General Tactics (2011)": {
+     "boards": 11,
+     "exact": 11,
+     "wrong_squares": 0
+    },
+    "Chess for Beginners - DK": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "Deutsche Schachzeitung : amtl. Organ d. Deutschen Schachbund (1872)": {
+     "boards": 7,
+     "exact": 5,
+     "wrong_squares": 4
+    },
+    "Dvoretsky's Endgame Manual (2015)": {
+     "boards": 7,
+     "exact": 7,
+     "wrong_squares": 0
+    },
+    "Excalibur electronic Video Games 9.01E-02 User Guide": {
+     "boards": 2,
+     "exact": 2,
+     "wrong_squares": 0
+    },
+    "Grosses schach-handbuch; ein vollsta\u0308ndiger und leicht fassl (1873)": {
+     "boards": 8,
+     "exact": 8,
+     "wrong_squares": 0
+    },
+    "Logical Chess: Move By Move - Every Move Explained (1998)": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "My System (1977)": {
+     "boards": 6,
+     "exact": 6,
+     "wrong_squares": 0
+    },
+    "Rochade Europa Oktober 1999 (1999)": {
+     "boards": 15,
+     "exact": 15,
+     "wrong_squares": 0
+    },
+    "Schach-almanach (1846)": {
+     "boards": 6,
+     "exact": 5,
+     "wrong_squares": 1
+    },
+    "Stamma on the game of chess; containing numerous openings of (1818)": {
+     "boards": 6,
+     "exact": 1,
+     "wrong_squares": 14
+    },
+    "The Complete Book of Chess Strategy: Grandmaster Techniques (1998)": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 2,
+     "exact": 1,
+     "wrong_squares": 1
+    },
+    "Theoretisch-praktisches handbuch des schachspiels .. (1863)": {
+     "boards": 7,
+     "exact": 7,
+     "wrong_squares": 0
+    },
+    "Theory of Chess Openings (Russian) (1984)": {
+     "boards": 3,
+     "exact": 3,
+     "wrong_squares": 0
+    },
+    "Typische Fehler (1980)": {
+     "boards": 9,
+     "exact": 9,
+     "wrong_squares": 0
+    },
+    "Your First Move - Chess for Beginners (1987)": {
+     "boards": 5,
+     "exact": 3,
+     "wrong_squares": 2
+    },
+    "\u0421\u0435\u0440\u0435\u0434\u0438\u043d\u0430 \u0438\u0433\u0440\u044b \u0432 \u0448\u0430\u0445\u043c\u0430\u0442\u043d\u043e\u0439 \u043f\u0430\u0440\u0442\u0438\u0438 (1961)": {
+     "boards": 8,
+     "exact": 8,
+     "wrong_squares": 0
+    },
+    "\u0422\u0435\u043e\u0440\u0438\u044f \u043b\u0430\u0434\u0435\u0439\u043d\u044b\u0445 \u043e\u043a\u043e\u043d\u0447\u0430\u043d\u0438\u0439 (1986)": {
+     "boards": 10,
+     "exact": 10,
+     "wrong_squares": 0
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u0437\u0430\u0434\u0430\u0447\u0438-\u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1987)": {
+     "boards": 8,
+     "exact": 8,
+     "wrong_squares": 0
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 8,
+     "exact": 6,
+     "wrong_squares": 3
+    },
+    "\u0448\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1978)": {
+     "boards": 8,
+     "exact": 8,
+     "wrong_squares": 0
+    }
+   }
+  },
+  "open-board-scanner-v5": {
+   "boards": 212,
+   "exact": 177,
+   "wrong_squares": 95,
+   "milliseconds_per_board": 8.9,
+   "by_group": {
+    "062 Scach D'amor In English (2015)": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "1000 Chess Exercises Mate In 2 Moves (2018)": {
+     "boards": 11,
+     "exact": 11,
+     "wrong_squares": 0
+    },
+    "1001 Combinaciones De Mate": {
+     "boards": 12,
+     "exact": 7,
+     "wrong_squares": 5
+    },
+    "A Primer Of Chess (1935)": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "Ajedrez En Primaria": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 2,
+     "exact": 2,
+     "wrong_squares": 0
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 5,
+     "exact": 3,
+     "wrong_squares": 2
+    },
+    "Ajedrez y su ense\u00f1anza: libro de aperturas (2010)": {
+     "boards": 8,
+     "exact": 8,
+     "wrong_squares": 0
+    },
+    "Berliner Schach-erinnerungen nebst den Spielen des Greco und (1859)": {
+     "boards": 7,
+     "exact": 7,
+     "wrong_squares": 0
+    },
+    "Chess For Young Beginners (1975)": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 4,
+     "exact": 4,
+     "wrong_squares": 0
+    },
+    "Chess Visualization Course - Book 1: General Tactics (2011)": {
+     "boards": 11,
+     "exact": 11,
+     "wrong_squares": 0
+    },
+    "Chess for Beginners - DK": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "Deutsche Schachzeitung : amtl. Organ d. Deutschen Schachbund (1872)": {
+     "boards": 7,
+     "exact": 3,
+     "wrong_squares": 5
+    },
+    "Dvoretsky's Endgame Manual (2015)": {
+     "boards": 7,
+     "exact": 7,
+     "wrong_squares": 0
+    },
+    "Excalibur electronic Video Games 9.01E-02 User Guide": {
+     "boards": 2,
+     "exact": 2,
+     "wrong_squares": 0
+    },
+    "Grosses schach-handbuch; ein vollsta\u0308ndiger und leicht fassl (1873)": {
+     "boards": 8,
+     "exact": 8,
+     "wrong_squares": 0
+    },
+    "Logical Chess: Move By Move - Every Move Explained (1998)": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "My System (1977)": {
+     "boards": 6,
+     "exact": 6,
+     "wrong_squares": 0
+    },
+    "Rochade Europa Oktober 1999 (1999)": {
+     "boards": 15,
+     "exact": 15,
+     "wrong_squares": 0
+    },
+    "Schach-almanach (1846)": {
+     "boards": 6,
+     "exact": 2,
+     "wrong_squares": 7
+    },
+    "Stamma on the game of chess; containing numerous openings of (1818)": {
+     "boards": 6,
+     "exact": 0,
+     "wrong_squares": 43
+    },
+    "The Complete Book of Chess Strategy: Grandmaster Techniques (1998)": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 2,
+     "exact": 2,
+     "wrong_squares": 0
+    },
+    "Theoretisch-praktisches handbuch des schachspiels .. (1863)": {
+     "boards": 7,
+     "exact": 6,
+     "wrong_squares": 1
+    },
+    "Theory of Chess Openings (Russian) (1984)": {
+     "boards": 3,
+     "exact": 1,
+     "wrong_squares": 2
+    },
+    "Typische Fehler (1980)": {
+     "boards": 9,
+     "exact": 9,
+     "wrong_squares": 0
+    },
+    "Your First Move - Chess for Beginners (1987)": {
+     "boards": 5,
+     "exact": 1,
+     "wrong_squares": 21
+    },
+    "\u0421\u0435\u0440\u0435\u0434\u0438\u043d\u0430 \u0438\u0433\u0440\u044b \u0432 \u0448\u0430\u0445\u043c\u0430\u0442\u043d\u043e\u0439 \u043f\u0430\u0440\u0442\u0438\u0438 (1961)": {
+     "boards": 8,
+     "exact": 8,
+     "wrong_squares": 0
+    },
+    "\u0422\u0435\u043e\u0440\u0438\u044f \u043b\u0430\u0434\u0435\u0439\u043d\u044b\u0445 \u043e\u043a\u043e\u043d\u0447\u0430\u043d\u0438\u0439 (1986)": {
+     "boards": 10,
+     "exact": 10,
+     "wrong_squares": 0
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u0437\u0430\u0434\u0430\u0447\u0438-\u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1987)": {
+     "boards": 8,
+     "exact": 8,
+     "wrong_squares": 0
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 8,
+     "exact": 3,
+     "wrong_squares": 7
+    },
+    "\u0448\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1978)": {
+     "boards": 8,
+     "exact": 6,
+     "wrong_squares": 2
+    }
+   }
+  },
+  "open-board-scanner-v4": {
+   "boards": 212,
+   "exact": 129,
+   "wrong_squares": 336,
+   "milliseconds_per_board": 8.2,
+   "by_group": {
+    "062 Scach D'amor In English (2015)": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "1000 Chess Exercises Mate In 2 Moves (2018)": {
+     "boards": 11,
+     "exact": 11,
+     "wrong_squares": 0
+    },
+    "1001 Combinaciones De Mate": {
+     "boards": 12,
+     "exact": 11,
+     "wrong_squares": 1
+    },
+    "A Primer Of Chess (1935)": {
+     "boards": 5,
+     "exact": 4,
+     "wrong_squares": 1
+    },
+    "Ajedrez En Primaria": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 2,
+     "exact": 2,
+     "wrong_squares": 0
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 5,
+     "exact": 2,
+     "wrong_squares": 4
+    },
+    "Ajedrez y su ense\u00f1anza: libro de aperturas (2010)": {
+     "boards": 8,
+     "exact": 8,
+     "wrong_squares": 0
+    },
+    "Berliner Schach-erinnerungen nebst den Spielen des Greco und (1859)": {
+     "boards": 7,
+     "exact": 0,
+     "wrong_squares": 36
+    },
+    "Chess For Young Beginners (1975)": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 4,
+     "exact": 3,
+     "wrong_squares": 1
+    },
+    "Chess Visualization Course - Book 1: General Tactics (2011)": {
+     "boards": 11,
+     "exact": 11,
+     "wrong_squares": 0
+    },
+    "Chess for Beginners - DK": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "Deutsche Schachzeitung : amtl. Organ d. Deutschen Schachbund (1872)": {
+     "boards": 7,
+     "exact": 0,
+     "wrong_squares": 38
+    },
+    "Dvoretsky's Endgame Manual (2015)": {
+     "boards": 7,
+     "exact": 7,
+     "wrong_squares": 0
+    },
+    "Excalibur electronic Video Games 9.01E-02 User Guide": {
+     "boards": 2,
+     "exact": 2,
+     "wrong_squares": 0
+    },
+    "Grosses schach-handbuch; ein vollsta\u0308ndiger und leicht fassl (1873)": {
+     "boards": 8,
+     "exact": 1,
+     "wrong_squares": 16
+    },
+    "Logical Chess: Move By Move - Every Move Explained (1998)": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "My System (1977)": {
+     "boards": 6,
+     "exact": 6,
+     "wrong_squares": 0
+    },
+    "Rochade Europa Oktober 1999 (1999)": {
+     "boards": 15,
+     "exact": 15,
+     "wrong_squares": 0
+    },
+    "Schach-almanach (1846)": {
+     "boards": 6,
+     "exact": 0,
+     "wrong_squares": 45
+    },
+    "Stamma on the game of chess; containing numerous openings of (1818)": {
+     "boards": 6,
+     "exact": 0,
+     "wrong_squares": 51
+    },
+    "The Complete Book of Chess Strategy: Grandmaster Techniques (1998)": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 2,
+     "exact": 0,
+     "wrong_squares": 4
+    },
+    "Theoretisch-praktisches handbuch des schachspiels .. (1863)": {
+     "boards": 7,
+     "exact": 6,
+     "wrong_squares": 1
+    },
+    "Theory of Chess Openings (Russian) (1984)": {
+     "boards": 3,
+     "exact": 0,
+     "wrong_squares": 20
+    },
+    "Typische Fehler (1980)": {
+     "boards": 9,
+     "exact": 2,
+     "wrong_squares": 9
+    },
+    "Your First Move - Chess for Beginners (1987)": {
+     "boards": 5,
+     "exact": 1,
+     "wrong_squares": 46
+    },
+    "\u0421\u0435\u0440\u0435\u0434\u0438\u043d\u0430 \u0438\u0433\u0440\u044b \u0432 \u0448\u0430\u0445\u043c\u0430\u0442\u043d\u043e\u0439 \u043f\u0430\u0440\u0442\u0438\u0438 (1961)": {
+     "boards": 8,
+     "exact": 1,
+     "wrong_squares": 14
+    },
+    "\u0422\u0435\u043e\u0440\u0438\u044f \u043b\u0430\u0434\u0435\u0439\u043d\u044b\u0445 \u043e\u043a\u043e\u043d\u0447\u0430\u043d\u0438\u0439 (1986)": {
+     "boards": 10,
+     "exact": 6,
+     "wrong_squares": 6
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u0437\u0430\u0434\u0430\u0447\u0438-\u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1987)": {
+     "boards": 8,
+     "exact": 6,
+     "wrong_squares": 2
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 8,
+     "exact": 0,
+     "wrong_squares": 25
+    },
+    "\u0448\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1978)": {
+     "boards": 8,
+     "exact": 2,
+     "wrong_squares": 16
+    }
+   }
+  },
+  "chessq-lite-v4-int8": {
+   "boards": 212,
+   "exact": 158,
+   "wrong_squares": 143,
+   "milliseconds_per_board": 406.7,
+   "by_group": {
+    "062 Scach D'amor In English (2015)": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "1000 Chess Exercises Mate In 2 Moves (2018)": {
+     "boards": 11,
+     "exact": 10,
+     "wrong_squares": 11
+    },
+    "1001 Combinaciones De Mate": {
+     "boards": 12,
+     "exact": 10,
+     "wrong_squares": 2
+    },
+    "A Primer Of Chess (1935)": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "Ajedrez En Primaria": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 2,
+     "exact": 2,
+     "wrong_squares": 0
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 5,
+     "exact": 2,
+     "wrong_squares": 11
+    },
+    "Ajedrez y su ense\u00f1anza: libro de aperturas (2010)": {
+     "boards": 8,
+     "exact": 8,
+     "wrong_squares": 0
+    },
+    "Berliner Schach-erinnerungen nebst den Spielen des Greco und (1859)": {
+     "boards": 7,
+     "exact": 4,
+     "wrong_squares": 4
+    },
+    "Chess For Young Beginners (1975)": {
+     "boards": 5,
+     "exact": 4,
+     "wrong_squares": 1
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 4,
+     "exact": 4,
+     "wrong_squares": 0
+    },
+    "Chess Visualization Course - Book 1: General Tactics (2011)": {
+     "boards": 11,
+     "exact": 11,
+     "wrong_squares": 0
+    },
+    "Chess for Beginners - DK": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 1
+    },
+    "Deutsche Schachzeitung : amtl. Organ d. Deutschen Schachbund (1872)": {
+     "boards": 7,
+     "exact": 1,
+     "wrong_squares": 15
+    },
+    "Dvoretsky's Endgame Manual (2015)": {
+     "boards": 7,
+     "exact": 7,
+     "wrong_squares": 0
+    },
+    "Excalibur electronic Video Games 9.01E-02 User Guide": {
+     "boards": 2,
+     "exact": 2,
+     "wrong_squares": 0
+    },
+    "Grosses schach-handbuch; ein vollsta\u0308ndiger und leicht fassl (1873)": {
+     "boards": 8,
+     "exact": 2,
+     "wrong_squares": 22
+    },
+    "Logical Chess: Move By Move - Every Move Explained (1998)": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "My System (1977)": {
+     "boards": 6,
+     "exact": 6,
+     "wrong_squares": 0
+    },
+    "Rochade Europa Oktober 1999 (1999)": {
+     "boards": 15,
+     "exact": 15,
+     "wrong_squares": 0
+    },
+    "Schach-almanach (1846)": {
+     "boards": 6,
+     "exact": 0,
+     "wrong_squares": 9
+    },
+    "Stamma on the game of chess; containing numerous openings of (1818)": {
+     "boards": 6,
+     "exact": 0,
+     "wrong_squares": 40
+    },
+    "The Complete Book of Chess Strategy: Grandmaster Techniques (1998)": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 2,
+     "exact": 1,
+     "wrong_squares": 1
+    },
+    "Theoretisch-praktisches handbuch des schachspiels .. (1863)": {
+     "boards": 7,
+     "exact": 7,
+     "wrong_squares": 0
+    },
+    "Theory of Chess Openings (Russian) (1984)": {
+     "boards": 3,
+     "exact": 2,
+     "wrong_squares": 1
+    },
+    "Typische Fehler (1980)": {
+     "boards": 9,
+     "exact": 8,
+     "wrong_squares": 2
+    },
+    "Your First Move - Chess for Beginners (1987)": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "\u0421\u0435\u0440\u0435\u0434\u0438\u043d\u0430 \u0438\u0433\u0440\u044b \u0432 \u0448\u0430\u0445\u043c\u0430\u0442\u043d\u043e\u0439 \u043f\u0430\u0440\u0442\u0438\u0438 (1961)": {
+     "boards": 8,
+     "exact": 3,
+     "wrong_squares": 6
+    },
+    "\u0422\u0435\u043e\u0440\u0438\u044f \u043b\u0430\u0434\u0435\u0439\u043d\u044b\u0445 \u043e\u043a\u043e\u043d\u0447\u0430\u043d\u0438\u0439 (1986)": {
+     "boards": 10,
+     "exact": 9,
+     "wrong_squares": 1
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u0437\u0430\u0434\u0430\u0447\u0438-\u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1987)": {
+     "boards": 8,
+     "exact": 8,
+     "wrong_squares": 0
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 8,
+     "exact": 3,
+     "wrong_squares": 7
+    },
+    "\u0448\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1978)": {
+     "boards": 8,
+     "exact": 3,
+     "wrong_squares": 9
+    }
+   }
+  },
+  "fenshot": {
+   "boards": 212,
+   "exact": 77,
+   "wrong_squares": 741,
+   "milliseconds_per_board": 6.3,
+   "by_group": {
+    "062 Scach D'amor In English (2015)": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "1000 Chess Exercises Mate In 2 Moves (2018)": {
+     "boards": 11,
+     "exact": 11,
+     "wrong_squares": 0
+    },
+    "1001 Combinaciones De Mate": {
+     "boards": 12,
+     "exact": 3,
+     "wrong_squares": 31
+    },
+    "A Primer Of Chess (1935)": {
+     "boards": 5,
+     "exact": 3,
+     "wrong_squares": 3
+    },
+    "Ajedrez En Primaria": {
+     "boards": 5,
+     "exact": 2,
+     "wrong_squares": 7
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 2,
+     "exact": 1,
+     "wrong_squares": 3
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 5,
+     "exact": 4,
+     "wrong_squares": 1
+    },
+    "Ajedrez y su ense\u00f1anza: libro de aperturas (2010)": {
+     "boards": 8,
+     "exact": 6,
+     "wrong_squares": 4
+    },
+    "Berliner Schach-erinnerungen nebst den Spielen des Greco und (1859)": {
+     "boards": 7,
+     "exact": 1,
+     "wrong_squares": 44
+    },
+    "Chess For Young Beginners (1975)": {
+     "boards": 5,
+     "exact": 1,
+     "wrong_squares": 13
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 4,
+     "exact": 2,
+     "wrong_squares": 2
+    },
+    "Chess Visualization Course - Book 1: General Tactics (2011)": {
+     "boards": 11,
+     "exact": 6,
+     "wrong_squares": 46
+    },
+    "Chess for Beginners - DK": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "Deutsche Schachzeitung : amtl. Organ d. Deutschen Schachbund (1872)": {
+     "boards": 7,
+     "exact": 0,
+     "wrong_squares": 54
+    },
+    "Dvoretsky's Endgame Manual (2015)": {
+     "boards": 7,
+     "exact": 7,
+     "wrong_squares": 0
+    },
+    "Excalibur electronic Video Games 9.01E-02 User Guide": {
+     "boards": 2,
+     "exact": 0,
+     "wrong_squares": 19
+    },
+    "Grosses schach-handbuch; ein vollsta\u0308ndiger und leicht fassl (1873)": {
+     "boards": 8,
+     "exact": 0,
+     "wrong_squares": 60
+    },
+    "Logical Chess: Move By Move - Every Move Explained (1998)": {
+     "boards": 5,
+     "exact": 0,
+     "wrong_squares": 22
+    },
+    "My System (1977)": {
+     "boards": 6,
+     "exact": 6,
+     "wrong_squares": 0
+    },
+    "Rochade Europa Oktober 1999 (1999)": {
+     "boards": 15,
+     "exact": 4,
+     "wrong_squares": 14
+    },
+    "Schach-almanach (1846)": {
+     "boards": 6,
+     "exact": 0,
+     "wrong_squares": 32
+    },
+    "Stamma on the game of chess; containing numerous openings of (1818)": {
+     "boards": 6,
+     "exact": 0,
+     "wrong_squares": 55
+    },
+    "The Complete Book of Chess Strategy: Grandmaster Techniques (1998)": {
+     "boards": 5,
+     "exact": 4,
+     "wrong_squares": 1
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 2,
+     "exact": 0,
+     "wrong_squares": 4
+    },
+    "Theoretisch-praktisches handbuch des schachspiels .. (1863)": {
+     "boards": 7,
+     "exact": 4,
+     "wrong_squares": 12
+    },
+    "Theory of Chess Openings (Russian) (1984)": {
+     "boards": 3,
+     "exact": 0,
+     "wrong_squares": 49
+    },
+    "Typische Fehler (1980)": {
+     "boards": 9,
+     "exact": 1,
+     "wrong_squares": 29
+    },
+    "Your First Move - Chess for Beginners (1987)": {
+     "boards": 5,
+     "exact": 0,
+     "wrong_squares": 45
+    },
+    "\u0421\u0435\u0440\u0435\u0434\u0438\u043d\u0430 \u0438\u0433\u0440\u044b \u0432 \u0448\u0430\u0445\u043c\u0430\u0442\u043d\u043e\u0439 \u043f\u0430\u0440\u0442\u0438\u0438 (1961)": {
+     "boards": 8,
+     "exact": 0,
+     "wrong_squares": 46
+    },
+    "\u0422\u0435\u043e\u0440\u0438\u044f \u043b\u0430\u0434\u0435\u0439\u043d\u044b\u0445 \u043e\u043a\u043e\u043d\u0447\u0430\u043d\u0438\u0439 (1986)": {
+     "boards": 10,
+     "exact": 5,
+     "wrong_squares": 21
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u0437\u0430\u0434\u0430\u0447\u0438-\u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1987)": {
+     "boards": 8,
+     "exact": 4,
+     "wrong_squares": 4
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 8,
+     "exact": 0,
+     "wrong_squares": 73
+    },
+    "\u0448\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1978)": {
+     "boards": 8,
+     "exact": 0,
+     "wrong_squares": 47
+    }
+   }
+  },
+  "fenify": {
+   "boards": 212,
+   "exact": 141,
+   "wrong_squares": 192,
+   "milliseconds_per_board": 261.3,
+   "by_group": {
+    "062 Scach D'amor In English (2015)": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "1000 Chess Exercises Mate In 2 Moves (2018)": {
+     "boards": 11,
+     "exact": 8,
+     "wrong_squares": 3
+    },
+    "1001 Combinaciones De Mate": {
+     "boards": 12,
+     "exact": 11,
+     "wrong_squares": 1
+    },
+    "A Primer Of Chess (1935)": {
+     "boards": 5,
+     "exact": 3,
+     "wrong_squares": 2
+    },
+    "Ajedrez En Primaria": {
+     "boards": 5,
+     "exact": 4,
+     "wrong_squares": 1
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 2,
+     "exact": 2,
+     "wrong_squares": 0
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 5,
+     "exact": 3,
+     "wrong_squares": 2
+    },
+    "Ajedrez y su ense\u00f1anza: libro de aperturas (2010)": {
+     "boards": 8,
+     "exact": 8,
+     "wrong_squares": 0
+    },
+    "Berliner Schach-erinnerungen nebst den Spielen des Greco und (1859)": {
+     "boards": 7,
+     "exact": 4,
+     "wrong_squares": 3
+    },
+    "Chess For Young Beginners (1975)": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 4,
+     "exact": 4,
+     "wrong_squares": 0
+    },
+    "Chess Visualization Course - Book 1: General Tactics (2011)": {
+     "boards": 11,
+     "exact": 10,
+     "wrong_squares": 1
+    },
+    "Chess for Beginners - DK": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "Deutsche Schachzeitung : amtl. Organ d. Deutschen Schachbund (1872)": {
+     "boards": 7,
+     "exact": 1,
+     "wrong_squares": 14
+    },
+    "Dvoretsky's Endgame Manual (2015)": {
+     "boards": 7,
+     "exact": 7,
+     "wrong_squares": 0
+    },
+    "Excalibur electronic Video Games 9.01E-02 User Guide": {
+     "boards": 2,
+     "exact": 2,
+     "wrong_squares": 0
+    },
+    "Grosses schach-handbuch; ein vollsta\u0308ndiger und leicht fassl (1873)": {
+     "boards": 8,
+     "exact": 1,
+     "wrong_squares": 10
+    },
+    "Logical Chess: Move By Move - Every Move Explained (1998)": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "My System (1977)": {
+     "boards": 6,
+     "exact": 6,
+     "wrong_squares": 0
+    },
+    "Rochade Europa Oktober 1999 (1999)": {
+     "boards": 15,
+     "exact": 12,
+     "wrong_squares": 3
+    },
+    "Schach-almanach (1846)": {
+     "boards": 6,
+     "exact": 0,
+     "wrong_squares": 19
+    },
+    "Stamma on the game of chess; containing numerous openings of (1818)": {
+     "boards": 6,
+     "exact": 0,
+     "wrong_squares": 39
+    },
+    "The Complete Book of Chess Strategy: Grandmaster Techniques (1998)": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 2,
+     "exact": 0,
+     "wrong_squares": 2
+    },
+    "Theoretisch-praktisches handbuch des schachspiels .. (1863)": {
+     "boards": 7,
+     "exact": 7,
+     "wrong_squares": 0
+    },
+    "Theory of Chess Openings (Russian) (1984)": {
+     "boards": 3,
+     "exact": 0,
+     "wrong_squares": 8
+    },
+    "Typische Fehler (1980)": {
+     "boards": 9,
+     "exact": 4,
+     "wrong_squares": 5
+    },
+    "Your First Move - Chess for Beginners (1987)": {
+     "boards": 5,
+     "exact": 1,
+     "wrong_squares": 32
+    },
+    "\u0421\u0435\u0440\u0435\u0434\u0438\u043d\u0430 \u0438\u0433\u0440\u044b \u0432 \u0448\u0430\u0445\u043c\u0430\u0442\u043d\u043e\u0439 \u043f\u0430\u0440\u0442\u0438\u0438 (1961)": {
+     "boards": 8,
+     "exact": 7,
+     "wrong_squares": 1
+    },
+    "\u0422\u0435\u043e\u0440\u0438\u044f \u043b\u0430\u0434\u0435\u0439\u043d\u044b\u0445 \u043e\u043a\u043e\u043d\u0447\u0430\u043d\u0438\u0439 (1986)": {
+     "boards": 10,
+     "exact": 7,
+     "wrong_squares": 3
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u0437\u0430\u0434\u0430\u0447\u0438-\u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1987)": {
+     "boards": 8,
+     "exact": 8,
+     "wrong_squares": 0
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 8,
+     "exact": 0,
+     "wrong_squares": 37
+    },
+    "\u0448\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1978)": {
+     "boards": 8,
+     "exact": 4,
+     "wrong_squares": 6
+    }
+   }
+  }
+ },
+ "new_books_held_back_whole_image": {
+  "open-board-scanner": {
+   "boards": 212,
+   "exact": 197,
+   "wrong_squares": 27,
+   "milliseconds_per_board": 18.0,
+   "by_group": {
+    "062 Scach D'amor In English (2015)": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "1000 Chess Exercises Mate In 2 Moves (2018)": {
+     "boards": 11,
+     "exact": 11,
+     "wrong_squares": 0
+    },
+    "1001 Combinaciones De Mate": {
+     "boards": 12,
+     "exact": 11,
+     "wrong_squares": 1
+    },
+    "A Primer Of Chess (1935)": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "Ajedrez En Primaria": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 2,
+     "exact": 2,
+     "wrong_squares": 0
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "Ajedrez y su ense\u00f1anza: libro de aperturas (2010)": {
+     "boards": 8,
+     "exact": 8,
+     "wrong_squares": 0
+    },
+    "Berliner Schach-erinnerungen nebst den Spielen des Greco und (1859)": {
+     "boards": 7,
+     "exact": 7,
+     "wrong_squares": 0
+    },
+    "Chess For Young Beginners (1975)": {
+     "boards": 5,
+     "exact": 4,
+     "wrong_squares": 1
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 4,
+     "exact": 4,
+     "wrong_squares": 0
+    },
+    "Chess Visualization Course - Book 1: General Tactics (2011)": {
+     "boards": 11,
+     "exact": 11,
+     "wrong_squares": 0
+    },
+    "Chess for Beginners - DK": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "Deutsche Schachzeitung : amtl. Organ d. Deutschen Schachbund (1872)": {
+     "boards": 7,
+     "exact": 5,
+     "wrong_squares": 4
+    },
+    "Dvoretsky's Endgame Manual (2015)": {
+     "boards": 7,
+     "exact": 7,
+     "wrong_squares": 0
+    },
+    "Excalibur electronic Video Games 9.01E-02 User Guide": {
+     "boards": 2,
+     "exact": 2,
+     "wrong_squares": 0
+    },
+    "Grosses schach-handbuch; ein vollsta\u0308ndiger und leicht fassl (1873)": {
+     "boards": 8,
+     "exact": 8,
+     "wrong_squares": 0
+    },
+    "Logical Chess: Move By Move - Every Move Explained (1998)": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "My System (1977)": {
+     "boards": 6,
+     "exact": 6,
+     "wrong_squares": 0
+    },
+    "Rochade Europa Oktober 1999 (1999)": {
+     "boards": 15,
+     "exact": 15,
+     "wrong_squares": 0
+    },
+    "Schach-almanach (1846)": {
+     "boards": 6,
+     "exact": 5,
+     "wrong_squares": 1
+    },
+    "Stamma on the game of chess; containing numerous openings of (1818)": {
+     "boards": 6,
+     "exact": 1,
+     "wrong_squares": 15
+    },
+    "The Complete Book of Chess Strategy: Grandmaster Techniques (1998)": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 2,
+     "exact": 1,
+     "wrong_squares": 1
+    },
+    "Theoretisch-praktisches handbuch des schachspiels .. (1863)": {
+     "boards": 7,
+     "exact": 7,
+     "wrong_squares": 0
+    },
+    "Theory of Chess Openings (Russian) (1984)": {
+     "boards": 3,
+     "exact": 3,
+     "wrong_squares": 0
+    },
+    "Typische Fehler (1980)": {
+     "boards": 9,
+     "exact": 9,
+     "wrong_squares": 0
+    },
+    "Your First Move - Chess for Beginners (1987)": {
+     "boards": 5,
+     "exact": 3,
+     "wrong_squares": 2
+    },
+    "\u0421\u0435\u0440\u0435\u0434\u0438\u043d\u0430 \u0438\u0433\u0440\u044b \u0432 \u0448\u0430\u0445\u043c\u0430\u0442\u043d\u043e\u0439 \u043f\u0430\u0440\u0442\u0438\u0438 (1961)": {
+     "boards": 8,
+     "exact": 8,
+     "wrong_squares": 0
+    },
+    "\u0422\u0435\u043e\u0440\u0438\u044f \u043b\u0430\u0434\u0435\u0439\u043d\u044b\u0445 \u043e\u043a\u043e\u043d\u0447\u0430\u043d\u0438\u0439 (1986)": {
+     "boards": 10,
+     "exact": 10,
+     "wrong_squares": 0
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u0437\u0430\u0434\u0430\u0447\u0438-\u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1987)": {
+     "boards": 8,
+     "exact": 8,
+     "wrong_squares": 0
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 8,
+     "exact": 7,
+     "wrong_squares": 1
+    },
+    "\u0448\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1978)": {
+     "boards": 8,
+     "exact": 7,
+     "wrong_squares": 1
+    }
+   }
+  },
+  "open-board-scanner-v5": {
+   "boards": 212,
+   "exact": 177,
+   "wrong_squares": 93,
+   "milliseconds_per_board": 18.9,
+   "by_group": {
+    "062 Scach D'amor In English (2015)": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "1000 Chess Exercises Mate In 2 Moves (2018)": {
+     "boards": 11,
+     "exact": 11,
+     "wrong_squares": 0
+    },
+    "1001 Combinaciones De Mate": {
+     "boards": 12,
+     "exact": 9,
+     "wrong_squares": 3
+    },
+    "A Primer Of Chess (1935)": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "Ajedrez En Primaria": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 2,
+     "exact": 2,
+     "wrong_squares": 0
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 5,
+     "exact": 2,
+     "wrong_squares": 3
+    },
+    "Ajedrez y su ense\u00f1anza: libro de aperturas (2010)": {
+     "boards": 8,
+     "exact": 8,
+     "wrong_squares": 0
+    },
+    "Berliner Schach-erinnerungen nebst den Spielen des Greco und (1859)": {
+     "boards": 7,
+     "exact": 7,
+     "wrong_squares": 0
+    },
+    "Chess For Young Beginners (1975)": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 4,
+     "exact": 4,
+     "wrong_squares": 0
+    },
+    "Chess Visualization Course - Book 1: General Tactics (2011)": {
+     "boards": 11,
+     "exact": 11,
+     "wrong_squares": 0
+    },
+    "Chess for Beginners - DK": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "Deutsche Schachzeitung : amtl. Organ d. Deutschen Schachbund (1872)": {
+     "boards": 7,
+     "exact": 3,
+     "wrong_squares": 6
+    },
+    "Dvoretsky's Endgame Manual (2015)": {
+     "boards": 7,
+     "exact": 7,
+     "wrong_squares": 0
+    },
+    "Excalibur electronic Video Games 9.01E-02 User Guide": {
+     "boards": 2,
+     "exact": 2,
+     "wrong_squares": 0
+    },
+    "Grosses schach-handbuch; ein vollsta\u0308ndiger und leicht fassl (1873)": {
+     "boards": 8,
+     "exact": 8,
+     "wrong_squares": 0
+    },
+    "Logical Chess: Move By Move - Every Move Explained (1998)": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "My System (1977)": {
+     "boards": 6,
+     "exact": 6,
+     "wrong_squares": 0
+    },
+    "Rochade Europa Oktober 1999 (1999)": {
+     "boards": 15,
+     "exact": 15,
+     "wrong_squares": 0
+    },
+    "Schach-almanach (1846)": {
+     "boards": 6,
+     "exact": 2,
+     "wrong_squares": 6
+    },
+    "Stamma on the game of chess; containing numerous openings of (1818)": {
+     "boards": 6,
+     "exact": 0,
+     "wrong_squares": 40
+    },
+    "The Complete Book of Chess Strategy: Grandmaster Techniques (1998)": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 2,
+     "exact": 1,
+     "wrong_squares": 1
+    },
+    "Theoretisch-praktisches handbuch des schachspiels .. (1863)": {
+     "boards": 7,
+     "exact": 6,
+     "wrong_squares": 1
+    },
+    "Theory of Chess Openings (Russian) (1984)": {
+     "boards": 3,
+     "exact": 1,
+     "wrong_squares": 2
+    },
+    "Typische Fehler (1980)": {
+     "boards": 9,
+     "exact": 8,
+     "wrong_squares": 1
+    },
+    "Your First Move - Chess for Beginners (1987)": {
+     "boards": 5,
+     "exact": 1,
+     "wrong_squares": 22
+    },
+    "\u0421\u0435\u0440\u0435\u0434\u0438\u043d\u0430 \u0438\u0433\u0440\u044b \u0432 \u0448\u0430\u0445\u043c\u0430\u0442\u043d\u043e\u0439 \u043f\u0430\u0440\u0442\u0438\u0438 (1961)": {
+     "boards": 8,
+     "exact": 8,
+     "wrong_squares": 0
+    },
+    "\u0422\u0435\u043e\u0440\u0438\u044f \u043b\u0430\u0434\u0435\u0439\u043d\u044b\u0445 \u043e\u043a\u043e\u043d\u0447\u0430\u043d\u0438\u0439 (1986)": {
+     "boards": 10,
+     "exact": 10,
+     "wrong_squares": 0
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u0437\u0430\u0434\u0430\u0447\u0438-\u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1987)": {
+     "boards": 8,
+     "exact": 8,
+     "wrong_squares": 0
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 8,
+     "exact": 4,
+     "wrong_squares": 6
+    },
+    "\u0448\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1978)": {
+     "boards": 8,
+     "exact": 6,
+     "wrong_squares": 2
+    }
+   }
+  },
+  "open-board-scanner-v4": {
+   "boards": 212,
+   "exact": 125,
+   "wrong_squares": 342,
+   "milliseconds_per_board": 19.0,
+   "by_group": {
+    "062 Scach D'amor In English (2015)": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "1000 Chess Exercises Mate In 2 Moves (2018)": {
+     "boards": 11,
+     "exact": 11,
+     "wrong_squares": 0
+    },
+    "1001 Combinaciones De Mate": {
+     "boards": 12,
+     "exact": 10,
+     "wrong_squares": 2
+    },
+    "A Primer Of Chess (1935)": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "Ajedrez En Primaria": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 2,
+     "exact": 2,
+     "wrong_squares": 0
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 5,
+     "exact": 3,
+     "wrong_squares": 3
+    },
+    "Ajedrez y su ense\u00f1anza: libro de aperturas (2010)": {
+     "boards": 8,
+     "exact": 8,
+     "wrong_squares": 0
+    },
+    "Berliner Schach-erinnerungen nebst den Spielen des Greco und (1859)": {
+     "boards": 7,
+     "exact": 0,
+     "wrong_squares": 35
+    },
+    "Chess For Young Beginners (1975)": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 4,
+     "exact": 2,
+     "wrong_squares": 2
+    },
+    "Chess Visualization Course - Book 1: General Tactics (2011)": {
+     "boards": 11,
+     "exact": 11,
+     "wrong_squares": 0
+    },
+    "Chess for Beginners - DK": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "Deutsche Schachzeitung : amtl. Organ d. Deutschen Schachbund (1872)": {
+     "boards": 7,
+     "exact": 0,
+     "wrong_squares": 44
+    },
+    "Dvoretsky's Endgame Manual (2015)": {
+     "boards": 7,
+     "exact": 7,
+     "wrong_squares": 0
+    },
+    "Excalibur electronic Video Games 9.01E-02 User Guide": {
+     "boards": 2,
+     "exact": 2,
+     "wrong_squares": 0
+    },
+    "Grosses schach-handbuch; ein vollsta\u0308ndiger und leicht fassl (1873)": {
+     "boards": 8,
+     "exact": 2,
+     "wrong_squares": 15
+    },
+    "Logical Chess: Move By Move - Every Move Explained (1998)": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "My System (1977)": {
+     "boards": 6,
+     "exact": 6,
+     "wrong_squares": 0
+    },
+    "Rochade Europa Oktober 1999 (1999)": {
+     "boards": 15,
+     "exact": 15,
+     "wrong_squares": 0
+    },
+    "Schach-almanach (1846)": {
+     "boards": 6,
+     "exact": 0,
+     "wrong_squares": 43
+    },
+    "Stamma on the game of chess; containing numerous openings of (1818)": {
+     "boards": 6,
+     "exact": 0,
+     "wrong_squares": 51
+    },
+    "The Complete Book of Chess Strategy: Grandmaster Techniques (1998)": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 2,
+     "exact": 0,
+     "wrong_squares": 3
+    },
+    "Theoretisch-praktisches handbuch des schachspiels .. (1863)": {
+     "boards": 7,
+     "exact": 6,
+     "wrong_squares": 1
+    },
+    "Theory of Chess Openings (Russian) (1984)": {
+     "boards": 3,
+     "exact": 0,
+     "wrong_squares": 17
+    },
+    "Typische Fehler (1980)": {
+     "boards": 9,
+     "exact": 1,
+     "wrong_squares": 12
+    },
+    "Your First Move - Chess for Beginners (1987)": {
+     "boards": 5,
+     "exact": 1,
+     "wrong_squares": 45
+    },
+    "\u0421\u0435\u0440\u0435\u0434\u0438\u043d\u0430 \u0438\u0433\u0440\u044b \u0432 \u0448\u0430\u0445\u043c\u0430\u0442\u043d\u043e\u0439 \u043f\u0430\u0440\u0442\u0438\u0438 (1961)": {
+     "boards": 8,
+     "exact": 1,
+     "wrong_squares": 16
+    },
+    "\u0422\u0435\u043e\u0440\u0438\u044f \u043b\u0430\u0434\u0435\u0439\u043d\u044b\u0445 \u043e\u043a\u043e\u043d\u0447\u0430\u043d\u0438\u0439 (1986)": {
+     "boards": 10,
+     "exact": 6,
+     "wrong_squares": 5
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u0437\u0430\u0434\u0430\u0447\u0438-\u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1987)": {
+     "boards": 8,
+     "exact": 2,
+     "wrong_squares": 6
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 8,
+     "exact": 0,
+     "wrong_squares": 28
+    },
+    "\u0448\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1978)": {
+     "boards": 8,
+     "exact": 2,
+     "wrong_squares": 14
+    }
+   }
+  },
+  "chessq-lite-v4-int8": {
+   "boards": 212,
+   "exact": 114,
+   "wrong_squares": 412,
+   "milliseconds_per_board": 407.0,
+   "by_group": {
+    "062 Scach D'amor In English (2015)": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "1000 Chess Exercises Mate In 2 Moves (2018)": {
+     "boards": 11,
+     "exact": 11,
+     "wrong_squares": 0
+    },
+    "1001 Combinaciones De Mate": {
+     "boards": 12,
+     "exact": 0,
+     "wrong_squares": 105
+    },
+    "A Primer Of Chess (1935)": {
+     "boards": 5,
+     "exact": 0,
+     "wrong_squares": 24
+    },
+    "Ajedrez En Primaria": {
+     "boards": 5,
+     "exact": 4,
+     "wrong_squares": 1
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 2,
+     "exact": 1,
+     "wrong_squares": 1
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 5,
+     "exact": 2,
+     "wrong_squares": 13
+    },
+    "Ajedrez y su ense\u00f1anza: libro de aperturas (2010)": {
+     "boards": 8,
+     "exact": 8,
+     "wrong_squares": 0
+    },
+    "Berliner Schach-erinnerungen nebst den Spielen des Greco und (1859)": {
+     "boards": 7,
+     "exact": 4,
+     "wrong_squares": 11
+    },
+    "Chess For Young Beginners (1975)": {
+     "boards": 5,
+     "exact": 0,
+     "wrong_squares": 10
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 4,
+     "exact": 0,
+     "wrong_squares": 13
+    },
+    "Chess Visualization Course - Book 1: General Tactics (2011)": {
+     "boards": 11,
+     "exact": 11,
+     "wrong_squares": 0
+    },
+    "Chess for Beginners - DK": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 1
+    },
+    "Deutsche Schachzeitung : amtl. Organ d. Deutschen Schachbund (1872)": {
+     "boards": 7,
+     "exact": 0,
+     "wrong_squares": 57
+    },
+    "Dvoretsky's Endgame Manual (2015)": {
+     "boards": 7,
+     "exact": 3,
+     "wrong_squares": 8
+    },
+    "Excalibur electronic Video Games 9.01E-02 User Guide": {
+     "boards": 2,
+     "exact": 1,
+     "wrong_squares": 1
+    },
+    "Grosses schach-handbuch; ein vollsta\u0308ndiger und leicht fassl (1873)": {
+     "boards": 8,
+     "exact": 2,
+     "wrong_squares": 34
+    },
+    "Logical Chess: Move By Move - Every Move Explained (1998)": {
+     "boards": 5,
+     "exact": 3,
+     "wrong_squares": 3
+    },
+    "My System (1977)": {
+     "boards": 6,
+     "exact": 5,
+     "wrong_squares": 1
+    },
+    "Rochade Europa Oktober 1999 (1999)": {
+     "boards": 15,
+     "exact": 14,
+     "wrong_squares": 1
+    },
+    "Schach-almanach (1846)": {
+     "boards": 6,
+     "exact": 0,
+     "wrong_squares": 11
+    },
+    "Stamma on the game of chess; containing numerous openings of (1818)": {
+     "boards": 6,
+     "exact": 0,
+     "wrong_squares": 52
+    },
+    "The Complete Book of Chess Strategy: Grandmaster Techniques (1998)": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 2,
+     "exact": 0,
+     "wrong_squares": 3
+    },
+    "Theoretisch-praktisches handbuch des schachspiels .. (1863)": {
+     "boards": 7,
+     "exact": 6,
+     "wrong_squares": 1
+    },
+    "Theory of Chess Openings (Russian) (1984)": {
+     "boards": 3,
+     "exact": 0,
+     "wrong_squares": 9
+    },
+    "Typische Fehler (1980)": {
+     "boards": 9,
+     "exact": 8,
+     "wrong_squares": 2
+    },
+    "Your First Move - Chess for Beginners (1987)": {
+     "boards": 5,
+     "exact": 2,
+     "wrong_squares": 3
+    },
+    "\u0421\u0435\u0440\u0435\u0434\u0438\u043d\u0430 \u0438\u0433\u0440\u044b \u0432 \u0448\u0430\u0445\u043c\u0430\u0442\u043d\u043e\u0439 \u043f\u0430\u0440\u0442\u0438\u0438 (1961)": {
+     "boards": 8,
+     "exact": 5,
+     "wrong_squares": 4
+    },
+    "\u0422\u0435\u043e\u0440\u0438\u044f \u043b\u0430\u0434\u0435\u0439\u043d\u044b\u0445 \u043e\u043a\u043e\u043d\u0447\u0430\u043d\u0438\u0439 (1986)": {
+     "boards": 10,
+     "exact": 8,
+     "wrong_squares": 7
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u0437\u0430\u0434\u0430\u0447\u0438-\u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1987)": {
+     "boards": 8,
+     "exact": 6,
+     "wrong_squares": 2
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 8,
+     "exact": 2,
+     "wrong_squares": 26
+    },
+    "\u0448\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1978)": {
+     "boards": 8,
+     "exact": 2,
+     "wrong_squares": 8
+    }
+   }
+  }
+ },
+ "new_books": {
+  "open-board-scanner": {
+   "boards": 717,
+   "exact": 714,
+   "wrong_squares": 3,
+   "milliseconds_per_board": 5.7,
+   "by_group": {
+    "062 Scach D'amor In English (2015)": {
+     "boards": 4,
+     "exact": 4,
+     "wrong_squares": 0
+    },
+    "1000 Chess Exercises Mate In 2 Moves (2018)": {
+     "boards": 29,
+     "exact": 29,
+     "wrong_squares": 0
+    },
+    "1001 Combinaciones De Mate": {
+     "boards": 28,
+     "exact": 28,
+     "wrong_squares": 0
+    },
+    "A Primer Of Chess (1935)": {
+     "boards": 18,
+     "exact": 18,
+     "wrong_squares": 0
+    },
+    "Ajedrez En Primaria": {
+     "boards": 25,
+     "exact": 25,
+     "wrong_squares": 0
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 7,
+     "exact": 7,
+     "wrong_squares": 0
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 15,
+     "exact": 15,
+     "wrong_squares": 0
+    },
+    "Ajedrez y su ense\u00f1anza: libro de aperturas (2010)": {
+     "boards": 32,
+     "exact": 32,
+     "wrong_squares": 0
+    },
+    "Analisis del juego de ajedrez: Libro a proposito para que pu (1874)": {
+     "boards": 2,
+     "exact": 2,
+     "wrong_squares": 0
+    },
+    "Berliner Schach-erinnerungen nebst den Spielen des Greco und (1859)": {
+     "boards": 30,
+     "exact": 30,
+     "wrong_squares": 0
+    },
+    "Chess For Young Beginners (1975)": {
+     "boards": 11,
+     "exact": 11,
+     "wrong_squares": 0
+    },
+    "Chess Fundamentals - Forward Chess sample": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 11,
+     "exact": 11,
+     "wrong_squares": 0
+    },
+    "Chess Visualization Course - Book 1: General Tactics (2011)": {
+     "boards": 32,
+     "exact": 32,
+     "wrong_squares": 0
+    },
+    "Chess for Beginners - DK": {
+     "boards": 3,
+     "exact": 3,
+     "wrong_squares": 0
+    },
+    "Deutsche Schachzeitung : amtl. Organ d. Deutschen Schachbund (1872)": {
+     "boards": 30,
+     "exact": 29,
+     "wrong_squares": 1
+    },
+    "Dvoretsky's Endgame Manual (2015)": {
+     "boards": 19,
+     "exact": 19,
+     "wrong_squares": 0
+    },
+    "Grosses schach-handbuch; ein vollsta\u0308ndiger und leicht fassl (1873)": {
+     "boards": 31,
+     "exact": 31,
+     "wrong_squares": 0
+    },
+    "Key Chess Puzzles: Sacrificial Chess": {
+     "boards": 2,
+     "exact": 2,
+     "wrong_squares": 0
+    },
+    "Logical Chess: Move By Move - Every Move Explained (1998)": {
+     "boards": 21,
+     "exact": 21,
+     "wrong_squares": 0
+    },
+    "My System (1977)": {
+     "boards": 20,
+     "exact": 20,
+     "wrong_squares": 0
+    },
+    "Rochade Europa Oktober 1999 (1999)": {
+     "boards": 26,
+     "exact": 26,
+     "wrong_squares": 0
+    },
+    "Schach-almanach (1846)": {
+     "boards": 25,
+     "exact": 25,
+     "wrong_squares": 0
+    },
+    "Stamma on the game of chess; containing numerous openings of (1818)": {
+     "boards": 22,
+     "exact": 20,
+     "wrong_squares": 2
+    },
+    "The Complete Book of Chess Strategy: Grandmaster Techniques (1998)": {
+     "boards": 16,
+     "exact": 16,
+     "wrong_squares": 0
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 6,
+     "exact": 6,
+     "wrong_squares": 0
+    },
+    "Theoretisch-praktisches handbuch des schachspiels .. (1863)": {
+     "boards": 32,
+     "exact": 32,
+     "wrong_squares": 0
+    },
+    "Theory of Chess Openings (Russian) (1984)": {
+     "boards": 11,
+     "exact": 11,
+     "wrong_squares": 0
+    },
+    "Typische Fehler (1980)": {
+     "boards": 31,
+     "exact": 31,
+     "wrong_squares": 0
+    },
+    "Your First Move - Chess for Beginners (1987)": {
+     "boards": 20,
+     "exact": 20,
+     "wrong_squares": 0
+    },
+    "\u0421\u0435\u0440\u0435\u0434\u0438\u043d\u0430 \u0438\u0433\u0440\u044b \u0432 \u0448\u0430\u0445\u043c\u0430\u0442\u043d\u043e\u0439 \u043f\u0430\u0440\u0442\u0438\u0438 (1961)": {
+     "boards": 33,
+     "exact": 33,
+     "wrong_squares": 0
+    },
+    "\u0422\u0435\u043e\u0440\u0438\u044f \u043b\u0430\u0434\u0435\u0439\u043d\u044b\u0445 \u043e\u043a\u043e\u043d\u0447\u0430\u043d\u0438\u0439 (1986)": {
+     "boards": 31,
+     "exact": 31,
+     "wrong_squares": 0
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u0437\u0430\u0434\u0430\u0447\u0438-\u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1987)": {
+     "boards": 34,
+     "exact": 34,
+     "wrong_squares": 0
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 28,
+     "exact": 28,
+     "wrong_squares": 0
+    },
+    "\u0448\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1978)": {
+     "boards": 31,
+     "exact": 31,
+     "wrong_squares": 0
+    }
+   }
+  },
+  "open-board-scanner-v5": {
+   "boards": 717,
+   "exact": 587,
+   "wrong_squares": 332,
+   "milliseconds_per_board": 9.0,
+   "by_group": {
+    "062 Scach D'amor In English (2015)": {
+     "boards": 4,
+     "exact": 4,
+     "wrong_squares": 0
+    },
+    "1000 Chess Exercises Mate In 2 Moves (2018)": {
+     "boards": 29,
+     "exact": 29,
+     "wrong_squares": 0
+    },
+    "1001 Combinaciones De Mate": {
+     "boards": 28,
+     "exact": 22,
+     "wrong_squares": 6
+    },
+    "A Primer Of Chess (1935)": {
+     "boards": 18,
+     "exact": 18,
+     "wrong_squares": 0
+    },
+    "Ajedrez En Primaria": {
+     "boards": 25,
+     "exact": 24,
+     "wrong_squares": 1
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 7,
+     "exact": 5,
+     "wrong_squares": 2
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 15,
+     "exact": 12,
+     "wrong_squares": 3
+    },
+    "Ajedrez y su ense\u00f1anza: libro de aperturas (2010)": {
+     "boards": 32,
+     "exact": 32,
+     "wrong_squares": 0
+    },
+    "Analisis del juego de ajedrez: Libro a proposito para que pu (1874)": {
+     "boards": 2,
+     "exact": 1,
+     "wrong_squares": 1
+    },
+    "Berliner Schach-erinnerungen nebst den Spielen des Greco und (1859)": {
+     "boards": 30,
+     "exact": 23,
+     "wrong_squares": 8
+    },
+    "Chess For Young Beginners (1975)": {
+     "boards": 11,
+     "exact": 11,
+     "wrong_squares": 0
+    },
+    "Chess Fundamentals - Forward Chess sample": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 11,
+     "exact": 11,
+     "wrong_squares": 0
+    },
+    "Chess Visualization Course - Book 1: General Tactics (2011)": {
+     "boards": 32,
+     "exact": 32,
+     "wrong_squares": 0
+    },
+    "Chess for Beginners - DK": {
+     "boards": 3,
+     "exact": 3,
+     "wrong_squares": 0
+    },
+    "Deutsche Schachzeitung : amtl. Organ d. Deutschen Schachbund (1872)": {
+     "boards": 30,
+     "exact": 15,
+     "wrong_squares": 32
+    },
+    "Dvoretsky's Endgame Manual (2015)": {
+     "boards": 19,
+     "exact": 18,
+     "wrong_squares": 1
+    },
+    "Grosses schach-handbuch; ein vollsta\u0308ndiger und leicht fassl (1873)": {
+     "boards": 31,
+     "exact": 30,
+     "wrong_squares": 1
+    },
+    "Key Chess Puzzles: Sacrificial Chess": {
+     "boards": 2,
+     "exact": 2,
+     "wrong_squares": 0
+    },
+    "Logical Chess: Move By Move - Every Move Explained (1998)": {
+     "boards": 21,
+     "exact": 21,
+     "wrong_squares": 0
+    },
+    "My System (1977)": {
+     "boards": 20,
+     "exact": 20,
+     "wrong_squares": 0
+    },
+    "Rochade Europa Oktober 1999 (1999)": {
+     "boards": 26,
+     "exact": 26,
+     "wrong_squares": 0
+    },
+    "Schach-almanach (1846)": {
+     "boards": 25,
+     "exact": 14,
+     "wrong_squares": 13
+    },
+    "Stamma on the game of chess; containing numerous openings of (1818)": {
+     "boards": 22,
+     "exact": 0,
+     "wrong_squares": 139
+    },
+    "The Complete Book of Chess Strategy: Grandmaster Techniques (1998)": {
+     "boards": 16,
+     "exact": 16,
+     "wrong_squares": 0
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 6,
+     "exact": 4,
+     "wrong_squares": 2
+    },
+    "Theoretisch-praktisches handbuch des schachspiels .. (1863)": {
+     "boards": 32,
+     "exact": 30,
+     "wrong_squares": 2
+    },
+    "Theory of Chess Openings (Russian) (1984)": {
+     "boards": 11,
+     "exact": 7,
+     "wrong_squares": 6
+    },
+    "Typische Fehler (1980)": {
+     "boards": 31,
+     "exact": 30,
+     "wrong_squares": 1
+    },
+    "Your First Move - Chess for Beginners (1987)": {
+     "boards": 20,
+     "exact": 0,
+     "wrong_squares": 75
+    },
+    "\u0421\u0435\u0440\u0435\u0434\u0438\u043d\u0430 \u0438\u0433\u0440\u044b \u0432 \u0448\u0430\u0445\u043c\u0430\u0442\u043d\u043e\u0439 \u043f\u0430\u0440\u0442\u0438\u0438 (1961)": {
+     "boards": 33,
+     "exact": 32,
+     "wrong_squares": 1
+    },
+    "\u0422\u0435\u043e\u0440\u0438\u044f \u043b\u0430\u0434\u0435\u0439\u043d\u044b\u0445 \u043e\u043a\u043e\u043d\u0447\u0430\u043d\u0438\u0439 (1986)": {
+     "boards": 31,
+     "exact": 29,
+     "wrong_squares": 2
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u0437\u0430\u0434\u0430\u0447\u0438-\u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1987)": {
+     "boards": 34,
+     "exact": 34,
+     "wrong_squares": 0
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 28,
+     "exact": 15,
+     "wrong_squares": 20
+    },
+    "\u0448\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1978)": {
+     "boards": 31,
+     "exact": 16,
+     "wrong_squares": 16
+    }
+   }
+  },
+  "open-board-scanner-v4": {
+   "boards": 717,
+   "exact": 401,
+   "wrong_squares": 1345,
+   "milliseconds_per_board": 8.5,
+   "by_group": {
+    "062 Scach D'amor In English (2015)": {
+     "boards": 4,
+     "exact": 4,
+     "wrong_squares": 0
+    },
+    "1000 Chess Exercises Mate In 2 Moves (2018)": {
+     "boards": 29,
+     "exact": 29,
+     "wrong_squares": 0
+    },
+    "1001 Combinaciones De Mate": {
+     "boards": 28,
+     "exact": 26,
+     "wrong_squares": 2
+    },
+    "A Primer Of Chess (1935)": {
+     "boards": 18,
+     "exact": 13,
+     "wrong_squares": 5
+    },
+    "Ajedrez En Primaria": {
+     "boards": 25,
+     "exact": 25,
+     "wrong_squares": 0
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 7,
+     "exact": 5,
+     "wrong_squares": 2
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 15,
+     "exact": 13,
+     "wrong_squares": 2
+    },
+    "Ajedrez y su ense\u00f1anza: libro de aperturas (2010)": {
+     "boards": 32,
+     "exact": 32,
+     "wrong_squares": 0
+    },
+    "Analisis del juego de ajedrez: Libro a proposito para que pu (1874)": {
+     "boards": 2,
+     "exact": 2,
+     "wrong_squares": 0
+    },
+    "Berliner Schach-erinnerungen nebst den Spielen des Greco und (1859)": {
+     "boards": 30,
+     "exact": 0,
+     "wrong_squares": 191
+    },
+    "Chess For Young Beginners (1975)": {
+     "boards": 11,
+     "exact": 11,
+     "wrong_squares": 0
+    },
+    "Chess Fundamentals - Forward Chess sample": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 11,
+     "exact": 10,
+     "wrong_squares": 3
+    },
+    "Chess Visualization Course - Book 1: General Tactics (2011)": {
+     "boards": 32,
+     "exact": 32,
+     "wrong_squares": 0
+    },
+    "Chess for Beginners - DK": {
+     "boards": 3,
+     "exact": 3,
+     "wrong_squares": 0
+    },
+    "Deutsche Schachzeitung : amtl. Organ d. Deutschen Schachbund (1872)": {
+     "boards": 30,
+     "exact": 3,
+     "wrong_squares": 170
+    },
+    "Dvoretsky's Endgame Manual (2015)": {
+     "boards": 19,
+     "exact": 19,
+     "wrong_squares": 0
+    },
+    "Grosses schach-handbuch; ein vollsta\u0308ndiger und leicht fassl (1873)": {
+     "boards": 31,
+     "exact": 4,
+     "wrong_squares": 114
+    },
+    "Key Chess Puzzles: Sacrificial Chess": {
+     "boards": 2,
+     "exact": 2,
+     "wrong_squares": 0
+    },
+    "Logical Chess: Move By Move - Every Move Explained (1998)": {
+     "boards": 21,
+     "exact": 21,
+     "wrong_squares": 0
+    },
+    "My System (1977)": {
+     "boards": 20,
+     "exact": 20,
+     "wrong_squares": 0
+    },
+    "Rochade Europa Oktober 1999 (1999)": {
+     "boards": 26,
+     "exact": 26,
+     "wrong_squares": 0
+    },
+    "Schach-almanach (1846)": {
+     "boards": 25,
+     "exact": 0,
+     "wrong_squares": 165
+    },
+    "Stamma on the game of chess; containing numerous openings of (1818)": {
+     "boards": 22,
+     "exact": 0,
+     "wrong_squares": 166
+    },
+    "The Complete Book of Chess Strategy: Grandmaster Techniques (1998)": {
+     "boards": 16,
+     "exact": 16,
+     "wrong_squares": 0
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 6,
+     "exact": 1,
+     "wrong_squares": 17
+    },
+    "Theoretisch-praktisches handbuch des schachspiels .. (1863)": {
+     "boards": 32,
+     "exact": 22,
+     "wrong_squares": 17
+    },
+    "Theory of Chess Openings (Russian) (1984)": {
+     "boards": 11,
+     "exact": 0,
+     "wrong_squares": 62
+    },
+    "Typische Fehler (1980)": {
+     "boards": 31,
+     "exact": 7,
+     "wrong_squares": 36
+    },
+    "Your First Move - Chess for Beginners (1987)": {
+     "boards": 20,
+     "exact": 0,
+     "wrong_squares": 182
+    },
+    "\u0421\u0435\u0440\u0435\u0434\u0438\u043d\u0430 \u0438\u0433\u0440\u044b \u0432 \u0448\u0430\u0445\u043c\u0430\u0442\u043d\u043e\u0439 \u043f\u0430\u0440\u0442\u0438\u0438 (1961)": {
+     "boards": 33,
+     "exact": 5,
+     "wrong_squares": 62
+    },
+    "\u0422\u0435\u043e\u0440\u0438\u044f \u043b\u0430\u0434\u0435\u0439\u043d\u044b\u0445 \u043e\u043a\u043e\u043d\u0447\u0430\u043d\u0438\u0439 (1986)": {
+     "boards": 31,
+     "exact": 15,
+     "wrong_squares": 21
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u0437\u0430\u0434\u0430\u0447\u0438-\u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1987)": {
+     "boards": 34,
+     "exact": 24,
+     "wrong_squares": 13
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 28,
+     "exact": 6,
+     "wrong_squares": 59
+    },
+    "\u0448\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1978)": {
+     "boards": 31,
+     "exact": 4,
+     "wrong_squares": 56
+    }
+   }
+  },
+  "chessq-lite-v4-int8": {
+   "boards": 717,
+   "exact": 523,
+   "wrong_squares": 527,
+   "milliseconds_per_board": 425.6,
+   "by_group": {
+    "062 Scach D'amor In English (2015)": {
+     "boards": 4,
+     "exact": 2,
+     "wrong_squares": 2
+    },
+    "1000 Chess Exercises Mate In 2 Moves (2018)": {
+     "boards": 29,
+     "exact": 28,
+     "wrong_squares": 5
+    },
+    "1001 Combinaciones De Mate": {
+     "boards": 28,
+     "exact": 22,
+     "wrong_squares": 7
+    },
+    "A Primer Of Chess (1935)": {
+     "boards": 18,
+     "exact": 16,
+     "wrong_squares": 4
+    },
+    "Ajedrez En Primaria": {
+     "boards": 25,
+     "exact": 23,
+     "wrong_squares": 2
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 7,
+     "exact": 5,
+     "wrong_squares": 2
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 15,
+     "exact": 12,
+     "wrong_squares": 13
+    },
+    "Ajedrez y su ense\u00f1anza: libro de aperturas (2010)": {
+     "boards": 32,
+     "exact": 32,
+     "wrong_squares": 0
+    },
+    "Analisis del juego de ajedrez: Libro a proposito para que pu (1874)": {
+     "boards": 2,
+     "exact": 0,
+     "wrong_squares": 10
+    },
+    "Berliner Schach-erinnerungen nebst den Spielen des Greco und (1859)": {
+     "boards": 30,
+     "exact": 21,
+     "wrong_squares": 20
+    },
+    "Chess For Young Beginners (1975)": {
+     "boards": 11,
+     "exact": 10,
+     "wrong_squares": 2
+    },
+    "Chess Fundamentals - Forward Chess sample": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 11,
+     "exact": 7,
+     "wrong_squares": 9
+    },
+    "Chess Visualization Course - Book 1: General Tactics (2011)": {
+     "boards": 32,
+     "exact": 32,
+     "wrong_squares": 0
+    },
+    "Chess for Beginners - DK": {
+     "boards": 3,
+     "exact": 2,
+     "wrong_squares": 2
+    },
+    "Deutsche Schachzeitung : amtl. Organ d. Deutschen Schachbund (1872)": {
+     "boards": 30,
+     "exact": 6,
+     "wrong_squares": 79
+    },
+    "Dvoretsky's Endgame Manual (2015)": {
+     "boards": 19,
+     "exact": 19,
+     "wrong_squares": 0
+    },
+    "Grosses schach-handbuch; ein vollsta\u0308ndiger und leicht fassl (1873)": {
+     "boards": 31,
+     "exact": 17,
+     "wrong_squares": 34
+    },
+    "Key Chess Puzzles: Sacrificial Chess": {
+     "boards": 2,
+     "exact": 2,
+     "wrong_squares": 0
+    },
+    "Logical Chess: Move By Move - Every Move Explained (1998)": {
+     "boards": 21,
+     "exact": 19,
+     "wrong_squares": 2
+    },
+    "My System (1977)": {
+     "boards": 20,
+     "exact": 20,
+     "wrong_squares": 0
+    },
+    "Rochade Europa Oktober 1999 (1999)": {
+     "boards": 26,
+     "exact": 26,
+     "wrong_squares": 0
+    },
+    "Schach-almanach (1846)": {
+     "boards": 25,
+     "exact": 7,
+     "wrong_squares": 39
+    },
+    "Stamma on the game of chess; containing numerous openings of (1818)": {
+     "boards": 22,
+     "exact": 0,
+     "wrong_squares": 168
+    },
+    "The Complete Book of Chess Strategy: Grandmaster Techniques (1998)": {
+     "boards": 16,
+     "exact": 16,
+     "wrong_squares": 0
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 6,
+     "exact": 4,
+     "wrong_squares": 4
+    },
+    "Theoretisch-praktisches handbuch des schachspiels .. (1863)": {
+     "boards": 32,
+     "exact": 29,
+     "wrong_squares": 3
+    },
+    "Theory of Chess Openings (Russian) (1984)": {
+     "boards": 11,
+     "exact": 9,
+     "wrong_squares": 3
+    },
+    "Typische Fehler (1980)": {
+     "boards": 31,
+     "exact": 26,
+     "wrong_squares": 5
+    },
+    "Your First Move - Chess for Beginners (1987)": {
+     "boards": 20,
+     "exact": 18,
+     "wrong_squares": 2
+    },
+    "\u0421\u0435\u0440\u0435\u0434\u0438\u043d\u0430 \u0438\u0433\u0440\u044b \u0432 \u0448\u0430\u0445\u043c\u0430\u0442\u043d\u043e\u0439 \u043f\u0430\u0440\u0442\u0438\u0438 (1961)": {
+     "boards": 33,
+     "exact": 15,
+     "wrong_squares": 22
+    },
+    "\u0422\u0435\u043e\u0440\u0438\u044f \u043b\u0430\u0434\u0435\u0439\u043d\u044b\u0445 \u043e\u043a\u043e\u043d\u0447\u0430\u043d\u0438\u0439 (1986)": {
+     "boards": 31,
+     "exact": 25,
+     "wrong_squares": 14
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u0437\u0430\u0434\u0430\u0447\u0438-\u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1987)": {
+     "boards": 34,
+     "exact": 29,
+     "wrong_squares": 10
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 28,
+     "exact": 10,
+     "wrong_squares": 34
+    },
+    "\u0448\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1978)": {
+     "boards": 31,
+     "exact": 13,
+     "wrong_squares": 30
+    }
+   }
+  },
+  "fenshot": {
+   "boards": 717,
+   "exact": 226,
+   "wrong_squares": 2859,
+   "milliseconds_per_board": 6.6,
+   "by_group": {
+    "062 Scach D'amor In English (2015)": {
+     "boards": 4,
+     "exact": 3,
+     "wrong_squares": 5
+    },
+    "1000 Chess Exercises Mate In 2 Moves (2018)": {
+     "boards": 29,
+     "exact": 29,
+     "wrong_squares": 0
+    },
+    "1001 Combinaciones De Mate": {
+     "boards": 28,
+     "exact": 2,
+     "wrong_squares": 82
+    },
+    "A Primer Of Chess (1935)": {
+     "boards": 18,
+     "exact": 8,
+     "wrong_squares": 14
+    },
+    "Ajedrez En Primaria": {
+     "boards": 25,
+     "exact": 4,
+     "wrong_squares": 64
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 7,
+     "exact": 3,
+     "wrong_squares": 8
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 15,
+     "exact": 11,
+     "wrong_squares": 5
+    },
+    "Ajedrez y su ense\u00f1anza: libro de aperturas (2010)": {
+     "boards": 32,
+     "exact": 23,
+     "wrong_squares": 16
+    },
+    "Analisis del juego de ajedrez: Libro a proposito para que pu (1874)": {
+     "boards": 2,
+     "exact": 0,
+     "wrong_squares": 50
+    },
+    "Berliner Schach-erinnerungen nebst den Spielen des Greco und (1859)": {
+     "boards": 30,
+     "exact": 4,
+     "wrong_squares": 166
+    },
+    "Chess For Young Beginners (1975)": {
+     "boards": 11,
+     "exact": 1,
+     "wrong_squares": 66
+    },
+    "Chess Fundamentals - Forward Chess sample": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 3
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 11,
+     "exact": 7,
+     "wrong_squares": 5
+    },
+    "Chess Visualization Course - Book 1: General Tactics (2011)": {
+     "boards": 32,
+     "exact": 12,
+     "wrong_squares": 187
+    },
+    "Chess for Beginners - DK": {
+     "boards": 3,
+     "exact": 2,
+     "wrong_squares": 1
+    },
+    "Deutsche Schachzeitung : amtl. Organ d. Deutschen Schachbund (1872)": {
+     "boards": 30,
+     "exact": 0,
+     "wrong_squares": 259
+    },
+    "Dvoretsky's Endgame Manual (2015)": {
+     "boards": 19,
+     "exact": 15,
+     "wrong_squares": 4
+    },
+    "Grosses schach-handbuch; ein vollsta\u0308ndiger und leicht fassl (1873)": {
+     "boards": 31,
+     "exact": 0,
+     "wrong_squares": 255
+    },
+    "Key Chess Puzzles: Sacrificial Chess": {
+     "boards": 2,
+     "exact": 2,
+     "wrong_squares": 0
+    },
+    "Logical Chess: Move By Move - Every Move Explained (1998)": {
+     "boards": 21,
+     "exact": 0,
+     "wrong_squares": 81
+    },
+    "My System (1977)": {
+     "boards": 20,
+     "exact": 20,
+     "wrong_squares": 0
+    },
+    "Rochade Europa Oktober 1999 (1999)": {
+     "boards": 26,
+     "exact": 13,
+     "wrong_squares": 21
+    },
+    "Schach-almanach (1846)": {
+     "boards": 25,
+     "exact": 0,
+     "wrong_squares": 150
+    },
+    "Stamma on the game of chess; containing numerous openings of (1818)": {
+     "boards": 22,
+     "exact": 0,
+     "wrong_squares": 206
+    },
+    "The Complete Book of Chess Strategy: Grandmaster Techniques (1998)": {
+     "boards": 16,
+     "exact": 11,
+     "wrong_squares": 7
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 6,
+     "exact": 3,
+     "wrong_squares": 17
+    },
+    "Theoretisch-praktisches handbuch des schachspiels .. (1863)": {
+     "boards": 32,
+     "exact": 9,
+     "wrong_squares": 128
+    },
+    "Theory of Chess Openings (Russian) (1984)": {
+     "boards": 11,
+     "exact": 0,
+     "wrong_squares": 221
+    },
+    "Typische Fehler (1980)": {
+     "boards": 31,
+     "exact": 2,
+     "wrong_squares": 89
+    },
+    "Your First Move - Chess for Beginners (1987)": {
+     "boards": 20,
+     "exact": 0,
+     "wrong_squares": 179
+    },
+    "\u0421\u0435\u0440\u0435\u0434\u0438\u043d\u0430 \u0438\u0433\u0440\u044b \u0432 \u0448\u0430\u0445\u043c\u0430\u0442\u043d\u043e\u0439 \u043f\u0430\u0440\u0442\u0438\u0438 (1961)": {
+     "boards": 33,
+     "exact": 1,
+     "wrong_squares": 192
+    },
+    "\u0422\u0435\u043e\u0440\u0438\u044f \u043b\u0430\u0434\u0435\u0439\u043d\u044b\u0445 \u043e\u043a\u043e\u043d\u0447\u0430\u043d\u0438\u0439 (1986)": {
+     "boards": 31,
+     "exact": 9,
+     "wrong_squares": 74
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u0437\u0430\u0434\u0430\u0447\u0438-\u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1987)": {
+     "boards": 34,
+     "exact": 25,
+     "wrong_squares": 11
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 28,
+     "exact": 4,
+     "wrong_squares": 200
+    },
+    "\u0448\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1978)": {
+     "boards": 31,
+     "exact": 3,
+     "wrong_squares": 93
+    }
+   }
+  },
+  "fenify": {
+   "boards": 717,
+   "exact": 482,
+   "wrong_squares": 692,
+   "milliseconds_per_board": 259.1,
+   "by_group": {
+    "062 Scach D'amor In English (2015)": {
+     "boards": 4,
+     "exact": 4,
+     "wrong_squares": 0
+    },
+    "1000 Chess Exercises Mate In 2 Moves (2018)": {
+     "boards": 29,
+     "exact": 28,
+     "wrong_squares": 1
+    },
+    "1001 Combinaciones De Mate": {
+     "boards": 28,
+     "exact": 22,
+     "wrong_squares": 6
+    },
+    "A Primer Of Chess (1935)": {
+     "boards": 18,
+     "exact": 16,
+     "wrong_squares": 3
+    },
+    "Ajedrez En Primaria": {
+     "boards": 25,
+     "exact": 22,
+     "wrong_squares": 3
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 7,
+     "exact": 5,
+     "wrong_squares": 2
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 15,
+     "exact": 12,
+     "wrong_squares": 4
+    },
+    "Ajedrez y su ense\u00f1anza: libro de aperturas (2010)": {
+     "boards": 32,
+     "exact": 32,
+     "wrong_squares": 0
+    },
+    "Analisis del juego de ajedrez: Libro a proposito para que pu (1874)": {
+     "boards": 2,
+     "exact": 0,
+     "wrong_squares": 28
+    },
+    "Berliner Schach-erinnerungen nebst den Spielen des Greco und (1859)": {
+     "boards": 30,
+     "exact": 19,
+     "wrong_squares": 17
+    },
+    "Chess For Young Beginners (1975)": {
+     "boards": 11,
+     "exact": 11,
+     "wrong_squares": 0
+    },
+    "Chess Fundamentals - Forward Chess sample": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 11,
+     "exact": 11,
+     "wrong_squares": 0
+    },
+    "Chess Visualization Course - Book 1: General Tactics (2011)": {
+     "boards": 32,
+     "exact": 32,
+     "wrong_squares": 0
+    },
+    "Chess for Beginners - DK": {
+     "boards": 3,
+     "exact": 3,
+     "wrong_squares": 0
+    },
+    "Deutsche Schachzeitung : amtl. Organ d. Deutschen Schachbund (1872)": {
+     "boards": 30,
+     "exact": 7,
+     "wrong_squares": 59
+    },
+    "Dvoretsky's Endgame Manual (2015)": {
+     "boards": 19,
+     "exact": 19,
+     "wrong_squares": 0
+    },
+    "Grosses schach-handbuch; ein vollsta\u0308ndiger und leicht fassl (1873)": {
+     "boards": 31,
+     "exact": 11,
+     "wrong_squares": 43
+    },
+    "Key Chess Puzzles: Sacrificial Chess": {
+     "boards": 2,
+     "exact": 0,
+     "wrong_squares": 2
+    },
+    "Logical Chess: Move By Move - Every Move Explained (1998)": {
+     "boards": 21,
+     "exact": 21,
+     "wrong_squares": 0
+    },
+    "My System (1977)": {
+     "boards": 20,
+     "exact": 20,
+     "wrong_squares": 0
+    },
+    "Rochade Europa Oktober 1999 (1999)": {
+     "boards": 26,
+     "exact": 25,
+     "wrong_squares": 1
+    },
+    "Schach-almanach (1846)": {
+     "boards": 25,
+     "exact": 4,
+     "wrong_squares": 62
+    },
+    "Stamma on the game of chess; containing numerous openings of (1818)": {
+     "boards": 22,
+     "exact": 0,
+     "wrong_squares": 126
+    },
+    "The Complete Book of Chess Strategy: Grandmaster Techniques (1998)": {
+     "boards": 16,
+     "exact": 15,
+     "wrong_squares": 1
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 6,
+     "exact": 1,
+     "wrong_squares": 13
+    },
+    "Theoretisch-praktisches handbuch des schachspiels .. (1863)": {
+     "boards": 32,
+     "exact": 24,
+     "wrong_squares": 9
+    },
+    "Theory of Chess Openings (Russian) (1984)": {
+     "boards": 11,
+     "exact": 1,
+     "wrong_squares": 28
+    },
+    "Typische Fehler (1980)": {
+     "boards": 31,
+     "exact": 21,
+     "wrong_squares": 12
+    },
+    "Your First Move - Chess for Beginners (1987)": {
+     "boards": 20,
+     "exact": 0,
+     "wrong_squares": 148
+    },
+    "\u0421\u0435\u0440\u0435\u0434\u0438\u043d\u0430 \u0438\u0433\u0440\u044b \u0432 \u0448\u0430\u0445\u043c\u0430\u0442\u043d\u043e\u0439 \u043f\u0430\u0440\u0442\u0438\u0438 (1961)": {
+     "boards": 33,
+     "exact": 20,
+     "wrong_squares": 17
+    },
+    "\u0422\u0435\u043e\u0440\u0438\u044f \u043b\u0430\u0434\u0435\u0439\u043d\u044b\u0445 \u043e\u043a\u043e\u043d\u0447\u0430\u043d\u0438\u0439 (1986)": {
+     "boards": 31,
+     "exact": 24,
+     "wrong_squares": 8
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u0437\u0430\u0434\u0430\u0447\u0438-\u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1987)": {
+     "boards": 34,
+     "exact": 32,
+     "wrong_squares": 2
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 28,
+     "exact": 4,
+     "wrong_squares": 67
+    },
+    "\u0448\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1978)": {
+     "boards": 31,
+     "exact": 15,
+     "wrong_squares": 30
+    }
+   }
+  }
+ },
+ "new_books_whole_image": {
+  "open-board-scanner": {
+   "boards": 717,
+   "exact": 710,
+   "wrong_squares": 8,
+   "milliseconds_per_board": 18.7,
+   "by_group": {
+    "062 Scach D'amor In English (2015)": {
+     "boards": 4,
+     "exact": 4,
+     "wrong_squares": 0
+    },
+    "1000 Chess Exercises Mate In 2 Moves (2018)": {
+     "boards": 29,
+     "exact": 29,
+     "wrong_squares": 0
+    },
+    "1001 Combinaciones De Mate": {
+     "boards": 28,
+     "exact": 28,
+     "wrong_squares": 0
+    },
+    "A Primer Of Chess (1935)": {
+     "boards": 18,
+     "exact": 18,
+     "wrong_squares": 0
+    },
+    "Ajedrez En Primaria": {
+     "boards": 25,
+     "exact": 25,
+     "wrong_squares": 0
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 7,
+     "exact": 7,
+     "wrong_squares": 0
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 15,
+     "exact": 15,
+     "wrong_squares": 0
+    },
+    "Ajedrez y su ense\u00f1anza: libro de aperturas (2010)": {
+     "boards": 32,
+     "exact": 32,
+     "wrong_squares": 0
+    },
+    "Analisis del juego de ajedrez: Libro a proposito para que pu (1874)": {
+     "boards": 2,
+     "exact": 2,
+     "wrong_squares": 0
+    },
+    "Berliner Schach-erinnerungen nebst den Spielen des Greco und (1859)": {
+     "boards": 30,
+     "exact": 29,
+     "wrong_squares": 1
+    },
+    "Chess For Young Beginners (1975)": {
+     "boards": 11,
+     "exact": 11,
+     "wrong_squares": 0
+    },
+    "Chess Fundamentals - Forward Chess sample": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 11,
+     "exact": 11,
+     "wrong_squares": 0
+    },
+    "Chess Visualization Course - Book 1: General Tactics (2011)": {
+     "boards": 32,
+     "exact": 32,
+     "wrong_squares": 0
+    },
+    "Chess for Beginners - DK": {
+     "boards": 3,
+     "exact": 3,
+     "wrong_squares": 0
+    },
+    "Deutsche Schachzeitung : amtl. Organ d. Deutschen Schachbund (1872)": {
+     "boards": 30,
+     "exact": 27,
+     "wrong_squares": 4
+    },
+    "Dvoretsky's Endgame Manual (2015)": {
+     "boards": 19,
+     "exact": 19,
+     "wrong_squares": 0
+    },
+    "Grosses schach-handbuch; ein vollsta\u0308ndiger und leicht fassl (1873)": {
+     "boards": 31,
+     "exact": 31,
+     "wrong_squares": 0
+    },
+    "Key Chess Puzzles: Sacrificial Chess": {
+     "boards": 2,
+     "exact": 2,
+     "wrong_squares": 0
+    },
+    "Logical Chess: Move By Move - Every Move Explained (1998)": {
+     "boards": 21,
+     "exact": 21,
+     "wrong_squares": 0
+    },
+    "My System (1977)": {
+     "boards": 20,
+     "exact": 20,
+     "wrong_squares": 0
+    },
+    "Rochade Europa Oktober 1999 (1999)": {
+     "boards": 26,
+     "exact": 26,
+     "wrong_squares": 0
+    },
+    "Schach-almanach (1846)": {
+     "boards": 25,
+     "exact": 25,
+     "wrong_squares": 0
+    },
+    "Stamma on the game of chess; containing numerous openings of (1818)": {
+     "boards": 22,
+     "exact": 21,
+     "wrong_squares": 1
+    },
+    "The Complete Book of Chess Strategy: Grandmaster Techniques (1998)": {
+     "boards": 16,
+     "exact": 16,
+     "wrong_squares": 0
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 6,
+     "exact": 6,
+     "wrong_squares": 0
+    },
+    "Theoretisch-praktisches handbuch des schachspiels .. (1863)": {
+     "boards": 32,
+     "exact": 32,
+     "wrong_squares": 0
+    },
+    "Theory of Chess Openings (Russian) (1984)": {
+     "boards": 11,
+     "exact": 11,
+     "wrong_squares": 0
+    },
+    "Typische Fehler (1980)": {
+     "boards": 31,
+     "exact": 31,
+     "wrong_squares": 0
+    },
+    "Your First Move - Chess for Beginners (1987)": {
+     "boards": 20,
+     "exact": 20,
+     "wrong_squares": 0
+    },
+    "\u0421\u0435\u0440\u0435\u0434\u0438\u043d\u0430 \u0438\u0433\u0440\u044b \u0432 \u0448\u0430\u0445\u043c\u0430\u0442\u043d\u043e\u0439 \u043f\u0430\u0440\u0442\u0438\u0438 (1961)": {
+     "boards": 33,
+     "exact": 33,
+     "wrong_squares": 0
+    },
+    "\u0422\u0435\u043e\u0440\u0438\u044f \u043b\u0430\u0434\u0435\u0439\u043d\u044b\u0445 \u043e\u043a\u043e\u043d\u0447\u0430\u043d\u0438\u0439 (1986)": {
+     "boards": 31,
+     "exact": 30,
+     "wrong_squares": 1
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u0437\u0430\u0434\u0430\u0447\u0438-\u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1987)": {
+     "boards": 34,
+     "exact": 34,
+     "wrong_squares": 0
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 28,
+     "exact": 28,
+     "wrong_squares": 0
+    },
+    "\u0448\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1978)": {
+     "boards": 31,
+     "exact": 30,
+     "wrong_squares": 1
+    }
+   }
+  },
+  "open-board-scanner-v5": {
+   "boards": 717,
+   "exact": 592,
+   "wrong_squares": 339,
+   "milliseconds_per_board": 19.5,
+   "by_group": {
+    "062 Scach D'amor In English (2015)": {
+     "boards": 4,
+     "exact": 4,
+     "wrong_squares": 0
+    },
+    "1000 Chess Exercises Mate In 2 Moves (2018)": {
+     "boards": 29,
+     "exact": 29,
+     "wrong_squares": 0
+    },
+    "1001 Combinaciones De Mate": {
+     "boards": 28,
+     "exact": 24,
+     "wrong_squares": 4
+    },
+    "A Primer Of Chess (1935)": {
+     "boards": 18,
+     "exact": 18,
+     "wrong_squares": 0
+    },
+    "Ajedrez En Primaria": {
+     "boards": 25,
+     "exact": 24,
+     "wrong_squares": 1
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 7,
+     "exact": 6,
+     "wrong_squares": 1
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 15,
+     "exact": 13,
+     "wrong_squares": 2
+    },
+    "Ajedrez y su ense\u00f1anza: libro de aperturas (2010)": {
+     "boards": 32,
+     "exact": 32,
+     "wrong_squares": 0
+    },
+    "Analisis del juego de ajedrez: Libro a proposito para que pu (1874)": {
+     "boards": 2,
+     "exact": 1,
+     "wrong_squares": 1
+    },
+    "Berliner Schach-erinnerungen nebst den Spielen des Greco und (1859)": {
+     "boards": 30,
+     "exact": 23,
+     "wrong_squares": 9
+    },
+    "Chess For Young Beginners (1975)": {
+     "boards": 11,
+     "exact": 11,
+     "wrong_squares": 0
+    },
+    "Chess Fundamentals - Forward Chess sample": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 11,
+     "exact": 11,
+     "wrong_squares": 0
+    },
+    "Chess Visualization Course - Book 1: General Tactics (2011)": {
+     "boards": 32,
+     "exact": 32,
+     "wrong_squares": 0
+    },
+    "Chess for Beginners - DK": {
+     "boards": 3,
+     "exact": 3,
+     "wrong_squares": 0
+    },
+    "Deutsche Schachzeitung : amtl. Organ d. Deutschen Schachbund (1872)": {
+     "boards": 30,
+     "exact": 15,
+     "wrong_squares": 32
+    },
+    "Dvoretsky's Endgame Manual (2015)": {
+     "boards": 19,
+     "exact": 18,
+     "wrong_squares": 1
+    },
+    "Grosses schach-handbuch; ein vollsta\u0308ndiger und leicht fassl (1873)": {
+     "boards": 31,
+     "exact": 30,
+     "wrong_squares": 1
+    },
+    "Key Chess Puzzles: Sacrificial Chess": {
+     "boards": 2,
+     "exact": 2,
+     "wrong_squares": 0
+    },
+    "Logical Chess: Move By Move - Every Move Explained (1998)": {
+     "boards": 21,
+     "exact": 21,
+     "wrong_squares": 0
+    },
+    "My System (1977)": {
+     "boards": 20,
+     "exact": 20,
+     "wrong_squares": 0
+    },
+    "Rochade Europa Oktober 1999 (1999)": {
+     "boards": 26,
+     "exact": 26,
+     "wrong_squares": 0
+    },
+    "Schach-almanach (1846)": {
+     "boards": 25,
+     "exact": 15,
+     "wrong_squares": 11
+    },
+    "Stamma on the game of chess; containing numerous openings of (1818)": {
+     "boards": 22,
+     "exact": 0,
+     "wrong_squares": 140
+    },
+    "The Complete Book of Chess Strategy: Grandmaster Techniques (1998)": {
+     "boards": 16,
+     "exact": 16,
+     "wrong_squares": 0
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 6,
+     "exact": 3,
+     "wrong_squares": 3
+    },
+    "Theoretisch-praktisches handbuch des schachspiels .. (1863)": {
+     "boards": 32,
+     "exact": 29,
+     "wrong_squares": 4
+    },
+    "Theory of Chess Openings (Russian) (1984)": {
+     "boards": 11,
+     "exact": 7,
+     "wrong_squares": 5
+    },
+    "Typische Fehler (1980)": {
+     "boards": 31,
+     "exact": 29,
+     "wrong_squares": 2
+    },
+    "Your First Move - Chess for Beginners (1987)": {
+     "boards": 20,
+     "exact": 0,
+     "wrong_squares": 80
+    },
+    "\u0421\u0435\u0440\u0435\u0434\u0438\u043d\u0430 \u0438\u0433\u0440\u044b \u0432 \u0448\u0430\u0445\u043c\u0430\u0442\u043d\u043e\u0439 \u043f\u0430\u0440\u0442\u0438\u0438 (1961)": {
+     "boards": 33,
+     "exact": 32,
+     "wrong_squares": 1
+    },
+    "\u0422\u0435\u043e\u0440\u0438\u044f \u043b\u0430\u0434\u0435\u0439\u043d\u044b\u0445 \u043e\u043a\u043e\u043d\u0447\u0430\u043d\u0438\u0439 (1986)": {
+     "boards": 31,
+     "exact": 28,
+     "wrong_squares": 3
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u0437\u0430\u0434\u0430\u0447\u0438-\u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1987)": {
+     "boards": 34,
+     "exact": 34,
+     "wrong_squares": 0
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 28,
+     "exact": 13,
+     "wrong_squares": 26
+    },
+    "\u0448\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1978)": {
+     "boards": 31,
+     "exact": 22,
+     "wrong_squares": 12
+    }
+   }
+  },
+  "open-board-scanner-v4": {
+   "boards": 717,
+   "exact": 396,
+   "wrong_squares": 1349,
+   "milliseconds_per_board": 20.0,
+   "by_group": {
+    "062 Scach D'amor In English (2015)": {
+     "boards": 4,
+     "exact": 4,
+     "wrong_squares": 0
+    },
+    "1000 Chess Exercises Mate In 2 Moves (2018)": {
+     "boards": 29,
+     "exact": 29,
+     "wrong_squares": 0
+    },
+    "1001 Combinaciones De Mate": {
+     "boards": 28,
+     "exact": 24,
+     "wrong_squares": 5
+    },
+    "A Primer Of Chess (1935)": {
+     "boards": 18,
+     "exact": 13,
+     "wrong_squares": 5
+    },
+    "Ajedrez En Primaria": {
+     "boards": 25,
+     "exact": 25,
+     "wrong_squares": 0
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 7,
+     "exact": 5,
+     "wrong_squares": 2
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 15,
+     "exact": 13,
+     "wrong_squares": 2
+    },
+    "Ajedrez y su ense\u00f1anza: libro de aperturas (2010)": {
+     "boards": 32,
+     "exact": 32,
+     "wrong_squares": 0
+    },
+    "Analisis del juego de ajedrez: Libro a proposito para que pu (1874)": {
+     "boards": 2,
+     "exact": 0,
+     "wrong_squares": 3
+    },
+    "Berliner Schach-erinnerungen nebst den Spielen des Greco und (1859)": {
+     "boards": 30,
+     "exact": 0,
+     "wrong_squares": 188
+    },
+    "Chess For Young Beginners (1975)": {
+     "boards": 11,
+     "exact": 11,
+     "wrong_squares": 0
+    },
+    "Chess Fundamentals - Forward Chess sample": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 11,
+     "exact": 7,
+     "wrong_squares": 7
+    },
+    "Chess Visualization Course - Book 1: General Tactics (2011)": {
+     "boards": 32,
+     "exact": 32,
+     "wrong_squares": 0
+    },
+    "Chess for Beginners - DK": {
+     "boards": 3,
+     "exact": 3,
+     "wrong_squares": 0
+    },
+    "Deutsche Schachzeitung : amtl. Organ d. Deutschen Schachbund (1872)": {
+     "boards": 30,
+     "exact": 2,
+     "wrong_squares": 180
+    },
+    "Dvoretsky's Endgame Manual (2015)": {
+     "boards": 19,
+     "exact": 18,
+     "wrong_squares": 1
+    },
+    "Grosses schach-handbuch; ein vollsta\u0308ndiger und leicht fassl (1873)": {
+     "boards": 31,
+     "exact": 4,
+     "wrong_squares": 112
+    },
+    "Key Chess Puzzles: Sacrificial Chess": {
+     "boards": 2,
+     "exact": 2,
+     "wrong_squares": 0
+    },
+    "Logical Chess: Move By Move - Every Move Explained (1998)": {
+     "boards": 21,
+     "exact": 21,
+     "wrong_squares": 0
+    },
+    "My System (1977)": {
+     "boards": 20,
+     "exact": 20,
+     "wrong_squares": 0
+    },
+    "Rochade Europa Oktober 1999 (1999)": {
+     "boards": 26,
+     "exact": 26,
+     "wrong_squares": 0
+    },
+    "Schach-almanach (1846)": {
+     "boards": 25,
+     "exact": 0,
+     "wrong_squares": 169
+    },
+    "Stamma on the game of chess; containing numerous openings of (1818)": {
+     "boards": 22,
+     "exact": 0,
+     "wrong_squares": 165
+    },
+    "The Complete Book of Chess Strategy: Grandmaster Techniques (1998)": {
+     "boards": 16,
+     "exact": 16,
+     "wrong_squares": 0
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 6,
+     "exact": 1,
+     "wrong_squares": 20
+    },
+    "Theoretisch-praktisches handbuch des schachspiels .. (1863)": {
+     "boards": 32,
+     "exact": 20,
+     "wrong_squares": 16
+    },
+    "Theory of Chess Openings (Russian) (1984)": {
+     "boards": 11,
+     "exact": 0,
+     "wrong_squares": 61
+    },
+    "Typische Fehler (1980)": {
+     "boards": 31,
+     "exact": 8,
+     "wrong_squares": 32
+    },
+    "Your First Move - Chess for Beginners (1987)": {
+     "boards": 20,
+     "exact": 0,
+     "wrong_squares": 181
+    },
+    "\u0421\u0435\u0440\u0435\u0434\u0438\u043d\u0430 \u0438\u0433\u0440\u044b \u0432 \u0448\u0430\u0445\u043c\u0430\u0442\u043d\u043e\u0439 \u043f\u0430\u0440\u0442\u0438\u0438 (1961)": {
+     "boards": 33,
+     "exact": 5,
+     "wrong_squares": 54
+    },
+    "\u0422\u0435\u043e\u0440\u0438\u044f \u043b\u0430\u0434\u0435\u0439\u043d\u044b\u0445 \u043e\u043a\u043e\u043d\u0447\u0430\u043d\u0438\u0439 (1986)": {
+     "boards": 31,
+     "exact": 15,
+     "wrong_squares": 28
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u0437\u0430\u0434\u0430\u0447\u0438-\u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1987)": {
+     "boards": 34,
+     "exact": 22,
+     "wrong_squares": 14
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 28,
+     "exact": 8,
+     "wrong_squares": 54
+    },
+    "\u0448\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1978)": {
+     "boards": 31,
+     "exact": 9,
+     "wrong_squares": 50
+    }
+   }
+  },
+  "chessq-lite-v4-int8": {
+   "boards": 717,
+   "exact": 390,
+   "wrong_squares": 1144,
+   "milliseconds_per_board": 426.1,
+   "by_group": {
+    "062 Scach D'amor In English (2015)": {
+     "boards": 4,
+     "exact": 3,
+     "wrong_squares": 3
+    },
+    "1000 Chess Exercises Mate In 2 Moves (2018)": {
+     "boards": 29,
+     "exact": 29,
+     "wrong_squares": 0
+    },
+    "1001 Combinaciones De Mate": {
+     "boards": 28,
+     "exact": 0,
+     "wrong_squares": 212
+    },
+    "A Primer Of Chess (1935)": {
+     "boards": 18,
+     "exact": 0,
+     "wrong_squares": 59
+    },
+    "Ajedrez En Primaria": {
+     "boards": 25,
+     "exact": 13,
+     "wrong_squares": 32
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 7,
+     "exact": 4,
+     "wrong_squares": 3
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 15,
+     "exact": 10,
+     "wrong_squares": 18
+    },
+    "Ajedrez y su ense\u00f1anza: libro de aperturas (2010)": {
+     "boards": 32,
+     "exact": 32,
+     "wrong_squares": 0
+    },
+    "Analisis del juego de ajedrez: Libro a proposito para que pu (1874)": {
+     "boards": 2,
+     "exact": 0,
+     "wrong_squares": 5
+    },
+    "Berliner Schach-erinnerungen nebst den Spielen des Greco und (1859)": {
+     "boards": 30,
+     "exact": 19,
+     "wrong_squares": 33
+    },
+    "Chess For Young Beginners (1975)": {
+     "boards": 11,
+     "exact": 7,
+     "wrong_squares": 8
+    },
+    "Chess Fundamentals - Forward Chess sample": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 11,
+     "exact": 1,
+     "wrong_squares": 34
+    },
+    "Chess Visualization Course - Book 1: General Tactics (2011)": {
+     "boards": 32,
+     "exact": 32,
+     "wrong_squares": 0
+    },
+    "Chess for Beginners - DK": {
+     "boards": 3,
+     "exact": 2,
+     "wrong_squares": 3
+    },
+    "Deutsche Schachzeitung : amtl. Organ d. Deutschen Schachbund (1872)": {
+     "boards": 30,
+     "exact": 0,
+     "wrong_squares": 180
+    },
+    "Dvoretsky's Endgame Manual (2015)": {
+     "boards": 19,
+     "exact": 12,
+     "wrong_squares": 8
+    },
+    "Grosses schach-handbuch; ein vollsta\u0308ndiger und leicht fassl (1873)": {
+     "boards": 31,
+     "exact": 10,
+     "wrong_squares": 68
+    },
+    "Key Chess Puzzles: Sacrificial Chess": {
+     "boards": 2,
+     "exact": 2,
+     "wrong_squares": 0
+    },
+    "Logical Chess: Move By Move - Every Move Explained (1998)": {
+     "boards": 21,
+     "exact": 9,
+     "wrong_squares": 21
+    },
+    "My System (1977)": {
+     "boards": 20,
+     "exact": 14,
+     "wrong_squares": 9
+    },
+    "Rochade Europa Oktober 1999 (1999)": {
+     "boards": 26,
+     "exact": 25,
+     "wrong_squares": 1
+    },
+    "Schach-almanach (1846)": {
+     "boards": 25,
+     "exact": 6,
+     "wrong_squares": 52
+    },
+    "Stamma on the game of chess; containing numerous openings of (1818)": {
+     "boards": 22,
+     "exact": 0,
+     "wrong_squares": 182
+    },
+    "The Complete Book of Chess Strategy: Grandmaster Techniques (1998)": {
+     "boards": 16,
+     "exact": 16,
+     "wrong_squares": 0
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 6,
+     "exact": 3,
+     "wrong_squares": 4
+    },
+    "Theoretisch-praktisches handbuch des schachspiels .. (1863)": {
+     "boards": 32,
+     "exact": 21,
+     "wrong_squares": 24
+    },
+    "Theory of Chess Openings (Russian) (1984)": {
+     "boards": 11,
+     "exact": 2,
+     "wrong_squares": 26
+    },
+    "Typische Fehler (1980)": {
+     "boards": 31,
+     "exact": 24,
+     "wrong_squares": 8
+    },
+    "Your First Move - Chess for Beginners (1987)": {
+     "boards": 20,
+     "exact": 13,
+     "wrong_squares": 9
+    },
+    "\u0421\u0435\u0440\u0435\u0434\u0438\u043d\u0430 \u0438\u0433\u0440\u044b \u0432 \u0448\u0430\u0445\u043c\u0430\u0442\u043d\u043e\u0439 \u043f\u0430\u0440\u0442\u0438\u0438 (1961)": {
+     "boards": 33,
+     "exact": 13,
+     "wrong_squares": 25
+    },
+    "\u0422\u0435\u043e\u0440\u0438\u044f \u043b\u0430\u0434\u0435\u0439\u043d\u044b\u0445 \u043e\u043a\u043e\u043d\u0447\u0430\u043d\u0438\u0439 (1986)": {
+     "boards": 31,
+     "exact": 23,
+     "wrong_squares": 21
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u0437\u0430\u0434\u0430\u0447\u0438-\u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1987)": {
+     "boards": 34,
+     "exact": 26,
+     "wrong_squares": 11
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 28,
+     "exact": 7,
+     "wrong_squares": 54
+    },
+    "\u0448\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1978)": {
+     "boards": 31,
+     "exact": 11,
+     "wrong_squares": 31
+    }
+   }
+  }
+ },
+ "new_books_marked_held_back": {
+  "open-board-scanner": {
+   "boards": 16,
+   "exact": 10,
+   "wrong_squares": 15,
+   "milliseconds_per_board": 5.5,
+   "by_group": {
+    "Ajedrez En Primaria": {
+     "boards": 2,
+     "exact": 1,
+     "wrong_squares": 2
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 6,
+     "exact": 4,
+     "wrong_squares": 2
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 2,
+     "exact": 2,
+     "wrong_squares": 0
+    },
+    "Excalibur electronic Video Games 9.01E-02 User Guide": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 2
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 2,
+     "exact": 1,
+     "wrong_squares": 5
+    },
+    "Theoretisch-praktisches handbuch des schachspiels .. (1863)": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 4
+    }
+   }
+  },
+  "open-board-scanner-v5": {
+   "boards": 16,
+   "exact": 5,
+   "wrong_squares": 56,
+   "milliseconds_per_board": 8.7,
+   "by_group": {
+    "Ajedrez En Primaria": {
+     "boards": 2,
+     "exact": 1,
+     "wrong_squares": 3
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 6,
+     "exact": 2,
+     "wrong_squares": 23
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 2,
+     "exact": 0,
+     "wrong_squares": 3
+    },
+    "Excalibur electronic Video Games 9.01E-02 User Guide": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 8
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 2,
+     "exact": 1,
+     "wrong_squares": 1
+    },
+    "Theoretisch-praktisches handbuch des schachspiels .. (1863)": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 14
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 4
+    }
+   }
+  },
+  "open-board-scanner-v4": {
+   "boards": 16,
+   "exact": 5,
+   "wrong_squares": 62,
+   "milliseconds_per_board": 8.4,
+   "by_group": {
+    "Ajedrez En Primaria": {
+     "boards": 2,
+     "exact": 1,
+     "wrong_squares": 3
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 6,
+     "exact": 2,
+     "wrong_squares": 23
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 2,
+     "exact": 0,
+     "wrong_squares": 3
+    },
+    "Excalibur electronic Video Games 9.01E-02 User Guide": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 8
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 2,
+     "exact": 1,
+     "wrong_squares": 2
+    },
+    "Theoretisch-praktisches handbuch des schachspiels .. (1863)": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 19
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 4
+    }
+   }
+  },
+  "chessq-lite-v4-int8": {
+   "boards": 16,
+   "exact": 3,
+   "wrong_squares": 54,
+   "milliseconds_per_board": 439.6,
+   "by_group": {
+    "Ajedrez En Primaria": {
+     "boards": 2,
+     "exact": 0,
+     "wrong_squares": 7
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 6,
+     "exact": 1,
+     "wrong_squares": 22
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 4
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 2,
+     "exact": 0,
+     "wrong_squares": 5
+    },
+    "Excalibur electronic Video Games 9.01E-02 User Guide": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 8
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 2,
+     "exact": 2,
+     "wrong_squares": 0
+    },
+    "Theoretisch-praktisches handbuch des schachspiels .. (1863)": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 3
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 5
+    }
+   }
+  },
+  "fenshot": {
+   "boards": 16,
+   "exact": 3,
+   "wrong_squares": 54,
+   "milliseconds_per_board": 6.8,
+   "by_group": {
+    "Ajedrez En Primaria": {
+     "boards": 2,
+     "exact": 0,
+     "wrong_squares": 4
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 6,
+     "exact": 1,
+     "wrong_squares": 27
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 2,
+     "exact": 0,
+     "wrong_squares": 4
+    },
+    "Excalibur electronic Video Games 9.01E-02 User Guide": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 8
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 2,
+     "exact": 1,
+     "wrong_squares": 3
+    },
+    "Theoretisch-praktisches handbuch des schachspiels .. (1863)": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 3
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 5
+    }
+   }
+  },
+  "fenify": {
+   "boards": 16,
+   "exact": 3,
+   "wrong_squares": 60,
+   "milliseconds_per_board": 256.7,
+   "by_group": {
+    "Ajedrez En Primaria": {
+     "boards": 2,
+     "exact": 0,
+     "wrong_squares": 10
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 6,
+     "exact": 1,
+     "wrong_squares": 15
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 2,
+     "exact": 1,
+     "wrong_squares": 1
+    },
+    "Excalibur electronic Video Games 9.01E-02 User Guide": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 8
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 2,
+     "exact": 0,
+     "wrong_squares": 10
+    },
+    "Theoretisch-praktisches handbuch des schachspiels .. (1863)": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 11
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 5
+    }
+   }
+  }
+ },
+ "new_books_marked_held_back_whole_image": {
+  "open-board-scanner": {
+   "boards": 16,
+   "exact": 9,
+   "wrong_squares": 15,
+   "milliseconds_per_board": 20.5,
+   "by_group": {
+    "Ajedrez En Primaria": {
+     "boards": 2,
+     "exact": 1,
+     "wrong_squares": 2
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 6,
+     "exact": 4,
+     "wrong_squares": 2
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 2,
+     "exact": 2,
+     "wrong_squares": 0
+    },
+    "Excalibur electronic Video Games 9.01E-02 User Guide": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 2
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 2,
+     "exact": 0,
+     "wrong_squares": 6
+    },
+    "Theoretisch-praktisches handbuch des schachspiels .. (1863)": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 3
+    }
+   }
+  },
+  "open-board-scanner-v5": {
+   "boards": 16,
+   "exact": 6,
+   "wrong_squares": 55,
+   "milliseconds_per_board": 21.1,
+   "by_group": {
+    "Ajedrez En Primaria": {
+     "boards": 2,
+     "exact": 1,
+     "wrong_squares": 3
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 6,
+     "exact": 3,
+     "wrong_squares": 22
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 2,
+     "exact": 0,
+     "wrong_squares": 2
+    },
+    "Excalibur electronic Video Games 9.01E-02 User Guide": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 8
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 2,
+     "exact": 1,
+     "wrong_squares": 1
+    },
+    "Theoretisch-praktisches handbuch des schachspiels .. (1863)": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 15
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 4
+    }
+   }
+  },
+  "open-board-scanner-v4": {
+   "boards": 16,
+   "exact": 5,
+   "wrong_squares": 57,
+   "milliseconds_per_board": 21.5,
+   "by_group": {
+    "Ajedrez En Primaria": {
+     "boards": 2,
+     "exact": 1,
+     "wrong_squares": 3
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 6,
+     "exact": 2,
+     "wrong_squares": 23
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 2,
+     "exact": 0,
+     "wrong_squares": 3
+    },
+    "Excalibur electronic Video Games 9.01E-02 User Guide": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 8
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 2,
+     "exact": 1,
+     "wrong_squares": 2
+    },
+    "Theoretisch-praktisches handbuch des schachspiels .. (1863)": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 15
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 3
+    }
+   }
+  },
+  "chessq-lite-v4-int8": {
+   "boards": 16,
+   "exact": 2,
+   "wrong_squares": 60,
+   "milliseconds_per_board": 448.2,
+   "by_group": {
+    "Ajedrez En Primaria": {
+     "boards": 2,
+     "exact": 0,
+     "wrong_squares": 11
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 6,
+     "exact": 0,
+     "wrong_squares": 24
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 3
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 2,
+     "exact": 0,
+     "wrong_squares": 7
+    },
+    "Excalibur electronic Video Games 9.01E-02 User Guide": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 9
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 2,
+     "exact": 2,
+     "wrong_squares": 0
+    },
+    "Theoretisch-praktisches handbuch des schachspiels .. (1863)": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 2
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 4
+    }
+   }
+  }
+ },
+ "new_books_marked": {
+  "open-board-scanner": {
+   "boards": 76,
+   "exact": 73,
+   "wrong_squares": 3,
+   "milliseconds_per_board": 5.8,
+   "by_group": {
+    "A Primer Of Chess (1935)": {
+     "boards": 2,
+     "exact": 2,
+     "wrong_squares": 0
+    },
+    "Ajedrez En Primaria": {
+     "boards": 4,
+     "exact": 4,
+     "wrong_squares": 0
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 25,
+     "exact": 25,
+     "wrong_squares": 0
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 4,
+     "exact": 4,
+     "wrong_squares": 0
+    },
+    "Analisis del juego de ajedrez: Libro a proposito para que pu (1874)": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "Chess For Young Beginners (1975)": {
+     "boards": 11,
+     "exact": 11,
+     "wrong_squares": 0
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 9,
+     "exact": 8,
+     "wrong_squares": 1
+    },
+    "Excalibur electronic Video Games 9.01E-02 User Guide": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "The Complete Book of Chess Strategy: Grandmaster Techniques (1998)": {
+     "boards": 4,
+     "exact": 4,
+     "wrong_squares": 0
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 9,
+     "exact": 7,
+     "wrong_squares": 2
+    },
+    "Your First Move - Chess for Beginners (1987)": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    }
+   }
+  },
+  "open-board-scanner-v5": {
+   "boards": 76,
+   "exact": 19,
+   "wrong_squares": 267,
+   "milliseconds_per_board": 9.0,
+   "by_group": {
+    "A Primer Of Chess (1935)": {
+     "boards": 2,
+     "exact": 0,
+     "wrong_squares": 14
+    },
+    "Ajedrez En Primaria": {
+     "boards": 4,
+     "exact": 0,
+     "wrong_squares": 33
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 25,
+     "exact": 9,
+     "wrong_squares": 27
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 4,
+     "exact": 0,
+     "wrong_squares": 47
+    },
+    "Analisis del juego de ajedrez: Libro a proposito para que pu (1874)": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 9
+    },
+    "Chess For Young Beginners (1975)": {
+     "boards": 11,
+     "exact": 6,
+     "wrong_squares": 25
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 9,
+     "exact": 1,
+     "wrong_squares": 13
+    },
+    "Excalibur electronic Video Games 9.01E-02 User Guide": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 1
+    },
+    "The Complete Book of Chess Strategy: Grandmaster Techniques (1998)": {
+     "boards": 4,
+     "exact": 0,
+     "wrong_squares": 17
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 9,
+     "exact": 3,
+     "wrong_squares": 15
+    },
+    "Your First Move - Chess for Beginners (1987)": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 1
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 5,
+     "exact": 0,
+     "wrong_squares": 65
+    }
+   }
+  },
+  "open-board-scanner-v4": {
+   "boards": 76,
+   "exact": 18,
+   "wrong_squares": 197,
+   "milliseconds_per_board": 8.4,
+   "by_group": {
+    "A Primer Of Chess (1935)": {
+     "boards": 2,
+     "exact": 0,
+     "wrong_squares": 15
+    },
+    "Ajedrez En Primaria": {
+     "boards": 4,
+     "exact": 0,
+     "wrong_squares": 35
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 25,
+     "exact": 5,
+     "wrong_squares": 31
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 4,
+     "exact": 2,
+     "wrong_squares": 11
+    },
+    "Analisis del juego de ajedrez: Libro a proposito para que pu (1874)": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 8
+    },
+    "Chess For Young Beginners (1975)": {
+     "boards": 11,
+     "exact": 7,
+     "wrong_squares": 20
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 9,
+     "exact": 0,
+     "wrong_squares": 18
+    },
+    "Excalibur electronic Video Games 9.01E-02 User Guide": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 1
+    },
+    "The Complete Book of Chess Strategy: Grandmaster Techniques (1998)": {
+     "boards": 4,
+     "exact": 0,
+     "wrong_squares": 15
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 9,
+     "exact": 3,
+     "wrong_squares": 22
+    },
+    "Your First Move - Chess for Beginners (1987)": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 1
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 5,
+     "exact": 1,
+     "wrong_squares": 20
+    }
+   }
+  },
+  "chessq-lite-v4-int8": {
+   "boards": 76,
+   "exact": 14,
+   "wrong_squares": 158,
+   "milliseconds_per_board": 437.8,
+   "by_group": {
+    "A Primer Of Chess (1935)": {
+     "boards": 2,
+     "exact": 0,
+     "wrong_squares": 12
+    },
+    "Ajedrez En Primaria": {
+     "boards": 4,
+     "exact": 0,
+     "wrong_squares": 26
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 25,
+     "exact": 3,
+     "wrong_squares": 38
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 4,
+     "exact": 2,
+     "wrong_squares": 3
+    },
+    "Analisis del juego de ajedrez: Libro a proposito para que pu (1874)": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 2
+    },
+    "Chess For Young Beginners (1975)": {
+     "boards": 11,
+     "exact": 4,
+     "wrong_squares": 19
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 9,
+     "exact": 1,
+     "wrong_squares": 10
+    },
+    "Excalibur electronic Video Games 9.01E-02 User Guide": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 1
+    },
+    "The Complete Book of Chess Strategy: Grandmaster Techniques (1998)": {
+     "boards": 4,
+     "exact": 0,
+     "wrong_squares": 18
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 9,
+     "exact": 2,
+     "wrong_squares": 14
+    },
+    "Your First Move - Chess for Beginners (1987)": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 5,
+     "exact": 1,
+     "wrong_squares": 15
+    }
+   }
+  },
+  "fenshot": {
+   "boards": 76,
+   "exact": 16,
+   "wrong_squares": 198,
+   "milliseconds_per_board": 6.8,
+   "by_group": {
+    "A Primer Of Chess (1935)": {
+     "boards": 2,
+     "exact": 0,
+     "wrong_squares": 12
+    },
+    "Ajedrez En Primaria": {
+     "boards": 4,
+     "exact": 0,
+     "wrong_squares": 34
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 25,
+     "exact": 6,
+     "wrong_squares": 45
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 4,
+     "exact": 2,
+     "wrong_squares": 7
+    },
+    "Analisis del juego de ajedrez: Libro a proposito para que pu (1874)": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 2
+    },
+    "Chess For Young Beginners (1975)": {
+     "boards": 11,
+     "exact": 5,
+     "wrong_squares": 35
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 9,
+     "exact": 0,
+     "wrong_squares": 16
+    },
+    "Excalibur electronic Video Games 9.01E-02 User Guide": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 1
+    },
+    "The Complete Book of Chess Strategy: Grandmaster Techniques (1998)": {
+     "boards": 4,
+     "exact": 0,
+     "wrong_squares": 18
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 9,
+     "exact": 3,
+     "wrong_squares": 20
+    },
+    "Your First Move - Chess for Beginners (1987)": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 2
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 5,
+     "exact": 0,
+     "wrong_squares": 6
+    }
+   }
+  },
+  "fenify": {
+   "boards": 76,
+   "exact": 8,
+   "wrong_squares": 256,
+   "milliseconds_per_board": 257.4,
+   "by_group": {
+    "A Primer Of Chess (1935)": {
+     "boards": 2,
+     "exact": 0,
+     "wrong_squares": 13
+    },
+    "Ajedrez En Primaria": {
+     "boards": 4,
+     "exact": 0,
+     "wrong_squares": 33
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 25,
+     "exact": 4,
+     "wrong_squares": 29
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 4,
+     "exact": 0,
+     "wrong_squares": 17
+    },
+    "Analisis del juego de ajedrez: Libro a proposito para que pu (1874)": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 8
+    },
+    "Chess For Young Beginners (1975)": {
+     "boards": 11,
+     "exact": 1,
+     "wrong_squares": 36
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 9,
+     "exact": 2,
+     "wrong_squares": 9
+    },
+    "Excalibur electronic Video Games 9.01E-02 User Guide": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 1
+    },
+    "The Complete Book of Chess Strategy: Grandmaster Techniques (1998)": {
+     "boards": 4,
+     "exact": 1,
+     "wrong_squares": 11
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 9,
+     "exact": 0,
+     "wrong_squares": 51
+    },
+    "Your First Move - Chess for Beginners (1987)": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 2
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 5,
+     "exact": 0,
+     "wrong_squares": 46
+    }
+   }
+  }
+ },
+ "new_books_marked_whole_image": {
+  "open-board-scanner": {
+   "boards": 76,
+   "exact": 74,
+   "wrong_squares": 2,
+   "milliseconds_per_board": 19.9,
+   "by_group": {
+    "A Primer Of Chess (1935)": {
+     "boards": 2,
+     "exact": 2,
+     "wrong_squares": 0
+    },
+    "Ajedrez En Primaria": {
+     "boards": 4,
+     "exact": 4,
+     "wrong_squares": 0
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 25,
+     "exact": 25,
+     "wrong_squares": 0
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 4,
+     "exact": 4,
+     "wrong_squares": 0
+    },
+    "Analisis del juego de ajedrez: Libro a proposito para que pu (1874)": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "Chess For Young Beginners (1975)": {
+     "boards": 11,
+     "exact": 11,
+     "wrong_squares": 0
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 9,
+     "exact": 8,
+     "wrong_squares": 1
+    },
+    "Excalibur electronic Video Games 9.01E-02 User Guide": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "The Complete Book of Chess Strategy: Grandmaster Techniques (1998)": {
+     "boards": 4,
+     "exact": 4,
+     "wrong_squares": 0
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 9,
+     "exact": 8,
+     "wrong_squares": 1
+    },
+    "Your First Move - Chess for Beginners (1987)": {
+     "boards": 1,
+     "exact": 1,
+     "wrong_squares": 0
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 5,
+     "exact": 5,
+     "wrong_squares": 0
+    }
+   }
+  },
+  "open-board-scanner-v5": {
+   "boards": 76,
+   "exact": 19,
+   "wrong_squares": 267,
+   "milliseconds_per_board": 20.7,
+   "by_group": {
+    "A Primer Of Chess (1935)": {
+     "boards": 2,
+     "exact": 0,
+     "wrong_squares": 14
+    },
+    "Ajedrez En Primaria": {
+     "boards": 4,
+     "exact": 0,
+     "wrong_squares": 33
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 25,
+     "exact": 7,
+     "wrong_squares": 29
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 4,
+     "exact": 0,
+     "wrong_squares": 46
+    },
+    "Analisis del juego de ajedrez: Libro a proposito para que pu (1874)": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 9
+    },
+    "Chess For Young Beginners (1975)": {
+     "boards": 11,
+     "exact": 7,
+     "wrong_squares": 23
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 9,
+     "exact": 1,
+     "wrong_squares": 12
+    },
+    "Excalibur electronic Video Games 9.01E-02 User Guide": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 1
+    },
+    "The Complete Book of Chess Strategy: Grandmaster Techniques (1998)": {
+     "boards": 4,
+     "exact": 0,
+     "wrong_squares": 17
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 9,
+     "exact": 4,
+     "wrong_squares": 14
+    },
+    "Your First Move - Chess for Beginners (1987)": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 1
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 5,
+     "exact": 0,
+     "wrong_squares": 68
+    }
+   }
+  },
+  "open-board-scanner-v4": {
+   "boards": 76,
+   "exact": 16,
+   "wrong_squares": 199,
+   "milliseconds_per_board": 22.0,
+   "by_group": {
+    "A Primer Of Chess (1935)": {
+     "boards": 2,
+     "exact": 0,
+     "wrong_squares": 15
+    },
+    "Ajedrez En Primaria": {
+     "boards": 4,
+     "exact": 0,
+     "wrong_squares": 35
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 25,
+     "exact": 5,
+     "wrong_squares": 31
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 4,
+     "exact": 2,
+     "wrong_squares": 11
+    },
+    "Analisis del juego de ajedrez: Libro a proposito para que pu (1874)": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 8
+    },
+    "Chess For Young Beginners (1975)": {
+     "boards": 11,
+     "exact": 6,
+     "wrong_squares": 21
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 9,
+     "exact": 0,
+     "wrong_squares": 18
+    },
+    "Excalibur electronic Video Games 9.01E-02 User Guide": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 1
+    },
+    "The Complete Book of Chess Strategy: Grandmaster Techniques (1998)": {
+     "boards": 4,
+     "exact": 0,
+     "wrong_squares": 16
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 9,
+     "exact": 3,
+     "wrong_squares": 23
+    },
+    "Your First Move - Chess for Beginners (1987)": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 1
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 5,
+     "exact": 0,
+     "wrong_squares": 19
+    }
+   }
+  },
+  "chessq-lite-v4-int8": {
+   "boards": 76,
+   "exact": 13,
+   "wrong_squares": 178,
+   "milliseconds_per_board": 438.4,
+   "by_group": {
+    "A Primer Of Chess (1935)": {
+     "boards": 2,
+     "exact": 0,
+     "wrong_squares": 16
+    },
+    "Ajedrez En Primaria": {
+     "boards": 4,
+     "exact": 0,
+     "wrong_squares": 15
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 25,
+     "exact": 4,
+     "wrong_squares": 48
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 4,
+     "exact": 1,
+     "wrong_squares": 5
+    },
+    "Analisis del juego de ajedrez: Libro a proposito para que pu (1874)": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 6
+    },
+    "Chess For Young Beginners (1975)": {
+     "boards": 11,
+     "exact": 2,
+     "wrong_squares": 25
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 9,
+     "exact": 2,
+     "wrong_squares": 24
+    },
+    "Excalibur electronic Video Games 9.01E-02 User Guide": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 2
+    },
+    "The Complete Book of Chess Strategy: Grandmaster Techniques (1998)": {
+     "boards": 4,
+     "exact": 0,
+     "wrong_squares": 16
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 9,
+     "exact": 3,
+     "wrong_squares": 10
+    },
+    "Your First Move - Chess for Beginners (1987)": {
+     "boards": 1,
+     "exact": 0,
+     "wrong_squares": 5
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 5,
+     "exact": 1,
+     "wrong_squares": 6
+    }
+   }
+  }
+ },
+ "rendered_boards": {
+  "open-board-scanner": {
+   "boards": 1650,
+   "exact": 1611,
+   "wrong_squares": 47,
+   "milliseconds_per_board": 8.2,
+   "by_group": {
+    "anarcandy": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "caliente": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "california": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "cardinal": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "cburnett": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "celtic": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "chessboart": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "chessnut": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "cooke": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "dubrovny": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "fantasy": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "firi": {
+     "boards": 50,
+     "exact": 48,
+     "wrong_squares": 2
+    },
+    "fresca": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "gioco": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "horsey": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "icpieces": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "kiwen-suwi": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "letter": {
+     "boards": 50,
+     "exact": 30,
+     "wrong_squares": 23
+    },
+    "maestro": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "merida": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "minimal-warmth": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "monarchy": {
+     "boards": 50,
+     "exact": 49,
+     "wrong_squares": 1
+    },
+    "mpchess": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "papercut": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "pirouetti": {
+     "boards": 50,
+     "exact": 36,
+     "wrong_squares": 19
+    },
+    "pixel": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "rhosgfx": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "shapes": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "spatial": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "staunty": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "tatiana": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "totoy": {
+     "boards": 50,
+     "exact": 49,
+     "wrong_squares": 1
+    },
+    "xkcd": {
+     "boards": 50,
+     "exact": 49,
+     "wrong_squares": 1
+    }
+   }
+  },
+  "open-board-scanner-v5": {
+   "boards": 1650,
+   "exact": 1617,
+   "wrong_squares": 41,
+   "milliseconds_per_board": 12.5,
+   "by_group": {
+    "anarcandy": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "caliente": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "california": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "cardinal": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "cburnett": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "celtic": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "chessboart": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "chessnut": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "cooke": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "dubrovny": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "fantasy": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "firi": {
+     "boards": 50,
+     "exact": 48,
+     "wrong_squares": 2
+    },
+    "fresca": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "gioco": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "horsey": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "icpieces": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "kiwen-suwi": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "letter": {
+     "boards": 50,
+     "exact": 40,
+     "wrong_squares": 11
+    },
+    "maestro": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "merida": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "minimal-warmth": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "monarchy": {
+     "boards": 50,
+     "exact": 49,
+     "wrong_squares": 1
+    },
+    "mpchess": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "papercut": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "pirouetti": {
+     "boards": 50,
+     "exact": 33,
+     "wrong_squares": 24
+    },
+    "pixel": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "rhosgfx": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "shapes": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "spatial": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "staunty": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "tatiana": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "totoy": {
+     "boards": 50,
+     "exact": 49,
+     "wrong_squares": 1
+    },
+    "xkcd": {
+     "boards": 50,
+     "exact": 48,
+     "wrong_squares": 2
+    }
+   }
+  },
+  "open-board-scanner-v4": {
+   "boards": 1650,
+   "exact": 1539,
+   "wrong_squares": 147,
+   "milliseconds_per_board": 11.8,
+   "by_group": {
+    "anarcandy": {
+     "boards": 50,
+     "exact": 49,
+     "wrong_squares": 1
+    },
+    "caliente": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "california": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "cardinal": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "cburnett": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "celtic": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "chessboart": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "chessnut": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "cooke": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "dubrovny": {
+     "boards": 50,
+     "exact": 47,
+     "wrong_squares": 4
+    },
+    "fantasy": {
+     "boards": 50,
+     "exact": 48,
+     "wrong_squares": 2
+    },
+    "firi": {
+     "boards": 50,
+     "exact": 43,
+     "wrong_squares": 11
+    },
+    "fresca": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "gioco": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "horsey": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "icpieces": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "kiwen-suwi": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "letter": {
+     "boards": 50,
+     "exact": 21,
+     "wrong_squares": 44
+    },
+    "maestro": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "merida": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "minimal-warmth": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "monarchy": {
+     "boards": 50,
+     "exact": 15,
+     "wrong_squares": 44
+    },
+    "mpchess": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "papercut": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "pirouetti": {
+     "boards": 50,
+     "exact": 30,
+     "wrong_squares": 25
+    },
+    "pixel": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "rhosgfx": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "shapes": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "spatial": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "staunty": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "tatiana": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "totoy": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "xkcd": {
+     "boards": 50,
+     "exact": 36,
+     "wrong_squares": 16
+    }
+   }
+  },
+  "chessq-lite-v4-int8": {
+   "boards": 1650,
+   "exact": 1064,
+   "wrong_squares": 3039,
+   "milliseconds_per_board": 479.5,
+   "by_group": {
+    "anarcandy": {
+     "boards": 50,
+     "exact": 20,
+     "wrong_squares": 80
+    },
+    "caliente": {
+     "boards": 50,
+     "exact": 45,
+     "wrong_squares": 31
+    },
+    "california": {
+     "boards": 50,
+     "exact": 40,
+     "wrong_squares": 65
+    },
+    "cardinal": {
+     "boards": 50,
+     "exact": 45,
+     "wrong_squares": 26
+    },
+    "cburnett": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "celtic": {
+     "boards": 50,
+     "exact": 48,
+     "wrong_squares": 15
+    },
+    "chessboart": {
+     "boards": 50,
+     "exact": 42,
+     "wrong_squares": 47
+    },
+    "chessnut": {
+     "boards": 50,
+     "exact": 42,
+     "wrong_squares": 75
+    },
+    "cooke": {
+     "boards": 50,
+     "exact": 33,
+     "wrong_squares": 22
+    },
+    "dubrovny": {
+     "boards": 50,
+     "exact": 39,
+     "wrong_squares": 52
+    },
+    "fantasy": {
+     "boards": 50,
+     "exact": 41,
+     "wrong_squares": 49
+    },
+    "firi": {
+     "boards": 50,
+     "exact": 0,
+     "wrong_squares": 240
+    },
+    "fresca": {
+     "boards": 50,
+     "exact": 44,
+     "wrong_squares": 54
+    },
+    "gioco": {
+     "boards": 50,
+     "exact": 44,
+     "wrong_squares": 88
+    },
+    "horsey": {
+     "boards": 50,
+     "exact": 0,
+     "wrong_squares": 236
+    },
+    "icpieces": {
+     "boards": 50,
+     "exact": 44,
+     "wrong_squares": 32
+    },
+    "kiwen-suwi": {
+     "boards": 50,
+     "exact": 26,
+     "wrong_squares": 68
+    },
+    "letter": {
+     "boards": 50,
+     "exact": 0,
+     "wrong_squares": 428
+    },
+    "maestro": {
+     "boards": 50,
+     "exact": 42,
+     "wrong_squares": 86
+    },
+    "merida": {
+     "boards": 50,
+     "exact": 45,
+     "wrong_squares": 24
+    },
+    "minimal-warmth": {
+     "boards": 50,
+     "exact": 46,
+     "wrong_squares": 21
+    },
+    "monarchy": {
+     "boards": 50,
+     "exact": 0,
+     "wrong_squares": 147
+    },
+    "mpchess": {
+     "boards": 50,
+     "exact": 46,
+     "wrong_squares": 7
+    },
+    "papercut": {
+     "boards": 50,
+     "exact": 43,
+     "wrong_squares": 35
+    },
+    "pirouetti": {
+     "boards": 50,
+     "exact": 4,
+     "wrong_squares": 116
+    },
+    "pixel": {
+     "boards": 50,
+     "exact": 22,
+     "wrong_squares": 89
+    },
+    "rhosgfx": {
+     "boards": 50,
+     "exact": 13,
+     "wrong_squares": 90
+    },
+    "shapes": {
+     "boards": 50,
+     "exact": 0,
+     "wrong_squares": 569
+    },
+    "spatial": {
+     "boards": 50,
+     "exact": 45,
+     "wrong_squares": 27
+    },
+    "staunty": {
+     "boards": 50,
+     "exact": 40,
+     "wrong_squares": 107
+    },
+    "tatiana": {
+     "boards": 50,
+     "exact": 48,
+     "wrong_squares": 9
+    },
+    "totoy": {
+     "boards": 50,
+     "exact": 46,
+     "wrong_squares": 17
+    },
+    "xkcd": {
+     "boards": 50,
+     "exact": 21,
+     "wrong_squares": 87
+    }
+   }
+  },
+  "fenshot": {
+   "boards": 1650,
+   "exact": 1498,
+   "wrong_squares": 225,
+   "milliseconds_per_board": 7.8,
+   "by_group": {
+    "anarcandy": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "caliente": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "california": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "cardinal": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "cburnett": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "celtic": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "chessboart": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "chessnut": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "cooke": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "dubrovny": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "fantasy": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "firi": {
+     "boards": 50,
+     "exact": 18,
+     "wrong_squares": 86
+    },
+    "fresca": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "gioco": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "horsey": {
+     "boards": 50,
+     "exact": 40,
+     "wrong_squares": 23
+    },
+    "icpieces": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "kiwen-suwi": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "letter": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "maestro": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "merida": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "minimal-warmth": {
+     "boards": 50,
+     "exact": 0,
+     "wrong_squares": 50
+    },
+    "monarchy": {
+     "boards": 50,
+     "exact": 0,
+     "wrong_squares": 52
+    },
+    "mpchess": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "papercut": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "pirouetti": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "pixel": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "rhosgfx": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "shapes": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "spatial": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "staunty": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "tatiana": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "totoy": {
+     "boards": 50,
+     "exact": 50,
+     "wrong_squares": 0
+    },
+    "xkcd": {
+     "boards": 50,
+     "exact": 40,
+     "wrong_squares": 14
+    }
+   }
+  },
+  "fenify": {
+   "boards": 1650,
+   "exact": 930,
+   "wrong_squares": 2810,
+   "milliseconds_per_board": 275.1,
+   "by_group": {
+    "anarcandy": {
+     "boards": 50,
+     "exact": 5,
+     "wrong_squares": 151
+    },
+    "caliente": {
+     "boards": 50,
+     "exact": 39,
+     "wrong_squares": 12
+    },
+    "california": {
+     "boards": 50,
+     "exact": 38,
+     "wrong_squares": 15
+    },
+    "cardinal": {
+     "boards": 50,
+     "exact": 39,
+     "wrong_squares": 12
+    },
+    "cburnett": {
+     "boards": 50,
+     "exact": 39,
+     "wrong_squares": 12
+    },
+    "celtic": {
+     "boards": 50,
+     "exact": 39,
+     "wrong_squares": 12
+    },
+    "chessboart": {
+     "boards": 50,
+     "exact": 9,
+     "wrong_squares": 75
+    },
+    "chessnut": {
+     "boards": 50,
+     "exact": 39,
+     "wrong_squares": 12
+    },
+    "cooke": {
+     "boards": 50,
+     "exact": 39,
+     "wrong_squares": 12
+    },
+    "dubrovny": {
+     "boards": 50,
+     "exact": 39,
+     "wrong_squares": 12
+    },
+    "fantasy": {
+     "boards": 50,
+     "exact": 38,
+     "wrong_squares": 13
+    },
+    "firi": {
+     "boards": 50,
+     "exact": 1,
+     "wrong_squares": 232
+    },
+    "fresca": {
+     "boards": 50,
+     "exact": 39,
+     "wrong_squares": 12
+    },
+    "gioco": {
+     "boards": 50,
+     "exact": 39,
+     "wrong_squares": 12
+    },
+    "horsey": {
+     "boards": 50,
+     "exact": 0,
+     "wrong_squares": 283
+    },
+    "icpieces": {
+     "boards": 50,
+     "exact": 39,
+     "wrong_squares": 12
+    },
+    "kiwen-suwi": {
+     "boards": 50,
+     "exact": 39,
+     "wrong_squares": 12
+    },
+    "letter": {
+     "boards": 50,
+     "exact": 0,
+     "wrong_squares": 460
+    },
+    "maestro": {
+     "boards": 50,
+     "exact": 37,
+     "wrong_squares": 16
+    },
+    "merida": {
+     "boards": 50,
+     "exact": 39,
+     "wrong_squares": 12
+    },
+    "minimal-warmth": {
+     "boards": 50,
+     "exact": 33,
+     "wrong_squares": 26
+    },
+    "monarchy": {
+     "boards": 50,
+     "exact": 0,
+     "wrong_squares": 101
+    },
+    "mpchess": {
+     "boards": 50,
+     "exact": 39,
+     "wrong_squares": 12
+    },
+    "papercut": {
+     "boards": 50,
+     "exact": 23,
+     "wrong_squares": 34
+    },
+    "pirouetti": {
+     "boards": 50,
+     "exact": 35,
+     "wrong_squares": 24
+    },
+    "pixel": {
+     "boards": 50,
+     "exact": 38,
+     "wrong_squares": 13
+    },
+    "rhosgfx": {
+     "boards": 50,
+     "exact": 14,
+     "wrong_squares": 75
+    },
+    "shapes": {
+     "boards": 50,
+     "exact": 0,
+     "wrong_squares": 855
+    },
+    "spatial": {
+     "boards": 50,
+     "exact": 39,
+     "wrong_squares": 12
+    },
+    "staunty": {
+     "boards": 50,
+     "exact": 39,
+     "wrong_squares": 12
+    },
+    "tatiana": {
+     "boards": 50,
+     "exact": 39,
+     "wrong_squares": 12
+    },
+    "totoy": {
+     "boards": 50,
+     "exact": 35,
+     "wrong_squares": 18
+    },
+    "xkcd": {
+     "boards": 50,
+     "exact": 0,
+     "wrong_squares": 227
+    }
+   }
+  }
+ }
+}

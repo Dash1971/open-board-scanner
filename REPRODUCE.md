@@ -12,8 +12,9 @@ Every command and seed used for the models in the [report](REPORT.md).
 | The 1,650-board test | Yes. The boards are published as a [release](https://github.com/Dash1971/open-board-scanner/releases/tag/test-boards-v1). |
 | BoardNet v2 and v4, and the shipped finder | No. They also train on 438 labelled photos of copyrighted pages, which are private. The commands are below for use with your own photos. |
 | BoardNet v5 | No. It also trains on 548 private photos and 28 private screenshots. Its other 1,156 real boards (Wikisource, Internet Archive, Lichess) and all its synthetic data can be fetched or regenerated. |
+| BoardNet v6 | No. It trains on everything v5 did and on 793 boards from 36 more books. The labels for those are in [`assets/book_diagrams.json`](assets/book_diagrams.json), but the page images are not published and no script fetches them. |
 | Results on real photos and screenshots | No. Those images are private. |
-| The trained models | Published as releases ([models-v2](https://github.com/Dash1971/open-board-scanner/releases/tag/models-v2) with BoardNet v5, [models-v1](https://github.com/Dash1971/open-board-scanner/releases/tag/models-v1) with v4), so the tests can be run without training. |
+| The trained models | Published as releases ([models-v3](https://github.com/Dash1971/open-board-scanner/releases/tag/models-v3) with BoardNet v6, [models-v2](https://github.com/Dash1971/open-board-scanner/releases/tag/models-v2) with v5, [models-v1](https://github.com/Dash1971/open-board-scanner/releases/tag/models-v1) with v4), so the tests can be run without training. |
 
 Training on a GPU does not give the same weights twice, so expect numbers
 close to ours, not equal.
@@ -22,7 +23,8 @@ close to ours, not equal.
 
 Python 3.12. To rebuild v1 to v4, check out the `models-v1` tag first: the
 generator has gained new kinds of sample since, so the current code draws
-different images from the same seeds. For v5 use the `models-v2` tag.
+different images from the same seeds. For v5 use the `models-v2` tag and for
+v6 the `models-v3` tag.
 
 ```sh
 git checkout models-v1
@@ -160,6 +162,48 @@ On a 16 GB machine set `PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.3` and
 `PYTORCH_MPS_LOW_WATERMARK_RATIO=0.2` first. A checkpoint is saved at every
 evaluation.
 
+### BoardNet v6
+
+Released as `models-v3`. It starts from v5 and adds two things.
+
+Synthetic book diagrams with teaching marks (arrows, crosses, rings, shading,
+letters, ghost pieces) drawn on them:
+
+```sh
+python -m train.make_crops --seed 51 --start 5000000 --count 8000 --crops 2 \
+    --kinds book,ebook --marks 1.0 --out data/crops/train-marks
+```
+
+`data/crops/train-v6` is a folder of links to every shard of `train-v5` and
+`train-marks`.
+
+Boards from 36 more books. Their labels are in the repository; the pages are
+not. All but seven have to be rendered from each item's PDF, as
+[`tools/book_labels.py`](tools/book_labels.py) describes; the seven are
+browser captures of publishers' previews:
+
+```sh
+python tools/book_labels.py restore      # data/external/books/labels.json, labels-marks.json, held-back.json
+```
+
+One run, with about a fifth of each new book's boards held back as the test:
+
+```sh
+python -m train.finetune --labels A.json --photos A ... --labels data/external/ia/labels.json --photos data/external/ia \
+    --labels data/external/books/labels.json --photos data/external/books \
+    --labels data/external/books/labels-marks.json --photos data/external/books \
+    --test-photos data/external/books/held-back.json \
+    --start runs/boardnet-v5/model.pt --compare runs/boardnet-v5/model.pt --compare runs/boardnet-v4/model.pt \
+    --synthetic data/crops/train-v6 --steps 30000 --real-share 0.3 --out runs/boardnet-v6
+python -m train.export_onnx --checkpoint runs/boardnet-v6/model.pt --data data/crops/test-v3 --out runs/boardnet-v6
+python -m train.scoreboard --name boardnet-v6 --finder runs/finder-v1/boardfinder-int8.onnx --reader runs/boardnet-v6/boardnet-int8.onnx
+```
+
+The label files before the two new ones are the eight that v5's final run
+used. The run took 93 minutes on a MacBook Air and 5.2 GB of memory at its
+peak, with `PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.2` and
+`PYTORCH_MPS_LOW_WATERMARK_RATIO=0.15`.
+
 Leave out `--labels` and `--photos` to train the finder on synthetic scenes
 only. The finder's held-out test in the README used
 `--test-source "printed book 3" --test-source "e-book 1" --steps 8000`.
@@ -180,9 +224,18 @@ python -m train.evaluate_scan --finder runs/finder-v1/boardfinder-int8.onnx --re
 python -m train.evaluate_renders --data data/external/chess-piece-sets-33x50 \
     --finder runs/finder-v1/boardfinder-int8.onnx --reader runs/boardnet-v4/boardnet-int8.onnx
 
-# The comparison with ChessQ, Fenshot and Fenify, then the report's charts
+# The comparison with ChessQ, Fenshot and Fenify for models-v1
 python tools/compare_models.py --others data/external/others --renders data/external/chess-piece-sets-33x50 \
     --labels A.json --photos A --labels B.json --photos B --fold 0 5 --out results/comparison
+
+# The same for models-v3, on the new books and the rendered boards, then the report's charts
+python tools/compare_models.py --others data/external/others \
+    --reader runs/boardnet-v6/boardnet-int8.onnx \
+    --also open-board-scanner-v5=runs/boardnet-v5/boardnet-int8.onnx --also open-board-scanner-v4=runs/boardnet-v4/boardnet-int8.onnx \
+    --extra new_books data/external/books/labels.json data/external/books \
+    --extra new_books_marked data/external/books/labels-marks.json data/external/books \
+    --held-back data/external/books/held-back.json --around-board 0.25 \
+    --renders data/external/chess-piece-sets-33x50 --out results/comparison-v3
 python tools/make_report_figures.py
 ```
 

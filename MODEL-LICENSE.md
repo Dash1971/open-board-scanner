@@ -3,8 +3,9 @@
 **Trained models are licensed under [AGPL-3.0-only](LICENSE), the same as the
 code.**
 
-The model files are published as a [release](https://github.com/Dash1971/open-board-scanner/releases/tag/models-v2)
-(the earlier files are in [models-v1](https://github.com/Dash1971/open-board-scanner/releases/tag/models-v1)). This page states the
+The model files are published as a [release](https://github.com/Dash1971/open-board-scanner/releases/tag/models-v3)
+(the earlier files are in [models-v2](https://github.com/Dash1971/open-board-scanner/releases/tag/models-v2) and
+[models-v1](https://github.com/Dash1971/open-board-scanner/releases/tag/models-v1)). This page states the
 terms they carry and, separately, what they were trained on.
 
 ## What the models were trained on
@@ -24,6 +25,10 @@ terms they carry and, separately, what they were trained on.
     stated terms.
 
   Each is listed with its source in [THIRD_PARTY.md](THIRD_PARTY.md).
+- **From BoardNet v6 on** (the models-v3 release): pages of 36 more books
+  and booklets, from 1818 to 2018. Most are scans. Many are in copyright,
+  and three are captures of publishers' previews. The pages are not distributed. Each item is listed with the
+  rights its source states in [THIRD_PARTY.md](THIRD_PARTY.md).
 
 The models contain none of this artwork or these photographs. They output
 piece positions only.

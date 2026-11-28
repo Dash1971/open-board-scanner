@@ -8,23 +8,23 @@ other projects.** To rebuild the models, see [REPRODUCE.md](REPRODUCE.md).
 
 **Status: two models, 3.5 MB together, that turn a photo or screenshot into a
 position. Not yet in an app.** A 1.4 MB finder locates the board and a 2.0 MB
-reader reads it. Given nothing but the image:
+reader reads it.
 
-- 402 of 413 real boards from books and apps the reader had never trained on
-  were read exactly (the earlier reader, v4: 360);
-- 1,610 of 1,650 clean boards in 33 Lichess piece sets were read exactly
-  (v4: 1,547).
+- 210 of 228 printed diagrams on book pages held back from training were
+  read exactly, given the board's outline (the earlier readers: v5 180,
+  v4 133);
+- 1,610 of 1,650 clean boards in 33 Lichess piece sets were read exactly from
+  the whole image (v4: 1,547).
 
-The current reader is BoardNet v5, released on 28 November 2026. The first
-figure comes from a check run made before the final training, because v5
-itself is trained on every real board we have; see
-[v5](#more-real-boards-and-a-wider-generator-v5).
+The current reader is BoardNet v6, released on 29 November 2026; see
+[v6](#newer-books-held-back-pages-and-teaching-marks-v6).
 
-Open risks: book typefaces and screen styles it has not seen, the lack of a
-real test v5 has not trained on, and speed on a phone (not measured). The
+Open risks: books and screen styles it has not seen (the held-back pages come
+from books it trained on), diagrams with arrows or other marks drawn on them,
+and speed on a phone (not measured). The
 models were trained partly on noncommercial artwork
 ([provenance](MODEL-LICENSE.md)), the model files are published as a
-[release](https://github.com/Dash1971/open-board-scanner/releases/tag/models-v2), and inclusion in
+[release](https://github.com/Dash1971/open-board-scanner/releases/tag/models-v3), and inclusion in
 Mobile Maia is pending a licensing review. Work is
 tracked in [Issues](../../issues).
 
@@ -379,7 +379,7 @@ Recorded metrics are in [`results/`](results).
 
 BoardNet v5 is v4 trained further on everything gathered since. The model is
 the same size (2.03 MB as INT8) and takes the same input and gives the
-same outputs, so it replaces v4 file for file. It is in the
+same outputs, so it replaces v4 file for file. It was released in the
 [models-v2 release](https://github.com/Dash1971/open-board-scanner/releases/tag/models-v2).
 
 What was added:
@@ -454,6 +454,95 @@ Limits:
   the private photos.
 - **The finder was not retrained.**
 
+### Newer books, held-back pages and teaching marks (v6)
+
+BoardNet v6 is v5 trained further. It is the same size, takes the same input
+and gives the same outputs, so it replaces v5 file for file. It is in the
+[models-v3 release](https://github.com/Dash1971/open-board-scanner/releases/tag/models-v3).
+
+**New books.** Most of v5's real boards were printed before 1930. To see how
+it does elsewhere, 1,036 diagrams were collected from 36 books it had never
+seen, from 1818 to 2018, most of them after 1930
+([list](THIRD_PARTY.md#scanned-books-screenshots-and-imported-boards)).
+1,021 could be labelled, 92 of them with arrows, circles or other teaching
+marks drawn on the board.
+
+**v5 on those books, before any training on them.** Every model was given
+the same board, cut out and upright:
+
+| Boards read exactly | Boards | v4 | v5 | ChessQ Lite V4 | Fenify | Fenshot |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Plain diagrams | 929 | 530 | 764 | 681 | 623 | 303 |
+| Diagrams with teaching marks | 92 | 23 | 24 | 17 | 11 | 19 |
+
+v5 was ahead, but not good enough: more than one plain diagram in six was
+wrong, and three in four of the marked ones.
+
+**What v6 trains on, beyond v5:**
+
+- 793 of the new boards, which makes 2,525 real boards (v5: 1,732);
+- 16,000 synthetic book diagrams with teaching marks drawn on them, which
+  makes 273,939 synthetic crops (v5: 257,939).
+
+Some books print a piece the same for both sides, most often the queen. A
+label can now list such squares as unsure, and they are neither trained on
+nor scored: 175 squares on 106 boards.
+
+**The test.** Every book is in training, so that the reader learns every
+typeface. About a fifth of each book's boards were held back, whole pages
+together: 228 boards on 143 pages of 33 books. The three books with fewer
+than four boards are all in training. The held-back pages are never to be
+trained on.
+
+| Held-back boards read exactly | Boards | v4 | v5 | v6 |
+| --- | ---: | ---: | ---: | ---: |
+| From the page, outline given | 228 | 133 | 180 | 210 |
+
+Against the other projects, each given the same cut-out board:
+
+| Held-back boards read exactly | Boards | v6 | v5 | ChessQ Lite V4 | Fenify | Fenshot |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Plain diagrams | 212 | 198 | 177 | 158 | 141 | 77 |
+| Diagrams with teaching marks | 16 | 10 | 5 | 3 | 3 | 3 |
+| Wrong squares, plain diagrams | | 26 | 95 | 143 | 192 | 741 |
+
+The numbers behind these tables are in
+[`results/comparison-v3/`](results/comparison-v3), by book.
+
+**The other tests** ([`results/scoreboard/`](results/scoreboard)), where
+nothing got worse:
+
+| Test | Boards | v5 | v6 |
+| --- | ---: | ---: | ---: |
+| Private photos | 548 | 548 | 548 |
+| Wikisource | 306 | 304 | 304 |
+| Internet Archive scans | 802 | 796 | 799 |
+| chess.com app | 28 | 28 | 28 |
+| Lichess | 48 | 48 | 48 |
+| Rendered boards, 33 Lichess sets | 1,650 | 1,610 | 1,610 |
+| Chess Positions set, held-out part | 20,061 | 19,894 | 19,934 |
+
+Both readers trained on the first five rows. On the rendered boards letter
+went from 38 to 34 of 50 and pirouetti from 32 to 36. On the synthetic test
+crops v5 reads 73% exactly and v6 75%.
+
+Limits:
+
+- **The test is new pages of books v6 trained on.** It does not say how v6
+  reads a book it has never seen. The table of v5 on these books before
+  training is the nearest evidence for that, and it is for v5.
+- **The labels started as v5's readings.** Every board was then checked by
+  eye twice, the second time with the print and the label side by side. The
+  79 squares where ChessQ and Fenify agreed against the label were looked at
+  a third time without showing the label, and it stood on 73. An error that
+  v5 makes and both checks missed would still count in v5's favour.
+- **Three weak spots remain.** Diagrams with teaching marks (10 of 16).
+  One 1987 beginners' book whose pawns look like bishops (3 of 5 held
+  back; ChessQ 5). And an 1818 book printed in red and black ink
+  (1 of 6; every other model 0).
+- **The finder was not retrained**, and a page with several diagrams still
+  gives one board.
+
 ## Board finder
 
 BoardFinder (`train/finder.py`) finds the four corners of the board in a
@@ -516,10 +605,10 @@ Runtime.
 
 ```sh
 python -m boardscan --finder boardfinder-v1-int8.onnx \
-    --reader boardnet-v5-int8.onnx photo.jpg
+    --reader boardnet-v6-int8.onnx photo.jpg
 ```
 
-The two model files are in the [models release](https://github.com/Dash1971/open-board-scanner/releases/tag/models-v2).
+The two model files are in the [models release](https://github.com/Dash1971/open-board-scanner/releases/tag/models-v3).
 For putting the scanner in an app, see [docs/INTEGRATION.md](docs/INTEGRATION.md).
 
 The steps are the ones an app has to repeat:
@@ -536,7 +625,9 @@ whole chain took about 33 ms per 1280 x 960 photo; on a phone it has not been
 measured. Each square comes with a confidence, so an app can mark doubtful
 squares for the user to check.
 
-Whole-chain results on real photos, with nothing but the photo given:
+Whole-chain results on real photos, with nothing but the photo given. These
+were measured with the v4 reader; later readers have trained on all of these
+photos:
 
 | Photos | Boards | Read exactly |
 | --- | ---: | ---: |
@@ -666,3 +757,7 @@ Positions set, and on piece sets and board textures whose terms are not
 stated. We gathered as much as we could find and recorded where each item
 came from; [THIRD_PARTY.md](THIRD_PARTY.md) and
 [MODEL-LICENSE.md](MODEL-LICENSE.md) list them.
+
+BoardNet v6 is also trained on scanned pages of 36 more books, many of them
+in copyright. The pages are not distributed; the positions we labelled on
+them are.

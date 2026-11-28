@@ -371,6 +371,144 @@
      "exact": 19894
     }
    }
+  },
+  "new books": {
+   "boards": 228,
+   "exact": 180,
+   "by_group": {
+    "062 Scach D'amor In English (2015)": {
+     "boards": 1,
+     "exact": 1
+    },
+    "1000 Chess Exercises Mate In 2 Moves (2018)": {
+     "boards": 11,
+     "exact": 11
+    },
+    "1001 Combinaciones De Mate": {
+     "boards": 12,
+     "exact": 7
+    },
+    "A Primer Of Chess (1935)": {
+     "boards": 5,
+     "exact": 5
+    },
+    "Ajedrez En Primaria": {
+     "boards": 7,
+     "exact": 6
+    },
+    "Ajedrez Para Dummies 20112016 James Eade": {
+     "boards": 8,
+     "exact": 4
+    },
+    "Ajedrez para la ense\u00f1anza primaria (2013)": {
+     "boards": 6,
+     "exact": 3
+    },
+    "Ajedrez y su ense\u00f1anza: libro de aperturas (2010)": {
+     "boards": 8,
+     "exact": 8
+    },
+    "Berliner Schach-erinnerungen nebst den Spielen des Greco und (1859)": {
+     "boards": 7,
+     "exact": 7
+    },
+    "Chess For Young Beginners (1975)": {
+     "boards": 5,
+     "exact": 5
+    },
+    "Chess Teaching Manual (1997)": {
+     "boards": 6,
+     "exact": 4
+    },
+    "Chess Visualization Course - Book 1: General Tactics (2011)": {
+     "boards": 11,
+     "exact": 11
+    },
+    "Chess for Beginners - DK": {
+     "boards": 1,
+     "exact": 1
+    },
+    "Deutsche Schachzeitung : amtl. Organ d. Deutschen Schachbund (1872)": {
+     "boards": 7,
+     "exact": 3
+    },
+    "Dvoretsky's Endgame Manual (2015)": {
+     "boards": 7,
+     "exact": 7
+    },
+    "Excalibur electronic Video Games 9.01E-02 User Guide": {
+     "boards": 3,
+     "exact": 2
+    },
+    "Grosses schach-handbuch; ein vollsta\u0308ndiger und leicht fassl (1873)": {
+     "boards": 8,
+     "exact": 8
+    },
+    "Logical Chess: Move By Move - Every Move Explained (1998)": {
+     "boards": 5,
+     "exact": 5
+    },
+    "My System (1977)": {
+     "boards": 6,
+     "exact": 6
+    },
+    "Rochade Europa Oktober 1999 (1999)": {
+     "boards": 15,
+     "exact": 15
+    },
+    "Schach-almanach (1846)": {
+     "boards": 6,
+     "exact": 2
+    },
+    "Stamma on the game of chess; containing numerous openings of (1818)": {
+     "boards": 6,
+     "exact": 0
+    },
+    "The Complete Book of Chess Strategy: Grandmaster Techniques (1998)": {
+     "boards": 5,
+     "exact": 5
+    },
+    "The chess player : illustrated with engravings and diagrams (1841)": {
+     "boards": 4,
+     "exact": 3
+    },
+    "Theoretisch-praktisches handbuch des schachspiels .. (1863)": {
+     "boards": 8,
+     "exact": 6
+    },
+    "Theory of Chess Openings (Russian) (1984)": {
+     "boards": 3,
+     "exact": 2
+    },
+    "Typische Fehler (1980)": {
+     "boards": 9,
+     "exact": 9
+    },
+    "Your First Move - Chess for Beginners (1987)": {
+     "boards": 5,
+     "exact": 1
+    },
+    "\u0421\u0435\u0440\u0435\u0434\u0438\u043d\u0430 \u0438\u0433\u0440\u044b \u0432 \u0448\u0430\u0445\u043c\u0430\u0442\u043d\u043e\u0439 \u043f\u0430\u0440\u0442\u0438\u0438 (1961)": {
+     "boards": 8,
+     "exact": 8
+    },
+    "\u0422\u0435\u043e\u0440\u0438\u044f \u043b\u0430\u0434\u0435\u0439\u043d\u044b\u0445 \u043e\u043a\u043e\u043d\u0447\u0430\u043d\u0438\u0439 (1986)": {
+     "boards": 10,
+     "exact": 10
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u0437\u0430\u0434\u0430\u0447\u0438-\u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1987)": {
+     "boards": 8,
+     "exact": 8
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0438 \u043e\u0441\u043d\u043e\u0432\u044b \u0438\u0445 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 (1924)": {
+     "boards": 9,
+     "exact": 2
+    },
+    "\u0448\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0435 \u043c\u0438\u043d\u0438\u0430\u0442\u044e\u0440\u044b (1978)": {
+     "boards": 8,
+     "exact": 5
+    }
+   }
   }
  }
 }
