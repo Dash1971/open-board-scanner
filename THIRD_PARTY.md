@@ -314,13 +314,14 @@ manifests are [`assets/boards.json`](assets/boards.json) and
 
 ## Scanned books, screenshots and imported boards
 
-BoardNet v5 is also trained on real board images. None of the images are
-stored in this repository; the tools below fetch them again.
+BoardNet v5 and v6 are also trained on real board images. None of the images
+are stored in this repository; the tools below fetch most of them again.
 
 | Data | Boards | Source | Terms |
 | --- | ---: | --- | --- |
 | Wikisource diagrams | 306 | English Wikisource page scans of seven books, 1849 to 1921, with the positions volunteers typed in. `tools/fetch_wikisource.py`; rights of each scan are saved in `files.json` | Public-domain scans; transcriptions CC BY-SA 4.0 |
 | Internet Archive diagrams | 802 | Page scans of the seventeen items below. `tools/fetch_ia_diagrams.py`; outlines and positions are in [`assets/archive_diagrams.json`](assets/archive_diagrams.json) | As each item states, below |
+| More book diagrams | 1,021 | Page scans of the 36 items in the second list below, from BoardNet v6 on. Outlines and positions are in [`assets/book_diagrams.json`](assets/book_diagrams.json); the pages are not fetched by a script | As each item states, below |
 | Chess Positions | 100,000 | "Chess Positions" by koryakinp on Kaggle, from the Hugging Face mirror `smallchess/kaggle-chess-positions`. `tools/fetch_chess_positions.py`. 79,939 used for training, 20,061 kept as a test | Labelled CC0 by its author; the boards are drawn with piece artwork whose terms are not stated |
 | Lichess screenshots | 48 | Captures of the Lichess analysis board | Lichess artwork, under the piece sets' licences above |
 | chess.com app screenshots | 28 | Taken by hand in the phone app; private, not distributed | chess.com's artwork; no licence |
@@ -349,6 +350,54 @@ repository's licence.
 | [`middlegameinches00znos`](https://archive.org/details/middlegameinches00znos) | The middle game in chess (1922) | 34 | marked not in copyright |
 | [`modernchessinstr00steirich`](https://archive.org/details/modernchessinstr00steirich) | The modern chess instructor (1889) | 91 | marked not in copyright |
 | [`bub_gb_wRNBAAAAYAAJ`](https://archive.org/details/bub_gb_wRNBAAAAYAAJ) | Wiener Schach-Zeitung (1855) | 38 | Public Domain Mark |
+
+More books, from BoardNet v6 on. 1,021 boards from the 36 items below, most
+of them printed after 1930 and many still in copyright. The page images are
+not stored here and no script fetches them: each page was rendered from the
+item's PDF, 1,400 pixels wide. Outlines and positions are in
+[`assets/book_diagrams.json`](assets/book_diagrams.json), which also marks
+the 228 boards on pages held back from training as a test;
+`tools/book_labels.py restore` turns it into label files. The positions are
+our own labels and are under this repository's licence.
+
+| Item | Title | Boards | Rights as the source states them |
+| --- | --- | ---: | --- |
+| [`stammaongameofch00stam`](https://archive.org/details/stammaongameofch00stam) | Stamma on the game of chess; containing numerous openings of games… (1818) | 28 | no rights statement |
+| [`chessplayerillus00walkiala`](https://archive.org/details/chessplayerillus00walkiala) | The chess player : illustrated with engravings and diagrams (1841) | 19 | no rights statement |
+| [`bub_gb_ohIXAAAAYAAJ_2`](https://archive.org/details/bub_gb_ohIXAAAAYAAJ_2) | Schach-almanach (1846) | 31 | Public Domain Mark |
+| [`berlinerschache00lasagoog`](https://archive.org/details/berlinerschache00lasagoog) | Berliner Schach-erinnerungen nebst den Spielen des Greco und Lucen… (1859) | 37 | no rights statement |
+| [`theoretischprak00dufrgoog`](https://archive.org/details/theoretischprak00dufrgoog) | Theoretisch-praktisches handbuch des schachspiels (1863) | 40 | no rights statement |
+| [`deutscheschachz02unkngoog`](https://archive.org/details/deutscheschachz02unkngoog) | Deutsche Schachzeitung : amtl. Organ d. Deutschen Schachbundes (1872) | 37 | no rights statement |
+| [`grossesschachha00zukegoog`](https://archive.org/details/grossesschachha00zukegoog) | Grosses schach-handbuch; ein vollständiger und leicht fasslicher… (1873) | 39 | no rights statement |
+| [`analisisdeljueg00vzgoog`](https://archive.org/details/analisisdeljueg00vzgoog) | Analisis del juego de ajedrez: Libro a proposito para que pueda ap… (1874) | 3 | no rights statement |
+| [`20200309_20200309_0752`](https://archive.org/details/20200309_20200309_0752) | Шахматы и основы их стратегии (1924) | 42 | Public Domain Mark |
+| [`aprimerofchess`](https://archive.org/details/aprimerofchess) | A Primer Of Chess (1935) | 25 | no rights statement |
+| [`B-001-028-021-ALL`](https://archive.org/details/B-001-028-021-ALL) | Середина игры в шахматной партии (1961) | 41 | no rights statement |
+| [`chessforyoungbeginners`](https://archive.org/details/chessforyoungbeginners) | Chess For Young Beginners (1975) | 27 | no rights statement |
+| [`my-system-2020`](https://archive.org/details/my-system-2020) | My System (1977) | 26 | no rights statement |
+| [`chess-miniatures`](https://archive.org/details/chess-miniatures) | шахматные миниатюры (1978) | 39 | no rights statement |
+| [`B-001-028-014-ALL`](https://archive.org/details/B-001-028-014-ALL) | Typische Fehler (1980) | 40 | no rights statement |
+| [`20220319_20220319_1333`](https://archive.org/details/20220319_20220319_1333) | Theory of Chess Openings (Russian) (1984) | 14 | no rights statement |
+| [`B-001-028-060-ALL`](https://archive.org/details/B-001-028-060-ALL) | Теория ладейных окончаний (1986) | 41 | no rights statement |
+| [`your-first-move-sokolsky-raduga`](https://archive.org/details/your-first-move-sokolsky-raduga) | Your First Move - Chess for Beginners (1987) | 26 | no rights statement |
+| [`B-001-028-046-ALL`](https://archive.org/details/B-001-028-046-ALL) | Шахматные задачи-миниатюры (1987) | 42 | no rights statement |
+| [`1997ChessTeachingManual`](https://archive.org/details/1997ChessTeachingManual) | Chess Teaching Manual (1997) | 26 | copying allowed within schools for teaching only |
+| [`logicalchess_movebymove`](https://archive.org/details/logicalchess_movebymove) | Logical Chess: Move By Move - Every Move Explained (1998) | 26 | no rights statement |
+| [`thecompletebookofchessstrategy`](https://archive.org/details/thecompletebookofchessstrategy) | The Complete Book of Chess Strategy: Grandmaster Techniques from A… (1998) | 25 | no rights statement |
+| [`rochade-europa-199910`](https://archive.org/details/rochade-europa-199910) | Rochade Europa Oktober 1999 (1999) | 41 | no rights statement |
+| [`2010AjedrezYSuEnsenanza`](https://archive.org/details/2010AjedrezYSuEnsenanza) | Ajedrez y su enseñanza: libro de aperturas (2010) | 40 | CC BY-SA 3.0 |
+| [`chessvisualizationcourse_book1`](https://archive.org/details/chessvisualizationcourse_book1) | Chess Visualization Course - Book 1: General Tactics (2011) | 43 | no rights statement |
+| [`2013AjedrezParaLaEnseanzaPrimaria`](https://archive.org/details/2013AjedrezParaLaEnseanzaPrimaria) | Ajedrez para la enseñanza primaria (2013) | 25 | CC BY-NC-SA 3.0 |
+| [`062scachdamorinenglish`](https://archive.org/details/062scachdamorinenglish) | 062 Scach D'amor In English (2015) | 5 | © Govert Westerveld |
+| [`dvoretskys-endgame-manual`](https://archive.org/details/dvoretskys-endgame-manual) | Dvoretsky's Endgame Manual (2015) | 26 | no rights statement |
+| [`1000-chess-exercises-mate-in-2-moves`](https://archive.org/details/1000-chess-exercises-mate-in-2-moves) | 1000 Chess Exercises Mate In 2 Moves (2018) | 40 | no rights statement |
+| [`1001CombinacionesDeMate`](https://archive.org/details/1001CombinacionesDeMate) | 1001 Combinaciones De Mate | 40 | no rights statement |
+| [`AjedrezEnPrimaria`](https://archive.org/details/AjedrezEnPrimaria) | Ajedrez En Primaria | 36 | no rights statement |
+| [`ajedrez-para-dummies-20112016-james-eade`](https://archive.org/details/ajedrez-para-dummies-20112016-james-eade) | Ajedrez Para Dummies 20112016 James Eade | 40 | no rights statement |
+| Forward Chess reader, free sample | Chess Fundamentals - Forward Chess sample | 1 | publisher preview; no licence |
+| [Google Books preview](https://books.google.com/books?id=xMz0EAAAQBAJ) | Chess for Beginners - DK | 4 | publisher preview; no licence |
+| [`manualsonline-id-0b42e125-5be7-46d6-a0af-513da39adc70`](https://archive.org/details/manualsonline-id-0b42e125-5be7-46d6-a0af-513da39adc70) | Excalibur electronic Video Games 9.01E-02 User Guide | 4 | no rights statement |
+| [Google Books preview](https://books.google.com/books?id=9gQKKtGeRLkC) | Key Chess Puzzles: Sacrificial Chess | 2 | publisher preview; no licence |
 
 ## Fonts
 
