@@ -12,6 +12,9 @@ Rows:
     wikisource        printed diagrams from public-domain books, outline given
     archive scans     printed diagrams from Internet Archive scans, outline given
     new books         printed diagrams on the pages of 33 books held back from training, outline given
+    more books        the same for 102 more books, from BoardNet v7 on, outline given
+    unseen books      printed diagrams from 22 books that are never trained on, outline given
+    typed book        Project Gutenberg's Chess Strategy against positions typed by hand, from the whole image
     chess.com app     phone screenshots, from the whole screenshot
     lichess           browser captures, from the whole screenshot
     rendered boards   clean boards in many piece sets, from the whole image
@@ -104,26 +107,59 @@ def archive(finder, reader) -> dict | None:
     return tally.report()
 
 
-def new_books(finder, reader) -> dict | None:
-    """The held-back pages of the books in assets/book_diagrams.json. Squares the print does not settle are not counted."""
+def given_outline(folder: Path, label_files: tuple[str, ...], pages: set[str] | None, reader) -> dict:
+    """Boards read at their labelled outlines. Squares the print does not settle are not counted."""
     from label.store import rows_to_grid
 
-    folder = EXTERNAL / "books"
-    if not (folder / "held-back.json").exists():
-        return None
-    held_back = set(json.loads((folder / "held-back.json").read_text())["photos"])
     tally, page, name = Tally(), None, None
-    for labels in ("labels.json", "labels-marks.json"):
+    for labels in label_files:
         for record in json.loads((folder / labels).read_text())["boards"].values():
-            if record["status"] != "done" or record["photo"] not in held_back:
+            if record["status"] != "done" or (pages is not None and record["photo"] not in pages):
                 continue
             if record["photo"] != name:  # boards of one page follow each other
-                name, page = record["photo"], load(folder / record["photo"])
+                name, page = record["photo"], load(folder / Path(labels).parent / record["photo"])
             seen = read_board(reader, page, np.asarray(record["corners"], np.float32))[0]
             truth, counted = rows_to_grid(record["seen"]), np.ones((8, 8), bool)
             for square in record.get("unsure", []):
                 counted[8 - int(square[1]), "abcdefgh".index(square[0])] = False
             tally.add(record["source"], bool(((seen == truth) | ~counted).all()))
+    return tally.report()
+
+
+def new_books(finder, reader) -> dict | None:
+    """The held-back pages of the books in assets/book_diagrams.json."""
+    folder = EXTERNAL / "books"
+    if not (folder / "held-back.json").exists():
+        return None
+    return given_outline(folder, ("labels.json", "labels-marks.json"), set(json.loads((folder / "held-back.json").read_text())["photos"]), reader)
+
+
+def more_books(finder, reader) -> dict | None:
+    """The held-back pages of sets fresh, a and b in assets/book_diagrams_2.json."""
+    folder = EXTERNAL / "books2"
+    if not (folder / "held-back.json").exists():
+        return None
+    return given_outline(folder, ("fresh/labels.json", "a/labels.json", "b/labels.json"), set(json.loads((folder / "held-back.json").read_text())["photos"]), reader)
+
+
+def unseen_books(finder, reader) -> dict | None:
+    """Set c in assets/book_diagrams_2.json: books that no version of the reader has trained on."""
+    folder = EXTERNAL / "books2"
+    if not (folder / "c" / "labels.json").exists():
+        return None
+    return given_outline(folder, ("c/labels.json",), None, reader)
+
+
+def typed_book(finder, reader) -> dict | None:
+    """Project Gutenberg's Chess Strategy against the positions typed by hand (tools/fetch_gutenberg_diagrams.py)."""
+    folder = EXTERNAL / "gutenberg-5614"
+    if not (folder / "labels.json").exists():
+        return None
+    tally = Tally()
+    for name, rows in json.loads((folder / "labels.json").read_text()).items():
+        image = load(folder / "images" / name)
+        seen = read_board(reader, image, find_board(finder, image)[0])[0]
+        tally.add("Lasker, Chess Strategy (Project Gutenberg 5614)", bool((seen == grid_of(rows)).all()))
     return tally.report()
 
 
@@ -189,6 +225,9 @@ TESTS = (
     ("wikisource", wikisource),
     ("archive scans", archive),
     ("new books", new_books),
+    ("more books", more_books),
+    ("unseen books", unseen_books),
+    ("typed book", typed_book),
     ("chess.com app", chesscom),
     ("lichess", lichess),
     ("rendered boards", rendered),

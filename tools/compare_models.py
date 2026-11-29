@@ -179,7 +179,8 @@ def main() -> None:
     parser.add_argument("--test-source", action="append", default=[], help="keep every board of this source (repeatable)")
     parser.add_argument("--extra", action="append", nargs=3, default=[], metavar=("NAME", "LABELS", "PHOTOS"), help="one more real test, using every labelled board of a label file")
     parser.add_argument("--around-board", type=float, metavar="MARGIN", help="for the --extra tests, give the whole-image route the part of the page round each board, with this share of the board's side as margin")
-    parser.add_argument("--held-back", type=Path, metavar="FILE", help="split each --extra test in two: NAME_held_back for the boards on the pages this file lists (as train.finetune --test-photos), NAME for the rest")
+    parser.add_argument("--held-back", type=Path, nargs="+", default=[], metavar="FILE", help="split each --extra test in two: NAME_held_back for the boards on the pages these files list (as train.finetune --test-photos), NAME for the rest")
+    parser.add_argument("--tests-only", action="store_true", help="with --held-back, leave out the boards that are not on the listed pages")
     parser.add_argument("--note", help="what our readers were trained on, written into the output")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
@@ -211,14 +212,15 @@ def main() -> None:
             pool = sum(len(group) for group in sets[: args.fold_sets]) if args.fold_sets else None
             boards = split(boards, args.test_source, tuple(args.fold) if args.fold else None, 0, pool)[1]
         tests["real_photos"] = (len(boards), real_cases(boards))
-    held_back = set(json.loads(args.held_back.read_text())["photos"]) if args.held_back else set()
+    held_back = {photo for path in args.held_back for photo in json.loads(path.read_text())["photos"]}
     for name, labels, photos in args.extra:
         boards = labelled(labels, photos)
         kept = [board for board in boards if board.record["photo"] in held_back]
         if kept:
             tests[name + "_held_back"] = (len(kept), real_cases(kept, args.around_board))
             boards = [board for board in boards if board.record["photo"] not in held_back]
-        tests[name] = (len(boards), real_cases(boards, args.around_board))
+        if boards and not (kept and args.tests_only):
+            tests[name] = (len(boards), real_cases(boards, args.around_board))
     if args.renders:
         tests["rendered_boards"] = (None, render_cases(args.renders))
 
