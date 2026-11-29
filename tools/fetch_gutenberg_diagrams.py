@@ -18,8 +18,9 @@ has both files if gutenberg.org is not reachable:
 
 Diagram 2 marks squares with stars and is left out: 166 boards. On three
 squares the typed board and the print differ, and the label follows the
-print (see FOLLOW_THE_PRINT). Christian Egdels pointed out this book and the
-first two of those squares.
+print (see FOLLOW_THE_PRINT). egdels, the author of MoveAPiece
+(https://github.com/egdels/moveapiece), pointed out this book and the first
+two of those squares.
 
 This is not a book the reader has never seen: BoardNet is trained on 42
 diagrams from another scan of it (Internet Archive item chessstrategy00lask).

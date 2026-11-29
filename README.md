@@ -603,8 +603,9 @@ by no model. Diagram 2 shows stars and no pieces and is left out, which
 leaves 166 ([`tools/fetch_gutenberg_diagrams.py`](tools/fetch_gutenberg_diagrams.py)).
 On 3 squares the print and the typing differ; the label follows the print.
 It is not an unseen book: the reader trains on 42 diagrams from another
-scan of it. Christian Egdels (MoveAPiece) pointed us to it, and ran the
-published v6 on it himself.
+scan of it. [egdels](https://github.com/egdels), the author of
+[MoveAPiece](https://github.com/egdels/moveapiece), pointed us to it, and
+ran the published v6 on it himself.
 
 | Boards read exactly | Boards | v4 | v5 | v6 | v7 |
 | --- | ---: | ---: | ---: | ---: | ---: |
