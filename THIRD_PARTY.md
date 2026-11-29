@@ -314,7 +314,7 @@ manifests are [`assets/boards.json`](assets/boards.json) and
 
 ## Scanned books, screenshots and imported boards
 
-BoardNet v5 and v6 are also trained on real board images. None of the images
+BoardNet v5 and later are also trained on real board images. None of the images
 are stored in this repository; the tools below fetch most of them again.
 
 | Data | Boards | Source | Terms |
@@ -322,6 +322,9 @@ are stored in this repository; the tools below fetch most of them again.
 | Wikisource diagrams | 306 | English Wikisource page scans of seven books, 1849 to 1921, with the positions volunteers typed in. `tools/fetch_wikisource.py`; rights of each scan are saved in `files.json` | Public-domain scans; transcriptions CC BY-SA 4.0 |
 | Internet Archive diagrams | 802 | Page scans of the seventeen items below. `tools/fetch_ia_diagrams.py`; outlines and positions are in [`assets/archive_diagrams.json`](assets/archive_diagrams.json) | As each item states, below |
 | More book diagrams | 1,021 | Page scans of the 36 items in the second list below, from BoardNet v6 on. Outlines and positions are in [`assets/book_diagrams.json`](assets/book_diagrams.json); the pages are not fetched by a script | As each item states, below |
+| Book diagrams, second collection | 3,538 | Pages of the 105 items in the third list below, from BoardNet v7 on. Outlines and positions are in [`assets/book_diagrams_2.json`](assets/book_diagrams_2.json); the pages are not fetched by a script. 2,790 are trained on; 748, on pages held back, are a test | As each item states, below |
+| Book diagrams, never trained on | 454 | Pages of the 22 items in the last list below: a test of books the reader has not seen. In the same file, as set `c` | As each item states, below |
+| Typed diagrams | 166 | Project Gutenberg ebook 5614, Edward Lasker's *Chess Strategy*: scans of the printed diagrams, with the positions a volunteer typed into the plain-text edition. `tools/fetch_gutenberg_diagrams.py`. A test only | Public domain in the USA; Project Gutenberg License |
 | Chess Positions | 100,000 | "Chess Positions" by koryakinp on Kaggle, from the Hugging Face mirror `smallchess/kaggle-chess-positions`. `tools/fetch_chess_positions.py`. 79,939 used for training, 20,061 kept as a test | Labelled CC0 by its author; the boards are drawn with piece artwork whose terms are not stated |
 | Lichess screenshots | 48 | Captures of the Lichess analysis board | Lichess artwork, under the piece sets' licences above |
 | chess.com app screenshots | 28 | Taken by hand in the phone app; private, not distributed | chess.com's artwork; no licence |
@@ -398,6 +401,153 @@ our own labels and are under this repository's licence.
 | [Google Books preview](https://books.google.com/books?id=xMz0EAAAQBAJ) | Chess for Beginners - DK | 4 | publisher preview; no licence |
 | [`manualsonline-id-0b42e125-5be7-46d6-a0af-513da39adc70`](https://archive.org/details/manualsonline-id-0b42e125-5be7-46d6-a0af-513da39adc70) | Excalibur electronic Video Games 9.01E-02 User Guide | 4 | no rights statement |
 | [Google Books preview](https://books.google.com/books?id=9gQKKtGeRLkC) | Key Chess Puzzles: Sacrificial Chess | 2 | publisher preview; no licence |
+
+Second collection, from BoardNet v7 on. 3,538 boards from the 105 items
+below, gathered on 29 November 2026 for piece styles the reader had not met:
+books and magazines from 1813 to the 2020s, most of them in copyright, and some
+free PDFs from publishers' and teachers' sites. As before, the page images
+are not stored here and no script fetches them. Outlines and positions are in
+[`assets/book_diagrams_2.json`](assets/book_diagrams_2.json), which marks the
+748 boards on pages held back from training; `tools/book_labels_2.py restore`
+turns it into label files. The positions are our own labels and are under
+this repository's licence.
+
+| Item | Title | Boards | Held back | Rights as the source states them |
+| --- | --- | ---: | ---: | --- |
+| [`01.-manual-de-ajedrez-autor-fernando-braga-pedro-criado-claudia-minzer-y-jose-montoto`](https://archive.org/details/01.-manual-de-ajedrez-autor-fernando-braga-pedro-criado-claudia-minzer-y-jose-montoto) | 01. Manual De Ajedrez Autor Fernando Braga, Pedro Criado, Claudia… | 72 | 15 | no rights statement |
+| [`02.-fundamentos-del-ajedrez-autor-uvencio-blanco`](https://archive.org/details/02.-fundamentos-del-ajedrez-autor-uvencio-blanco) | 02. Fundamentos Del Ajedrez Autor Uvencio Blanco | 45 | 9 | no rights statement |
+| [`04.-abc-do-xadrez-guia-de-aprendizagem-autor-fernanda-marinho`](https://archive.org/details/04.-abc-do-xadrez-guia-de-aprendizagem-autor-fernanda-marinho) | 04. ABC Do Xadrez Guia De Aprendizagem Autor Fernanda Marinho | 20 | 4 | no rights statement |
+| [`09.-manual-basico-de-xadrez-autor-mario-lucio-zico`](https://archive.org/details/09.-manual-basico-de-xadrez-autor-mario-lucio-zico) | 09. Manual Básico De Xadrez Autor Mário Lúcio Zico | 8 | 2 | no rights statement |
+| [thinkerspublishing.com](https://thinkerspublishing.com/wp-content/uploads/2021/03/1.e4.pdf) | 1.e4! The Chess Bible (publisher sample) | 12 | 3 | free PDF on the site; no rights statement |
+| [`problemidiscacc00orsigoog`](https://archive.org/details/problemidiscacc00orsigoog) | 100 problemi di scacchi (1895) | 30 | 6 | no rights statement |
+| [`problemidiscacc00vallgoog`](https://archive.org/details/problemidiscacc00vallgoog) | 100 problemi di scacchi ... (1878) | 30 | 6 | no rights statement |
+| [creachess.com](http://www.creachess.com/livres/imgs/livres-gratuits/1000-exercices-echecs-mat-en-2-vol-2.pdf) | 1000-exercices-echecs-mat-en-2-vol-2 | 44 | 10 | © 2018 Regis Warisse |
+| [`101dicasdeimportantesxadrez`](https://archive.org/details/101dicasdeimportantesxadrez) | 101 Dicas De Importantes Xadrez | 5 | 1 | no rights statement |
+| [`101_Questions_on_How_to_Play_Chess_Fred_Wilson`](https://archive.org/details/101_Questions_on_How_to_Play_Chess_Fred_Wilson) | 101 questions on how to play chess (1994) | 46 | 9 | no rights statement |
+| [`24leccionesdeajedrezgarrikasparov`](https://archive.org/details/24leccionesdeajedrezgarrikasparov) | 24 Lecciones De Ajedrez Garri Kasparov | 43 | 9 | no rights statement |
+| [newinchess.com](https://www.newinchess.com/50-mistakes-you-should-know) | 50 Mistakes You Should Know (public sample) | 17 | 4 | free PDF on the site; no rights statement |
+| [`64-1975`](https://archive.org/details/64-1975) | 64 Russian Chess magazine 1975 | 27 | 6 | no rights statement |
+| [`acourseinchesstactics`](https://archive.org/details/acourseinchesstactics) | A Course In Chess Tactics (2019) | 44 | 9 | CC BY-NC-ND 4.0 |
+| [`agostini-xadrez-basico`](https://archive.org/details/agostini-xadrez-basico) | Agostini Xadrez Básico | 28 | 6 | no rights statement |
+| [`1990Ajedrez`](https://archive.org/details/1990Ajedrez) | Ajedrez (1990) | 40 | 8 | CC BY-NC-SA 3.0 |
+| [`ajedrez-elementos-de-tactica_202403`](https://archive.org/details/ajedrez-elementos-de-tactica_202403) | AJEDREZ ELEMENTOS DE TACTICA | 22 | 5 | no rights statement |
+| [`amusementsinche00tomlgoog`](https://archive.org/details/amusementsinche00tomlgoog) | Amusements in chess (1845) | 39 | 8 | marked not in copyright |
+| [`anlisisdeljuego00algagoog`](https://archive.org/details/anlisisdeljuego00algagoog) | Análisis del juego de ajedrez (1887) | 22 | 4 | marked not in copyright |
+| [`apostila-de-xadrez-ni-veis-iniciantes-e-ba-sico`](https://archive.org/details/apostila-de-xadrez-ni-veis-iniciantes-e-ba-sico) | Apostila De Xadrez NÍ VEIS INICIANTES E BÁ SICO | 41 | 8 | no rights statement |
+| [`apostila-xadrez-basico`](https://archive.org/details/apostila-xadrez-basico) | Apostila Xadrez Básico | 27 | 5 | no rights statement |
+| [`betterchessforyoungplayers`](https://archive.org/details/betterchessforyoungplayers) | Better Chess For Young Players (1979) | 44 | 9 | no rights statement |
+| [`brooklynchessch00mugoog`](https://archive.org/details/brooklynchessch00mugoog) | Brooklyn Chess Chronicle (1883) | 35 | 7 | marked not in copyright |
+| [`chesscollege3_technique`](https://archive.org/details/chesscollege3_technique) | Chess College 3: Technique - A step-by-step guide to chess excelle… | 44 | 10 | no rights statement |
+| [`cu31924029919663`](https://archive.org/details/cu31924029919663) | Chess gems: Some of the finest examples of chess strategy, by anci… | 45 | 9 | no rights statement |
+| [`chessinphiladel00unkngoog`](https://archive.org/details/chessinphiladel00unkngoog) | Chess in Philadelphia : a brief history of the game in Philadelphi… | 18 | 4 | marked not in copyright |
+| [newinchess.com](https://www.newinchess.com/chess-informant-167) | Chess Informant 167 (public sample) | 23 | 5 | free PDF on the site; no rights statement |
+| [`chessismylife`](https://archive.org/details/chessismylife) | Chess Is My Life: Autobiography and Games (1978) | 44 | 10 | no rights statement |
+| [`chessmiddlegames_essentialknowledge`](https://archive.org/details/chessmiddlegames_essentialknowledge) | Chess Middlegames: Essential Knowledge (1996) | 44 | 9 | no rights statement |
+| [`chessproblems00piergoog`](https://archive.org/details/chessproblems00piergoog) | Chess problems (1873) | 44 | 9 | marked not in copyright |
+| [`chessproblems00carp`](https://archive.org/details/chessproblems00carp) | Chess problems (1886) | 44 | 9 | no known copyright restrictions stated |
+| [`chesspsychology_thewilltowin`](https://archive.org/details/chesspsychology_thewilltowin) | Chess Psychology: The Will to Win! (2013) | 44 | 10 | no rights statement |
+| [`ChessReview1935`](https://archive.org/details/ChessReview1935) | Chess Review 1935 (2017) | 37 | 9 | no rights statement |
+| [`chesstactics_volume2`](https://archive.org/details/chesstactics_volume2) | Chess Tactics - Volume 2 (2009) | 44 | 10 | no rights statement |
+| [russell-enterprises.com](https://www.russell-enterprises.com/russell-enterprises/chess-tests) | Chess Tests — Russell Enterprises, LLC (public sample) | 11 | 3 | © 2019 Leonid and Inna Dvoretsky; all rights reserved |
+| [`chessworldtitlecontendersandtheirstyles`](https://archive.org/details/chessworldtitlecontendersandtheirstyles) | Chess World Title Contenders and Their Styles (2002) | 44 | 9 | no rights statement |
+| [`Chess_How_to_Improve_Your_Technique`](https://archive.org/details/Chess_How_to_Improve_Your_Technique) | Chess: how to improve your technique (1974) | 34 | 7 | no rights statement |
+| [`chesstheorypract00stau`](https://archive.org/details/chesstheorypract00stau) | Chess: theory & practice; containing the laws & history of the gam… | 22 | 5 | marked not in copyright |
+| [`coffeehousechesstactics`](https://archive.org/details/coffeehousechesstactics) | Coffeehouse Chess Tactics: An astonishing trip into the world of c… | 44 | 9 | no rights statement |
+| [russell-enterprises.com](https://www.russell-enterprises.com/russell-enterprises/common-sense-in-chess) | Common Sense in Chess — Russell Enterprises, LLC (public sample) | 10 | 3 | © 2007 Bruce Alberston; all rights reserved |
+| [`concisechess_thecompactguideforbeginners`](https://archive.org/details/concisechess_thecompactguideforbeginners) | Concise Chess: The Compact Guide for Beginners (2003) | 45 | 9 | no rights statement |
+| [`bronstein-david-corona-mundial-de-ajedrez-kasparov-karpov-sevilla-87-raduga-1988`](https://archive.org/details/bronstein-david-corona-mundial-de-ajedrez-kasparov-karpov-sevilla-87-raduga-1988) | Corona Mundial De Ajedrez Kasparov Karpov Sevilla, 87 (1988) | 44 | 9 | no rights statement |
+| [ma62.fr](https://www.ma62.fr/LIVRES_JEUX/JEUX%20ECHEQUES/CERB_Initiation_au_jeu_echecs.pdf) | CREB: Initiation au jeu d echecs, tome 7, 4e edition | 48 | 11 | free PDF on the site; no rights statement |
+| [`deutscheswochen00ranngoog`](https://archive.org/details/deutscheswochen00ranngoog) | Deutsches Wochenschach und Berliner Schachzeitung. (1890) | 44 | 10 | marked not in copyright |
+| [russell-enterprises.com](https://www.russell-enterprises.com/russell-enterprises/draw-the-art-of-the-half-point-in-chess) | Draw!The Art of the Half-Point in Chess — Russell Enterprises, LLC… | 14 | 4 | free PDF on the site; no rights statement |
+| [educachess.org](https://www.educachess.org/media/es/et_1_g_es.pdf) | Educachess: Juega y aprende 1, guia | 21 | 5 | © Balàgium Editors and the authors; all rights reserved |
+| [`euwe-max-prins-l-ajedrez-inmortal-de-capablanca-1959-ocr-356p`](https://archive.org/details/euwe-max-prins-l-ajedrez-inmortal-de-capablanca-1959-ocr-356p) | Euwe Max & Prins L Ajedrez Inmortal De Capablanca, 1959 OCR, 356p | 44 | 9 | no rights statement |
+| [newinchess.com](https://www.newinchess.com/everyone-s-first-chess-workbook) | Everyone's First Chess Workbook - New In Chess (public sample) | 30 | 7 | free PDF on the site; no rights statement |
+| [`aagaard-excelling-at-positional-chess`](https://archive.org/details/aagaard-excelling-at-positional-chess) | Excelling At Positional Chess (2003) | 10 | 2 | no rights statement |
+| [infinitechess.fide.com](https://infinitechess.fide.com/wp-content/uploads/2022/09/Program_19.11.2021.pdf) | FIDE Infinite Chess: Methodological guide | 45 | 10 | free PDF on the site; no rights statement |
+| [`handbuchdesscha00schagoog`](https://archive.org/details/handbuchdesscha00schagoog) | Handbuch des Schachspiels (1874) | 16 | 3 | marked not in copyright |
+| [`hetschaakspelut00bgoog`](https://archive.org/details/hetschaakspelut00bgoog) | Het Schaakspel: uịtmakende twee en vijftig schaakproblema's (1875) | 1 | 0 | no rights statement |
+| [`how-to-play-combinative-chess_202410`](https://archive.org/details/how-to-play-combinative-chess_202410) | How To Play Combinative Chess (1981) | 44 | 9 | no rights statement |
+| [olimpbase.org](https://www.olimpbase.org/leagueES/Jaque/Jaque%20N%C2%B0%20427.pdf) | Jaque, issue 427 | 43 | 9 | free PDF on the site; no rights statement |
+| [thinkerspublishing.com](https://thinkerspublishing.com/wp-content/uploads/2021/08/Concepts-of-Chess-1-The-Hedgehog.pdf) | Key Concepts in Chess 1: The Hedgehog (publisher sample) | 11 | 2 | © 2021 Herman Grooten; all rights reserved |
+| [`lartedicostruir01vallgoog`](https://archive.org/details/lartedicostruir01vallgoog) | L'arte di costruire i problemi di scacchi (1891) | 33 | 8 | no rights statement |
+| [`LaEnsenanzaDelAjedrez.DidacticaDelGradoCompleto`](https://archive.org/details/LaEnsenanzaDelAjedrez.DidacticaDelGradoCompleto) | La enseñanza del ajedrez: Didáctica del grado completo | 31 | 6 | may be reproduced with credit |
+| [`LaPartidaDeAjedrezATravsDeSuDesarrolloAlexeiP.Sokolsky1976Ocr`](https://archive.org/details/LaPartidaDeAjedrezATravsDeSuDesarrolloAlexeiP.Sokolsky1976Ocr) | La Partida De Ajedrez A Través De Su Desarrollo Alexei P. Sokolsky… | 44 | 9 | no rights statement |
+| [`bub_gb_UBRBAAAAYAAJ`](https://archive.org/details/bub_gb_UBRBAAAAYAAJ) | La Régence; journal des échecs (1849) | 30 | 6 | Public Domain Mark |
+| [cm.littlechesschamps.com](https://cm.littlechesschamps.com/downloads/LearningChess_Lessons_for_Beginners_-_Workbook_for_Students_Vol_1.pdf) | LearningChess Lessons for Beginners: Student Workbook Vol 1 | 95 | 20 | © LearningChess; non-commercial use only |
+| [`leerboekvanhets00lindgoog`](https://archive.org/details/leerboekvanhets00lindgoog) | Leerboek van het schaakspel ... (1876) | 26 | 5 | no rights statement |
+| [`lessonswithagrandmasterIII`](https://archive.org/details/lessonswithagrandmasterIII) | Lessons With A Grandmaster III: Strategic and tactical ideas in mo… | 44 | 9 | no rights statement |
+| [russell-enterprises.com](https://www.russell-enterprises.com/russell-enterprises/lets-play-chess) | Let’s Play ChessA Step-by-Step Guide for New Players — Russell Ent… | 13 | 3 | © 2009 Bruce Pandolfini; all rights reserved |
+| [creachess.com](http://www.creachess.com/livres/imgs/livres-gratuits/livre-1000-exercices-et-puzzles-echecs.pdf) | livre-1000-exercices-et-puzzles-echecs | 44 | 8 | free PDF on the site; no rights statement |
+| [`manuais-de-xadrez-sesc-gratuitos`](https://archive.org/details/manuais-de-xadrez-sesc-gratuitos) | Manuais de Xadrez - SESC - Gratuitos | 33 | 7 | no rights statement |
+| [josesande.com](https://josesande.com/chess/manual-iniciacion-ajedrez-adultos/manual-iniciacion-ajedrez-adultos.pdf) | manual-iniciacion-ajedrez-adultos | 62 | 12 | © Jose Sande, 2026; free to download and use |
+| [newinchess.com](https://www.newinchess.com/mastering-chess-defence) | Mastering Chess Defence (public sample) | 26 | 6 | free PDF on the site; no rights statement |
+| [newinchess.com](https://www.newinchess.com/mastering-positional-chess-naroditsky) | Mastering Positional Chess (public sample) | 24 | 5 | free PDF on the site; no rights statement |
+| [`MaxEuweTheDevelopmentOfChessStyle`](https://archive.org/details/MaxEuweTheDevelopmentOfChessStyle) | Max Euwe The Development Of Chess Style (2018) | 44 | 9 | no rights statement |
+| [`morphysgamesofch00morpiala`](https://archive.org/details/morphysgamesofch00morpiala) | Morphy's games of chess, being the best games played by the distin… | 44 | 9 | marked not in copyright |
+| [`nigel-shorts-chess-skills`](https://archive.org/details/nigel-shorts-chess-skills) | Nigel Short’s Chess Skills (1989) | 10 | 3 | no rights statement |
+| [`o-jogo-de-xadrez`](https://archive.org/details/o-jogo-de-xadrez) | O Jogo De Xadrez (2021) | 14 | 3 | no rights statement |
+| [`onehundredchessp00peariala`](https://archive.org/details/onehundredchessp00peariala) | One hundred chess problems (1883) | 44 | 9 | marked not in copyright |
+| [`pachman-ludeck-tactica-moderna-en-ajedrez-tomo-i`](https://archive.org/details/pachman-ludeck-tactica-moderna-en-ajedrez-tomo-i) | Pachman Ludeck Tactica Moderna En Ajedrez Tomo I | 44 | 9 | no rights statement |
+| [`pachman-ludek-estrategia-moderna-en-ajedrez`](https://archive.org/details/pachman-ludek-estrategia-moderna-en-ajedrez) | Pachman Ludek Estrategia Moderna En Ajedrez | 44 | 9 | no rights statement |
+| [`andrei_volokitin__grabinsky_-_perfect_your_chess`](https://archive.org/details/andrei_volokitin__grabinsky_-_perfect_your_chess) | Perfect Your Chess (2007) | 44 | 10 | no rights statement |
+| [`practicalchesse00kenngoog`](https://archive.org/details/practicalchesse00kenngoog) | Practical chess exercises, intended as a sequel to the practical c… | 8 | 2 | no rights statement |
+| [newinchess.com](https://www.newinchess.com/rock-solid-chess) | Rock Solid Chess - Volume 1 (public sample) | 35 | 8 | free PDF on the site; no rights statement |
+| [fefb.be](https://www.fefb.be/images/Documents/Syllabus.pdf) | Syllabus | 41 | 8 | free PDF on the site; no rights statement |
+| [`teoriaepraticad01salvgoog`](https://archive.org/details/teoriaepraticad01salvgoog) | Teoria e pratica del giuoco degli scacchi; (1885) | 26 | 5 | no rights statement |
+| [`Test_Improve_Your_Chess`](https://archive.org/details/Test_Improve_Your_Chess) | Test and improve your chess : numerical evaluation and other impro… | 44 | 9 | no rights statement |
+| [`bookofchessconta01agne`](https://archive.org/details/bookofchessconta01agne) | The book of chess: containing the rudiments of the game, and eleme… | 44 | 9 | no known copyright restrictions stated |
+| [`bookoffirstameri00fisk`](https://archive.org/details/bookoffirstameri00fisk) | The book of the first American chess congress; (1859) | 34 | 7 | no known copyright restrictions stated |
+| [`chessopenings00bird`](https://archive.org/details/chessopenings00bird) | The chess openings (1880) | 23 | 5 | no known copyright restrictions stated |
+| [newinchess.com](https://www.newinchess.com/the-hidden-laws-of-chess) | The Hidden Laws of Chess (public sample) | 33 | 8 | free PDF on the site; no rights statement |
+| [newinchess.com](https://www.newinchess.com/media/wysiwyg/product_pdf/9125.pdf) | The Silicon Road to Chess Improvement (publisher sample) | 44 | 10 | free PDF on the site; no rights statement |
+| [`bronstein-david-the-wold-chess-crown-challenge-kasparov-v.-kaprov-seville-87`](https://archive.org/details/bronstein-david-the-wold-chess-crown-challenge-kasparov-v.-kaprov-seville-87) | The Wold Chess Crown Challenge Kasparov V. Kaprov Seville 87 (1988) | 44 | 9 | no rights statement |
+| [`worksofdamianoru00sarriala`](https://archive.org/details/worksofdamianoru00sarriala) | The works of Damiano, Ruy-Lopez, and Salvio on the game of chess (… | 1 | 0 | no rights statement |
+| [`torneointernacioluis`](https://archive.org/details/torneointernacioluis) | Torneo internacional de ajedrez, Mar del Plata, 1941 (1941) | 44 | 9 | no rights statement |
+| [`traitdujeudesch00lewigoog`](https://archive.org/details/traitdujeudesch00lewigoog) | Traité du jeu des échecs (1846) | 6 | 3 | no rights statement |
+| [`wienerschachzei01vergoog`](https://archive.org/details/wienerschachzei01vergoog) | Wiener Schachzeitung (1908) | 43 | 9 | marked not in copyright |
+| [`winning-chess-tactics`](https://archive.org/details/winning-chess-tactics) | Winning Chess Tactics (1992) | 44 | 10 | no rights statement |
+| [`xadrez-para-iniciantes-prof-luciano-gomes-de-sousa`](https://archive.org/details/xadrez-para-iniciantes-prof-luciano-gomes-de-sousa) | Xadrez Para Iniciantes Prof Luciano Gomes De Sousa | 36 | 8 | no rights statement |
+| [`XadrezVitoriosoEstrategiasYasserSeirawan`](https://archive.org/details/XadrezVitoriosoEstrategiasYasserSeirawan) | Xadrez Vitorioso Estrategias Yasser Seirawan | 44 | 10 | no rights statement |
+| [`yusupov-artur-build-up-your-chess-1-the-fundamentals`](https://archive.org/details/yusupov-artur-build-up-your-chess-1-the-fundamentals) | Yusupov, Artur Build Up Your Chess 1 The Fundamentals (2024) | 44 | 9 | no rights statement |
+| [`zurich-international-chess-tournament-1953`](https://archive.org/details/zurich-international-chess-tournament-1953) | zurich-international-chess-tournament-1953 (2020) | 44 | 9 | no rights statement |
+| [`B-001-031-168-ALL`](https://archive.org/details/B-001-031-168-ALL) | Šahovski informator [0015] XV / Шахматный информатор / Chess infor… | 44 | 9 | no rights statement |
+| [`20200723_vasilievskij_igra`](https://archive.org/details/20200723_vasilievskij_igra) | Игра въ шахматы (1912) | 2 | 0 | Public Domain Mark |
+| [`20200724_good_chess`](https://archive.org/details/20200724_good_chess) | Как научиться хорошо играть въ шахматы (1906) | 9 | 1 | Public Domain Mark |
+| [`B-001-036-761-ALL`](https://archive.org/details/B-001-036-761-ALL) | Малыши играют в шахматы. Книга для воспитателя детского сада. Из о… | 21 | 4 | no rights statement |
+| [`B-001-052-137-ALL`](https://archive.org/details/B-001-052-137-ALL) | Учитесь играть в шахматы (1966) | 43 | 9 | no rights statement |
+| [`20200724_nejman_chess`](https://archive.org/details/20200724_nejman_chess) | Шахматы (1884) | 44 | 9 | Public Domain Mark |
+| [`B-001-031-226-ALL`](https://archive.org/details/B-001-031-226-ALL) | Шахматы (журнал) 1975-005; №5 (365) март 1975 (1975) | 37 | 8 | no rights statement |
+| [`shakhmaty_v_sssr_1936`](https://archive.org/details/shakhmaty_v_sssr_1936) | Шахматы в СССР 1936 (комплект) (1936) | 40 | 9 | CC BY-NC 4.0 |
+| [`shakhmaty_v_sssr_1959`](https://archive.org/details/shakhmaty_v_sssr_1959) | Шахматы в СССР 1959 (комплект) (1959) | 26 | 5 | CC BY-NC 4.0 |
+
+Never trained on. 454 boards from the 22 items below, set `c` in the same
+file, chosen without running the reader on them. No version of the reader
+has trained on any page of these.
+
+| Item | Title | Boards | Rights as the source states them |
+| --- | --- | ---: | --- |
+| [forwardchess.com](https://forwardchess.com/sample/40-years-of-friendship%E2%80%93100-games-of-chess) | 40 Years of Friendship - 100 Games of Chess (Forward Chess public… | 20 | © Forward Chess; all rights reserved |
+| [`2006700ChessProblems`](https://archive.org/details/2006700ChessProblems) | 700 Chess Problems (2006) | 22 | Public Domain Mark; "free, and may be used by anyone in any way" |
+| [`americangrandmasterfourdecadesofchessadventures`](https://archive.org/details/americangrandmasterfourdecadesofchessadventures) | American Grandmaster: Four Decades of Chess Adventures (2007) | 20 | no rights statement |
+| [`britishchessmagazine_november2015`](https://archive.org/details/britishchessmagazine_november2015) | British Chess Magazine - November 2015 issue (2015) | 20 | no rights statement |
+| [`Chess_Blueprints_Planning_in_the_Middlegame`](https://archive.org/details/Chess_Blueprints_Planning_in_the_Middlegame) | Chess blueprints : planning in the middlegame (2010) | 20 | no rights statement |
+| [`chessendgames`](https://archive.org/details/chessendgames) | Chess Endgames - 171 types in 4560 positions (1999) | 20 | no rights statement |
+| [`chessendings_essentialknowledge`](https://archive.org/details/chessendings_essentialknowledge) | Chess Endings: Essential Knowledge - The New Algebraic Edition (19… | 20 | no rights statement |
+| [`ChessLife200002stripped`](https://archive.org/details/ChessLife200002stripped) | Chess Life 2000 02 (stripped) | 20 | no rights statement |
+| [`Chess_Master_at_Any_Age`](https://archive.org/details/Chess_Master_at_Any_Age) | Chess master-- at any age (1994) | 20 | no rights statement |
+| [`chessproblemsforsolving`](https://archive.org/details/chessproblemsforsolving) | Chess Problems for Solving (1995) | 21 | no rights statement |
+| [`comprehensivechessendings_volume5_rookendings`](https://archive.org/details/comprehensivechessendings_volume5_rookendings) | Comprehensive Chess Endings - Volume 5: Rook Endings (1987) | 22 | no rights statement |
+| [`Easy_Guide_to_Chess`](https://archive.org/details/Easy_Guide_to_Chess) | Easy guide to chess (1994) | 21 | no rights statement |
+| [`garrykasparovonmygreatpredecessors_part4`](https://archive.org/details/garrykasparovonmygreatpredecessors_part4) | Garry Kasparov on My Great Predecessors - Part IV - A modern histo… | 23 | no rights statement |
+| [`Half_a_Century_of_Chess`](https://archive.org/details/Half_a_Century_of_Chess) | Half a century of chess (1996) | 21 | no rights statement |
+| [`how-to-reassess-your-chess-fourth-edition`](https://archive.org/details/how-to-reassess-your-chess-fourth-edition) | how-to-reassess-your-chess-fourth-edition (2010) | 20 | no rights statement |
+| [`Improve_Your_Chess_Now`](https://archive.org/details/Improve_Your_Chess_Now) | Improve your chess now (1997) | 21 | no rights statement |
+| [`Philips_Drew_London_1980`](https://archive.org/details/Philips_Drew_London_1980) | London 1980 : Phillips & Drew Kings Chess Tournament (1981) | 20 | no rights statement |
+| [`mikhailbotvinnik_thelifeandgamesofaworldchesschampion`](https://archive.org/details/mikhailbotvinnik_thelifeandgamesofaworldchesschampion) | Mikhail Botvinnik: The Life and Games of a World Chess Champion (2… | 21 | no rights statement |
+| [`Simple_Chess_New_Algebraic_Edition`](https://archive.org/details/Simple_Chess_New_Algebraic_Edition) | Simple chess [electronic resource] (2002) | 20 | no rights statement |
+| [`What_It_Takes_To_Become_a_Chess_Master`](https://archive.org/details/What_It_Takes_To_Become_a_Chess_Master) | What it takes to become a chess master (2012) | 20 | no rights statement |
+| [`B-001-028-059-ALL`](https://archive.org/details/B-001-028-059-ALL) | Шахматы (журнал) 1978-015 (1978) | 20 | no rights statement |
+| [`shakhmaty_v_sssr_1979`](https://archive.org/details/shakhmaty_v_sssr_1979) | Шахматы в СССР 1979 (комплект) (1979) | 22 | CC BY-NC 4.0 |
 
 ## Fonts
 
