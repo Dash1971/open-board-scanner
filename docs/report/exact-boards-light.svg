@@ -1,32 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 442" width="720" height="442" role="img" aria-label="Boards read exactly by each model on two tests">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 634" width="720" height="634" role="img" aria-label="Boards read exactly by each model on three tests">
 <text x="0" y="22" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#0b0b0b">Boards read exactly, every square right</text>
 <text x="0" y="42" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#52514e">Each model was given the same board, already cut out and upright</text>
-<text x="0" y="80" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#0b0b0b">Book diagrams on pages held back from training (228 boards)</text>
+<text x="0" y="80" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#0b0b0b">Diagrams from 22 books kept out of training (454 boards)</text>
 <line x1="190" y1="90" x2="190" y2="224" stroke="#e4e3df" stroke-width="1"/>
 <text x="180" y="109" text-anchor="end" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0b0b0b">Open Board Scanner</text>
-<path d="M190,94 h342.7 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-342.7 z" fill="#2a78d6"/>
-<text x="544.7" y="109" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b"><tspan font-weight="600">91%</tspan><tspan dx="6" fill="#52514e">208 of 228</tspan></text>
+<path d="M190,94 h371.8 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-371.8 z" fill="#2a78d6"/>
+<text x="573.8" y="109" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b"><tspan font-weight="600">99%</tspan><tspan dx="6" fill="#52514e">449 of 454</tspan></text>
 <text x="180" y="143" text-anchor="end" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#0b0b0b">ChessQ Lite V4</text>
-<path d="M190,128 h264.3 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-264.3 z" fill="#8f8e88"/>
-<text x="466.3" y="143" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b"><tspan font-weight="600">71%</tspan><tspan dx="6" fill="#52514e">161 of 228</tspan></text>
+<path d="M190,128 h345.9 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-345.9 z" fill="#8f8e88"/>
+<text x="547.9" y="143" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b"><tspan font-weight="600">92%</tspan><tspan dx="6" fill="#52514e">418 of 454</tspan></text>
 <text x="180" y="177" text-anchor="end" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#0b0b0b">Fenify</text>
-<path d="M190,162 h236.0 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-236.0 z" fill="#8f8e88"/>
-<text x="438.0" y="177" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b"><tspan font-weight="600">63%</tspan><tspan dx="6" fill="#52514e">144 of 228</tspan></text>
+<path d="M190,162 h328.3 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-328.3 z" fill="#8f8e88"/>
+<text x="530.3" y="177" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b"><tspan font-weight="600">87%</tspan><tspan dx="6" fill="#52514e">397 of 454</tspan></text>
 <text x="180" y="211" text-anchor="end" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#0b0b0b">Fenshot</text>
-<path d="M190,196 h129.3 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-129.3 z" fill="#8f8e88"/>
-<text x="331.3" y="211" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b"><tspan font-weight="600">35%</tspan><tspan dx="6" fill="#52514e">80 of 228</tspan></text>
-<text x="0" y="272" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#0b0b0b">Clean boards in 33 Lichess piece sets (1,650 boards)</text>
+<path d="M190,196 h201.9 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-201.9 z" fill="#8f8e88"/>
+<text x="403.9" y="211" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b"><tspan font-weight="600">54%</tspan><tspan dx="6" fill="#52514e">246 of 454</tspan></text>
+<text x="0" y="272" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#0b0b0b">Diagrams on pages held back from training (976 boards)</text>
 <line x1="190" y1="282" x2="190" y2="416" stroke="#e4e3df" stroke-width="1"/>
 <text x="180" y="301" text-anchor="end" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0b0b0b">Open Board Scanner</text>
-<path d="M190,286 h367.0 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-367.0 z" fill="#2a78d6"/>
-<text x="569.0" y="301" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b"><tspan font-weight="600">98%</tspan><tspan dx="6" fill="#52514e">1,611 of 1,650</tspan></text>
+<path d="M190,286 h352.6 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-352.6 z" fill="#2a78d6"/>
+<text x="554.6" y="301" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b"><tspan font-weight="600">94%</tspan><tspan dx="6" fill="#52514e">916 of 976</tspan></text>
 <text x="180" y="335" text-anchor="end" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#0b0b0b">ChessQ Lite V4</text>
-<path d="M190,320 h241.0 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-241.0 z" fill="#8f8e88"/>
-<text x="443.0" y="335" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b"><tspan font-weight="600">64%</tspan><tspan dx="6" fill="#52514e">1,064 of 1,650</tspan></text>
+<path d="M190,320 h290.0 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-290.0 z" fill="#8f8e88"/>
+<text x="492.0" y="335" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b"><tspan font-weight="600">77%</tspan><tspan dx="6" fill="#52514e">755 of 976</tspan></text>
 <text x="180" y="369" text-anchor="end" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#0b0b0b">Fenify</text>
-<path d="M190,354 h210.2 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-210.2 z" fill="#8f8e88"/>
-<text x="412.2" y="369" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b"><tspan font-weight="600">56%</tspan><tspan dx="6" fill="#52514e">930 of 1,650</tspan></text>
+<path d="M190,354 h233.9 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-233.9 z" fill="#8f8e88"/>
+<text x="435.9" y="369" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b"><tspan font-weight="600">63%</tspan><tspan dx="6" fill="#52514e">611 of 976</tspan></text>
 <text x="180" y="403" text-anchor="end" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#0b0b0b">Fenshot</text>
-<path d="M190,388 h341.0 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-341.0 z" fill="#8f8e88"/>
-<text x="543.0" y="403" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b"><tspan font-weight="600">91%</tspan><tspan dx="6" fill="#52514e">1,498 of 1,650</tspan></text>
+<path d="M190,388 h174.7 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-174.7 z" fill="#8f8e88"/>
+<text x="376.7" y="403" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b"><tspan font-weight="600">47%</tspan><tspan dx="6" fill="#52514e">459 of 976</tspan></text>
+<text x="0" y="464" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#0b0b0b">Clean boards in 33 Lichess piece sets (1,650 boards)</text>
+<line x1="190" y1="474" x2="190" y2="608" stroke="#e4e3df" stroke-width="1"/>
+<text x="180" y="493" text-anchor="end" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0b0b0b">Open Board Scanner</text>
+<path d="M190,478 h370.5 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-370.5 z" fill="#2a78d6"/>
+<text x="572.5" y="493" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b"><tspan font-weight="600">99%</tspan><tspan dx="6" fill="#52514e">1,626 of 1,650</tspan></text>
+<text x="180" y="527" text-anchor="end" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#0b0b0b">ChessQ Lite V4</text>
+<path d="M190,512 h241.0 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-241.0 z" fill="#8f8e88"/>
+<text x="443.0" y="527" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b"><tspan font-weight="600">64%</tspan><tspan dx="6" fill="#52514e">1,064 of 1,650</tspan></text>
+<text x="180" y="561" text-anchor="end" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#0b0b0b">Fenify</text>
+<path d="M190,546 h210.2 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-210.2 z" fill="#8f8e88"/>
+<text x="412.2" y="561" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b"><tspan font-weight="600">56%</tspan><tspan dx="6" fill="#52514e">930 of 1,650</tspan></text>
+<text x="180" y="595" text-anchor="end" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#0b0b0b">Fenshot</text>
+<path d="M190,580 h341.0 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-341.0 z" fill="#8f8e88"/>
+<text x="543.0" y="595" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b"><tspan font-weight="600">91%</tspan><tspan dx="6" fill="#52514e">1,498 of 1,650</tspan></text>
 </svg>

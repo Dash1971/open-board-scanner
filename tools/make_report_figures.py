@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the report's figures from results/comparison-v3/comparison.json.
+"""Draw the report's figures from results/comparison-v4/comparison.json.
 
     python tools/make_report_figures.py
 
@@ -34,10 +34,10 @@ def bar_end(x: float, y: float, width: float, height: float, radius: float = 4) 
 
 
 def bars(results: dict, theme: dict) -> str:
-    panels = [("book_pages", "Book diagrams on pages held back from training"), ("rendered_boards", "Clean boards in 33 Lichess piece sets")]
+    panels = [("unseen_books", "Diagrams from 22 books kept out of training"), ("held_back_pages", "Diagrams on pages held back from training"), ("rendered_boards", "Clean boards in 33 Lichess piece sets")]
     left, track, row, top = 190, 380, 34, 58
     height = top + len(panels) * (len(MODELS) * row + 56)
-    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 {height}" width="720" height="{height}" role="img" aria-label="Boards read exactly by each model on two tests">']
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 {height}" width="720" height="{height}" role="img" aria-label="Boards read exactly by each model on three tests">']
     parts.append(f'<text x="0" y="22" {FONT} font-size="17" font-weight="600" fill="{theme["text"]}">Boards read exactly, every square right</text>')
     parts.append(f'<text x="0" y="42" {FONT} font-size="13" fill="{theme["soft"]}">Each model was given the same board, already cut out and upright</text>')
     y = top
@@ -65,9 +65,9 @@ def size_against_accuracy(results: dict, theme: dict) -> str:
     low, high = math.log10(1), math.log10(200)
     x_of = lambda megabytes: left + (math.log10(megabytes) - low) / (high - low) * (right - left)  # noqa: E731
     y_of = lambda share: bottom - share * (bottom - top)  # noqa: E731
-    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="Model size against held-back book diagrams read exactly">']
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="Model size against book diagrams read exactly">']
     parts.append(f'<text x="0" y="22" {FONT} font-size="17" font-weight="600" fill="{theme["text"]}">Small and accurate</text>')
-    parts.append(f'<text x="0" y="42" {FONT} font-size="13" fill="{theme["soft"]}">Held-back book diagrams read exactly, against the size of the model files</text>')
+    parts.append(f'<text x="0" y="42" {FONT} font-size="13" fill="{theme["soft"]}">Book diagrams kept out of training, read exactly, against the size of the model files</text>')
     for share in (0, 0.25, 0.5, 0.75, 1.0):
         parts.append(f'<line x1="{left}" y1="{y_of(share):.1f}" x2="{right}" y2="{y_of(share):.1f}" stroke="{theme["grid"]}" stroke-width="1"/>')
         parts.append(f'<text x="{left - 8}" y="{y_of(share) + 4:.1f}" text-anchor="end" {FONT} font-size="12" fill="{theme["soft"]}">{share:.0%}</text>')
@@ -92,10 +92,12 @@ def size_against_accuracy(results: dict, theme: dict) -> str:
 
 
 def main() -> None:
-    results = json.loads((ROOT / "results" / "comparison-v3" / "comparison.json").read_text())
-    # The held-back pages are scored in two parts, plain diagrams and ones with teaching marks; the figures show them together.
-    parts = [results["new_books_held_back"], results["new_books_marked_held_back"]]
-    results["book_pages"] = {name: {key: sum(part[name][key] for part in parts) for key in ("boards", "exact")} for name, _, _, _ in MODELS}
+    results = json.loads((ROOT / "results" / "comparison-v4" / "comparison.json").read_text())
+    # The held-back pages are scored in five parts, by collection and by whether the diagrams carry teaching marks; the figures show them together.
+    held_back = [results[key] for key in results if key.endswith("_held_back")]
+    together = lambda parts: {name: {key: sum(part[name][key] for part in parts) for key in ("boards", "exact")} for name, _, _, _ in MODELS}  # noqa: E731
+    results["held_back_pages"] = together(held_back)
+    results["book_pages"] = together(held_back + [results["unseen_books"]])
     OUT.mkdir(parents=True, exist_ok=True)
     for mode, theme in THEMES.items():
         (OUT / f"exact-boards-{mode}.svg").write_text(bars(results, theme) + "\n")

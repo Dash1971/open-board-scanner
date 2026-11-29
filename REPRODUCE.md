@@ -13,8 +13,10 @@ Every command and seed used for the models in the [report](REPORT.md).
 | BoardNet v2 and v4, and the shipped finder | No. They also train on 438 labelled photos of copyrighted pages, which are private. The commands are below for use with your own photos. |
 | BoardNet v5 | No. It also trains on 548 private photos and 28 private screenshots. Its other 1,156 real boards (Wikisource, Internet Archive, Lichess) and all its synthetic data can be fetched or regenerated. |
 | BoardNet v6 | No. It trains on everything v5 did and on 793 boards from 36 more books. The labels for those are in [`assets/book_diagrams.json`](assets/book_diagrams.json), but the page images are not published and no script fetches them. |
+| BoardNet v7 | No. It trains on everything v6 did and on 2,790 boards from 105 more books. The labels for those are in [`assets/book_diagrams_2.json`](assets/book_diagrams_2.json), but the page images are not published and no script fetches them. |
 | Results on real photos and screenshots | No. Those images are private. |
-| The trained models | Published as releases ([models-v3](https://github.com/Dash1971/open-board-scanner/releases/tag/models-v3) with BoardNet v6, [models-v2](https://github.com/Dash1971/open-board-scanner/releases/tag/models-v2) with v5, [models-v1](https://github.com/Dash1971/open-board-scanner/releases/tag/models-v1) with v4), so the tests can be run without training. |
+| The typed-book test | Yes. `python tools/fetch_gutenberg_diagrams.py` fetches the scans and the typed positions from Project Gutenberg. |
+| The trained models | Published as releases ([models-v4](https://github.com/Dash1971/open-board-scanner/releases/tag/models-v4) with BoardNet v7, [models-v3](https://github.com/Dash1971/open-board-scanner/releases/tag/models-v3) with v6, [models-v2](https://github.com/Dash1971/open-board-scanner/releases/tag/models-v2) with v5, [models-v1](https://github.com/Dash1971/open-board-scanner/releases/tag/models-v1) with v4), so the tests can be run without training. |
 
 Training on a GPU does not give the same weights twice, so expect numbers
 close to ours, not equal.
@@ -23,8 +25,8 @@ close to ours, not equal.
 
 Python 3.12. To rebuild v1 to v4, check out the `models-v1` tag first: the
 generator has gained new kinds of sample since, so the current code draws
-different images from the same seeds. For v5 use the `models-v2` tag and for
-v6 the `models-v3` tag.
+different images from the same seeds. For v5 use the `models-v2` tag, for
+v6 the `models-v3` tag and for v7 the `models-v4` tag.
 
 ```sh
 git checkout models-v1
@@ -204,6 +206,50 @@ used. The run took 93 minutes on a MacBook Air and 5.2 GB of memory at its
 peak, with `PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.2` and
 `PYTORCH_MPS_LOW_WATERMARK_RATIO=0.15`.
 
+### BoardNet v7
+
+Released as `models-v4`. It starts from v6 and adds boards from 105 more
+books and magazines; the synthetic data is unchanged. The labels are in the
+repository and the pages are not, as for v6:
+
+```sh
+python tools/book_labels_2.py restore    # data/external/books2/{fresh,a,b,c}/labels.json, held-back.json, test-photos.json
+```
+
+Each set's pages go in `data/external/books2/<set>/pages/`. One run, with
+about a fifth of each new book's boards and all of set `c` kept out of
+training as tests:
+
+```sh
+python -m train.finetune --labels A.json --photos A ... \
+    --labels data/external/books/labels.json --photos data/external/books \
+    --labels data/external/books/labels-marks.json --photos data/external/books \
+    --labels data/external/books2/fresh/labels.json --photos data/external/books2/fresh \
+    --labels data/external/books2/a/labels.json --photos data/external/books2/a \
+    --labels data/external/books2/b/labels.json --photos data/external/books2/b \
+    --labels data/external/books2/c/labels.json --photos data/external/books2/c \
+    --test-photos data/external/books2/test-photos.json \
+    --start runs/boardnet-v6/model.pt --compare runs/boardnet-v6/model.pt --compare runs/boardnet-v5/model.pt \
+    --synthetic data/crops/train-v6 --kept-side 288 --steps 30000 --real-share 0.45 --out runs/boardnet-v7
+python -m train.export_onnx --checkpoint runs/boardnet-v7/model.pt --data data/crops/test-v3 --out runs/boardnet-v7
+python tools/fetch_gutenberg_diagrams.py
+python -m train.scoreboard --name boardnet-v7 --finder runs/finder-v1/boardfinder-int8.onnx --reader runs/boardnet-v7/boardnet-int8.onnx
+```
+
+The label files before the four new ones are the ten that v6's run used.
+`--real-share 0.45` puts 14 real boards and 18 synthetic ones in each step.
+A first run at 0.3, as v6 used, read 11 fewer boards than v6 on the three
+older book tests (wikisource, archive scans, new books); with 0.45 that loss
+is 3. The run took 113 minutes on a MacBook
+Air and 5.9 GB of memory at its peak, with
+`PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.15` and
+`PYTORCH_MPS_LOW_WATERMARK_RATIO=0.1`.
+
+A reader with a 384-pixel input (`--side 384`) was tried on v6's data and
+dropped: 211 of the 228 held-back boards at four turns in the run's own
+scoring, against 209 for v6 by the same measure. That was too small a gain
+to change the input size.
+
 Leave out `--labels` and `--photos` to train the finder on synthetic scenes
 only. The finder's held-out test in the README used
 `--test-source "printed book 3" --test-source "e-book 1" --steps 8000`.
@@ -236,6 +282,20 @@ python tools/compare_models.py --others data/external/others \
     --extra new_books_marked data/external/books/labels-marks.json data/external/books \
     --held-back data/external/books/held-back.json --around-board 0.25 \
     --renders data/external/chess-piece-sets-33x50 --out results/comparison-v3
+
+# The same for models-v4, on every book diagram kept out of training and the rendered boards, then the report's charts
+python tools/compare_models.py --others data/external/others \
+    --reader runs/boardnet-v7/boardnet-int8.onnx \
+    --also open-board-scanner-v6=runs/boardnet-v6/boardnet-int8.onnx --also open-board-scanner-v5=runs/boardnet-v5/boardnet-int8.onnx \
+    --also open-board-scanner-v4=runs/boardnet-v4/boardnet-int8.onnx \
+    --extra unseen_books data/external/books2/c/labels.json data/external/books2/c \
+    --extra more_books_a data/external/books2/a/labels.json data/external/books2/a \
+    --extra more_books_fresh data/external/books2/fresh/labels.json data/external/books2/fresh \
+    --extra more_books_marked data/external/books2/b/labels.json data/external/books2/b \
+    --extra new_books data/external/books/labels.json data/external/books \
+    --extra new_books_marked data/external/books/labels-marks.json data/external/books \
+    --held-back data/external/books/held-back.json data/external/books2/held-back.json --tests-only --around-board 0.25 \
+    --renders data/external/chess-piece-sets-33x50 --out results/comparison-v4
 python tools/make_report_figures.py
 ```
 

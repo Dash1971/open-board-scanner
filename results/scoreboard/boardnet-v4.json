@@ -505,6 +505,524 @@
      "exact": 2
     }
    }
+  },
+  "more books": {
+   "boards": 748,
+   "exact": 484,
+   "by_group": {
+    "01. Manual De Ajedrez Autor Fernando Braga, Pedro Criado, Claudia Minz": {
+     "boards": 15,
+     "exact": 8
+    },
+    "02. Fundamentos Del Ajedrez Autor Uvencio Blanco": {
+     "boards": 9,
+     "exact": 6
+    },
+    "04. ABC Do Xadrez Guia De Aprendizagem Autor Fernanda Marinho": {
+     "boards": 4,
+     "exact": 0
+    },
+    "09. Manual B\u00e1sico De Xadrez Autor M\u00e1rio L\u00facio Zico": {
+     "boards": 2,
+     "exact": 0
+    },
+    "1.e4! The Chess Bible (publisher sample)": {
+     "boards": 3,
+     "exact": 3
+    },
+    "100 problemi di scacchi (1895)": {
+     "boards": 6,
+     "exact": 0
+    },
+    "100 problemi di scacchi ... (1878)": {
+     "boards": 6,
+     "exact": 0
+    },
+    "1000-exercices-echecs-mat-en-2-vol-2": {
+     "boards": 10,
+     "exact": 10
+    },
+    "101 Dicas De Importantes Xadrez": {
+     "boards": 1,
+     "exact": 1
+    },
+    "101 questions on how to play chess (1994)": {
+     "boards": 9,
+     "exact": 8
+    },
+    "24 Lecciones De Ajedrez Garri Kasparov": {
+     "boards": 9,
+     "exact": 0
+    },
+    "50 Mistakes You Should Know (public sample)": {
+     "boards": 4,
+     "exact": 4
+    },
+    "64 Russian Chess magazine 1975": {
+     "boards": 6,
+     "exact": 5
+    },
+    "A Course In Chess Tactics (2019)": {
+     "boards": 9,
+     "exact": 9
+    },
+    "AJEDREZ ELEMENTOS DE TACTICA": {
+     "boards": 5,
+     "exact": 5
+    },
+    "Agostini Xadrez B\u00e1sico": {
+     "boards": 6,
+     "exact": 5
+    },
+    "Ajedrez (1990)": {
+     "boards": 8,
+     "exact": 3
+    },
+    "Amusements in chess (1845)": {
+     "boards": 8,
+     "exact": 0
+    },
+    "An\u00e1lisis del juego de ajedrez (1887)": {
+     "boards": 4,
+     "exact": 0
+    },
+    "Apostila De Xadrez N\u00cd VEIS INICIANTES E B\u00c1 SICO": {
+     "boards": 8,
+     "exact": 2
+    },
+    "Apostila Xadrez B\u00e1sico": {
+     "boards": 5,
+     "exact": 1
+    },
+    "Better Chess For Young Players (1979)": {
+     "boards": 9,
+     "exact": 8
+    },
+    "Brooklyn Chess Chronicle (1883)": {
+     "boards": 7,
+     "exact": 6
+    },
+    "CREB: Initiation au jeu d echecs, tome 7, 4e edition": {
+     "boards": 11,
+     "exact": 9
+    },
+    "Chess College 3: Technique - A step-by-step guide to chess excellence (2006)": {
+     "boards": 10,
+     "exact": 10
+    },
+    "Chess Informant 167 (public sample)": {
+     "boards": 5,
+     "exact": 5
+    },
+    "Chess Is My Life: Autobiography and Games (1978)": {
+     "boards": 10,
+     "exact": 10
+    },
+    "Chess Middlegames: Essential Knowledge (1996)": {
+     "boards": 9,
+     "exact": 9
+    },
+    "Chess Psychology: The Will to Win! (2013)": {
+     "boards": 10,
+     "exact": 10
+    },
+    "Chess Review 1935 (2017)": {
+     "boards": 9,
+     "exact": 0
+    },
+    "Chess Tactics - Volume 2 (2009)": {
+     "boards": 10,
+     "exact": 10
+    },
+    "Chess Tests \u2014 Russell Enterprises, LLC (public sample)": {
+     "boards": 3,
+     "exact": 3
+    },
+    "Chess World Title Contenders and Their Styles (2002)": {
+     "boards": 9,
+     "exact": 9
+    },
+    "Chess gems: Some of the finest examples of chess strategy, by ancient  (1878)": {
+     "boards": 9,
+     "exact": 9
+    },
+    "Chess in Philadelphia : a brief history of the game in Philadelphia, i (1898)": {
+     "boards": 4,
+     "exact": 0
+    },
+    "Chess problems (1873)": {
+     "boards": 9,
+     "exact": 0
+    },
+    "Chess problems (1886)": {
+     "boards": 9,
+     "exact": 5
+    },
+    "Chess: how to improve your technique (1974)": {
+     "boards": 7,
+     "exact": 7
+    },
+    "Chess: theory & practice; containing the laws & history of the game, t (1876)": {
+     "boards": 5,
+     "exact": 1
+    },
+    "Coffeehouse Chess Tactics: An astonishing trip into the world of compe (2010)": {
+     "boards": 9,
+     "exact": 7
+    },
+    "Common Sense in Chess \u2014 Russell Enterprises, LLC (public sample)": {
+     "boards": 3,
+     "exact": 3
+    },
+    "Concise Chess: The Compact Guide for Beginners (2003)": {
+     "boards": 9,
+     "exact": 9
+    },
+    "Corona Mundial De Ajedrez Kasparov Karpov Sevilla, 87 (1988)": {
+     "boards": 9,
+     "exact": 0
+    },
+    "Deutsches Wochenschach und Berliner Schachzeitung. (1890)": {
+     "boards": 10,
+     "exact": 2
+    },
+    "Draw!The Art of the Half-Point in Chess \u2014 Russell Enterprises, LLC (pu": {
+     "boards": 4,
+     "exact": 4
+    },
+    "Educachess: Juega y aprende 1, guia": {
+     "boards": 5,
+     "exact": 3
+    },
+    "Euwe Max & Prins L Ajedrez Inmortal De Capablanca, 1959 OCR, 356p": {
+     "boards": 9,
+     "exact": 0
+    },
+    "Everyone's First Chess Workbook - New In Chess (public sample)": {
+     "boards": 7,
+     "exact": 7
+    },
+    "Excelling At Positional Chess (2003)": {
+     "boards": 2,
+     "exact": 2
+    },
+    "FIDE Infinite Chess: Methodological guide": {
+     "boards": 10,
+     "exact": 7
+    },
+    "Handbuch des Schachspiels (1874)": {
+     "boards": 3,
+     "exact": 0
+    },
+    "How To Play Combinative Chess (1981)": {
+     "boards": 9,
+     "exact": 5
+    },
+    "Jaque, issue 427": {
+     "boards": 9,
+     "exact": 9
+    },
+    "Key Concepts in Chess 1: The Hedgehog (publisher sample)": {
+     "boards": 2,
+     "exact": 2
+    },
+    "L'arte di costruire i problemi di scacchi (1891)": {
+     "boards": 8,
+     "exact": 0
+    },
+    "La Partida De Ajedrez A Trav\u00e9s De Su Desarrollo Alexei P. Sokolsky 197 (1999)": {
+     "boards": 9,
+     "exact": 0
+    },
+    "La R\u00e9gence; journal des \u00e9checs (1849)": {
+     "boards": 6,
+     "exact": 0
+    },
+    "La ense\u00f1anza del ajedrez: Did\u00e1ctica del grado completo": {
+     "boards": 6,
+     "exact": 6
+    },
+    "LearningChess Lessons for Beginners: Student Workbook Vol 1": {
+     "boards": 20,
+     "exact": 20
+    },
+    "Leerboek van het schaakspel ... (1876)": {
+     "boards": 5,
+     "exact": 0
+    },
+    "Lessons With A Grandmaster III: Strategic and tactical ideas in modern (2015)": {
+     "boards": 9,
+     "exact": 9
+    },
+    "Let\u2019s Play ChessA Step-by-Step Guide for New Players \u2014 Russell Enterpr": {
+     "boards": 3,
+     "exact": 3
+    },
+    "Manuais de Xadrez - SESC - Gratuitos": {
+     "boards": 7,
+     "exact": 1
+    },
+    "Mastering Chess Defence (public sample)": {
+     "boards": 6,
+     "exact": 6
+    },
+    "Mastering Positional Chess (public sample)": {
+     "boards": 5,
+     "exact": 5
+    },
+    "Max Euwe The Development Of Chess Style (2018)": {
+     "boards": 9,
+     "exact": 9
+    },
+    "Morphy's games of chess, being the best games played by the distinguis (1898)": {
+     "boards": 9,
+     "exact": 0
+    },
+    "Nigel Short\u2019s Chess Skills (1989)": {
+     "boards": 3,
+     "exact": 3
+    },
+    "O Jogo De Xadrez (2021)": {
+     "boards": 3,
+     "exact": 1
+    },
+    "One hundred chess problems (1883)": {
+     "boards": 9,
+     "exact": 0
+    },
+    "Pachman Ludeck Tactica Moderna En Ajedrez Tomo I": {
+     "boards": 9,
+     "exact": 7
+    },
+    "Pachman Ludek Estrategia Moderna En Ajedrez": {
+     "boards": 9,
+     "exact": 8
+    },
+    "Perfect Your Chess (2007)": {
+     "boards": 10,
+     "exact": 10
+    },
+    "Practical chess exercises, intended as a sequel to the practical chess (1818)": {
+     "boards": 2,
+     "exact": 0
+    },
+    "Rock Solid Chess - Volume 1 (public sample)": {
+     "boards": 8,
+     "exact": 8
+    },
+    "Syllabus": {
+     "boards": 8,
+     "exact": 6
+    },
+    "Teoria e pratica del giuoco degli scacchi; (1885)": {
+     "boards": 5,
+     "exact": 0
+    },
+    "Test and improve your chess : numerical evaluation and other improveme (1994)": {
+     "boards": 9,
+     "exact": 9
+    },
+    "The Hidden Laws of Chess (public sample)": {
+     "boards": 8,
+     "exact": 8
+    },
+    "The Silicon Road to Chess Improvement (publisher sample)": {
+     "boards": 10,
+     "exact": 10
+    },
+    "The Wold Chess Crown Challenge Kasparov V. Kaprov Seville 87 (1988)": {
+     "boards": 9,
+     "exact": 0
+    },
+    "The book of chess: containing the rudiments of the game, and elementar (1882)": {
+     "boards": 9,
+     "exact": 8
+    },
+    "The book of the first American chess congress; (1859)": {
+     "boards": 7,
+     "exact": 6
+    },
+    "The chess openings (1880)": {
+     "boards": 5,
+     "exact": 4
+    },
+    "Torneo internacional de ajedrez, Mar del Plata, 1941 (1941)": {
+     "boards": 9,
+     "exact": 0
+    },
+    "Trait\u00e9 du jeu des \u00e9checs (1846)": {
+     "boards": 3,
+     "exact": 0
+    },
+    "Wiener Schachzeitung (1908)": {
+     "boards": 9,
+     "exact": 0
+    },
+    "Winning Chess Tactics (1992)": {
+     "boards": 10,
+     "exact": 6
+    },
+    "Xadrez Para Iniciantes Prof Luciano Gomes De Sousa": {
+     "boards": 8,
+     "exact": 8
+    },
+    "Xadrez Vitorioso Estrategias Yasser Seirawan": {
+     "boards": 10,
+     "exact": 10
+    },
+    "Yusupov, Artur Build Up Your Chess 1 The Fundamentals (2024)": {
+     "boards": 9,
+     "exact": 9
+    },
+    "livre-1000-exercices-et-puzzles-echecs": {
+     "boards": 8,
+     "exact": 8
+    },
+    "manual-iniciacion-ajedrez-adultos": {
+     "boards": 12,
+     "exact": 11
+    },
+    "zurich-international-chess-tournament-1953 (2020)": {
+     "boards": 9,
+     "exact": 8
+    },
+    "\u0160ahovski informator [0015] XV / \u0428\u0430\u0445\u043c\u0430\u0442\u043d\u044b\u0439 \u0438\u043d\u0444\u043e\u0440\u043c\u0430\u0442\u043e\u0440 / Chess informant (1973)": {
+     "boards": 9,
+     "exact": 0
+    },
+    "\u041a\u0430\u043a \u043d\u0430\u0443\u0447\u0438\u0442\u044c\u0441\u044f \u0445\u043e\u0440\u043e\u0448\u043e \u0438\u0433\u0440\u0430\u0442\u044c \u0432\u044a \u0448\u0430\u0445\u043c\u0430\u0442\u044b (1906)": {
+     "boards": 1,
+     "exact": 0
+    },
+    "\u041c\u0430\u043b\u044b\u0448\u0438 \u0438\u0433\u0440\u0430\u044e\u0442 \u0432 \u0448\u0430\u0445\u043c\u0430\u0442\u044b. \u041a\u043d\u0438\u0433\u0430 \u0434\u043b\u044f \u0432\u043e\u0441\u043f\u0438\u0442\u0430\u0442\u0435\u043b\u044f \u0434\u0435\u0442\u0441\u043a\u043e\u0433\u043e \u0441\u0430\u0434\u0430. \u0418\u0437 \u043e\u043f\u044b\u0442\u0430 (1991)": {
+     "boards": 4,
+     "exact": 4
+    },
+    "\u0423\u0447\u0438\u0442\u0435\u0441\u044c \u0438\u0433\u0440\u0430\u0442\u044c \u0432 \u0448\u0430\u0445\u043c\u0430\u0442\u044b (1966)": {
+     "boards": 9,
+     "exact": 6
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b (1884)": {
+     "boards": 9,
+     "exact": 9
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b (\u0436\u0443\u0440\u043d\u0430\u043b) 1975-005; \u21165 (365) \u043c\u0430\u0440\u0442 1975 (1975)": {
+     "boards": 8,
+     "exact": 6
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0432 \u0421\u0421\u0421\u0420 1936 (\u043a\u043e\u043c\u043f\u043b\u0435\u043a\u0442) (1936)": {
+     "boards": 9,
+     "exact": 8
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0432 \u0421\u0421\u0421\u0420 1959 (\u043a\u043e\u043c\u043f\u043b\u0435\u043a\u0442) (1959)": {
+     "boards": 5,
+     "exact": 3
+    }
+   }
+  },
+  "unseen books": {
+   "boards": 454,
+   "exact": 403,
+   "by_group": {
+    "40 Years of Friendship - 100 Games of Chess (Forward Chess public samp (2015)": {
+     "boards": 20,
+     "exact": 20
+    },
+    "700 Chess Problems (2006)": {
+     "boards": 22,
+     "exact": 14
+    },
+    "American Grandmaster: Four Decades of Chess Adventures (2007)": {
+     "boards": 20,
+     "exact": 20
+    },
+    "British Chess Magazine - November 2015 issue (2015)": {
+     "boards": 20,
+     "exact": 20
+    },
+    "Chess Endgames - 171 types in 4560 positions (1999)": {
+     "boards": 20,
+     "exact": 20
+    },
+    "Chess Endings: Essential Knowledge - The New Algebraic Edition (1999)": {
+     "boards": 20,
+     "exact": 17
+    },
+    "Chess Life 2000 02 (stripped)": {
+     "boards": 20,
+     "exact": 18
+    },
+    "Chess Problems for Solving (1995)": {
+     "boards": 21,
+     "exact": 10
+    },
+    "Chess blueprints : planning in the middlegame (2010)": {
+     "boards": 20,
+     "exact": 20
+    },
+    "Chess master-- at any age (1994)": {
+     "boards": 20,
+     "exact": 16
+    },
+    "Comprehensive Chess Endings - Volume 5: Rook Endings (1987)": {
+     "boards": 22,
+     "exact": 22
+    },
+    "Easy guide to chess (1994)": {
+     "boards": 21,
+     "exact": 21
+    },
+    "Garry Kasparov on My Great Predecessors - Part IV - A modern history o (2004)": {
+     "boards": 23,
+     "exact": 22
+    },
+    "Half a century of chess (1996)": {
+     "boards": 21,
+     "exact": 9
+    },
+    "Improve your chess now (1997)": {
+     "boards": 21,
+     "exact": 21
+    },
+    "London 1980 : Phillips & Drew Kings Chess Tournament (1981)": {
+     "boards": 20,
+     "exact": 15
+    },
+    "Mikhail Botvinnik: The Life and Games of a World Chess Champion (2014)": {
+     "boards": 21,
+     "exact": 21
+    },
+    "Simple chess [electronic resource] (2002)": {
+     "boards": 20,
+     "exact": 20
+    },
+    "What it takes to become a chess master (2012)": {
+     "boards": 20,
+     "exact": 20
+    },
+    "how-to-reassess-your-chess-fourth-edition (2010)": {
+     "boards": 20,
+     "exact": 20
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b (\u0436\u0443\u0440\u043d\u0430\u043b) 1978-015 (1978)": {
+     "boards": 20,
+     "exact": 17
+    },
+    "\u0428\u0430\u0445\u043c\u0430\u0442\u044b \u0432 \u0421\u0421\u0421\u0420 1979 (\u043a\u043e\u043c\u043f\u043b\u0435\u043a\u0442) (1979)": {
+     "boards": 22,
+     "exact": 20
+    }
+   }
+  },
+  "typed book": {
+   "boards": 166,
+   "exact": 3,
+   "by_group": {
+    "Lasker, Chess Strategy (Project Gutenberg 5614)": {
+     "boards": 166,
+     "exact": 3
+    }
+   }
   }
  }
 }

@@ -1,0 +1,18 @@
+{
+  "fp32": {
+    "file_mb": 7.788,
+    "boards": 2600,
+    "exact_boards": 0.7623,
+    "boards_with_at_most_1_error": 0.8888,
+    "square_accuracy": 0.99193,
+    "wrong_squares_per_board": 0.517
+  },
+  "int8": {
+    "file_mb": 2.031,
+    "boards": 2600,
+    "exact_boards": 0.7612,
+    "boards_with_at_most_1_error": 0.8869,
+    "square_accuracy": 0.99177,
+    "wrong_squares_per_board": 0.527
+  }
+}

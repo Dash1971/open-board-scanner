@@ -10,21 +10,23 @@ other projects.** To rebuild the models, see [REPRODUCE.md](REPRODUCE.md).
 position. Not yet in an app.** A 1.4 MB finder locates the board and a 2.0 MB
 reader reads it.
 
-- 210 of 228 printed diagrams on book pages held back from training were
-  read exactly, given the board's outline (the earlier readers: v5 180,
-  v4 133);
-- 1,610 of 1,650 clean boards in 33 Lichess piece sets were read exactly from
-  the whole image (v4: 1,547).
+- 448 of 454 printed diagrams from 22 books it never trained on were read
+  exactly from the page, given the board's outline;
+- 714 of 748 diagrams on held-back pages of 102 newly added books were read
+  exactly, given the outline (the earlier readers: v6 656, v5 607);
+- 1,622 of 1,650 clean boards in 33 Lichess piece sets were read exactly from
+  the whole image (v6: 1,610).
 
-The current reader is BoardNet v6, released on 29 November 2026; see
-[v6](#newer-books-held-back-pages-and-teaching-marks-v6).
+The current reader is BoardNet v7, released on 29 November 2026 as
+`models-v4`; see
+[v7](#105-more-books-a-test-of-unseen-books-and-a-typed-book-v7).
 
-Open risks: books and screen styles it has not seen (the held-back pages come
-from books it trained on), diagrams with arrows or other marks drawn on them,
-and speed on a phone (not measured). The
+Open risks: books it has never seen are now measured, but those 22 books are
+mostly ordinary modern print. Unusual old styles and diagrams that print
+letters for pieces are still open, and speed on a phone is not measured. The
 models were trained partly on noncommercial artwork
 ([provenance](MODEL-LICENSE.md)), the model files are published as a
-[release](https://github.com/Dash1971/open-board-scanner/releases/tag/models-v3), and inclusion in
+[release](https://github.com/Dash1971/open-board-scanner/releases/tag/models-v4), and inclusion in
 Mobile Maia is pending a licensing review. Work is
 tracked in [Issues](../../issues).
 
@@ -530,7 +532,9 @@ Limits:
 
 - **The test is new pages of books v6 trained on.** It does not say how v6
   reads a book it has never seen. The table of v5 on these books before
-  training is the nearest evidence for that, and it is for v5.
+  training is the nearest evidence for that, and it is for v5. Books no
+  version has seen are now measured; see
+  [v7](#105-more-books-a-test-of-unseen-books-and-a-typed-book-v7).
 - **The labels started as v5's readings.** Every board was then checked by
   eye twice, the second time with the print and the label side by side. The
   79 squares where ChessQ and Fenify agreed against the label were looked at
@@ -542,6 +546,143 @@ Limits:
   (1 of 6; every other model 0).
 - **The finder was not retrained**, and a page with several diagrams still
   gives one board.
+
+### 105 more books, a test of unseen books and a typed book (v7)
+
+BoardNet v7 is v6 trained further. It is the same size (2.0 MB as INT8),
+takes the same input and gives the same outputs, so it replaces v6 file for
+file. The finder is unchanged. It is in the
+[models-v4 release](https://github.com/Dash1971/open-board-scanner/releases/tag/models-v4).
+
+**The new collection.** 4,100 diagrams were collected from 133 books and
+magazines ([list](THIRD_PARTY.md#scanned-books-screenshots-and-imported-boards)).
+3,992 could be labelled; 108 were left out (71 print letters for pieces, 37
+are unusable). 127 of the 133 gave boards that could be labelled. They
+form two parts:
+
+- 3,538 boards from 105 books, 1813 to the 2020s, chosen for piece styles
+  the reader had not met. 335 carry arrows, circles or other teaching marks.
+- 454 boards from 22 books and magazines, 1978 to 2015, chosen without
+  running the reader on them. No version has trained on them. 26 carry
+  marks.
+
+The labels are in
+[`assets/book_diagrams_2.json`](assets/book_diagrams_2.json), written and
+read back by [`tools/book_labels_2.py`](tools/book_labels_2.py). The pages
+are not in the repository.
+
+**How the labels were made.** Three readers read every board: v6, ChessQ
+Lite V4 and Fenify. Where all three gave the same position, v6 was sure of
+every square and read the same at two outlines, the label was taken
+unchecked: 1,341 boards, all of them in training. Of 670 such boards checked
+anyway, none was wrong. Every other board, every marked board and every test
+board was checked by eye (2,651 boards). Every test board, every changed
+board and every doubtful one was checked a second time, with the print and
+the label side by side (1,571). The 24 squares where the two checks differed
+were looked at a third time. 119 squares on 71 boards are marked unsure,
+because the print does not settle them; they are not trained on or scored.
+
+**What v7 trains on, beyond v6:** 2,790 of the new boards, which makes
+5,315 real boards (v6: 2,525). The synthetic crops are the same 273,939.
+Each training step now takes 14 real boards and 18 synthetic ones (v6: 10
+and 22). A first run at v6's share read 11 fewer boards than v6 on the
+three older book tests; with more real boards per step the released run
+loses 3 there. Training took 30,000 steps from v6, 113 minutes on a MacBook
+Air.
+
+**The tests.** As before, every book in the first part is in training, and
+about a fifth of each book's boards were held back, whole pages together,
+chosen from a fixed seed before any board was read: 748 boards of 102
+books. The 22 books of the second part are a test only. With last round's
+228 held-back boards, 1,430 book diagrams are now kept out of training.
+
+The third test is a typed book. Project Gutenberg's ebook 5614, Edward
+Lasker's *Chess Strategy*, has 167 printed diagrams as scans, and the same
+positions typed by hand in its plain-text edition, so its labels were made
+by no model. Diagram 2 shows stars and no pieces and is left out, which
+leaves 166 ([`tools/fetch_gutenberg_diagrams.py`](tools/fetch_gutenberg_diagrams.py)).
+On 3 squares the print and the typing differ; the label follows the print.
+It is not an unseen book: the reader trains on 42 diagrams from another
+scan of it. Christian Egdels (MoveAPiece) pointed us to it, and ran the
+published v6 on it himself.
+
+| Boards read exactly | Boards | v4 | v5 | v6 | v7 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| New books, held-back pages, outline given | 748 | 484 | 607 | 656 | 714 |
+| Books never trained on, outline given | 454 | 403 | 440 | 447 | 448 |
+| Typed book, from the whole image | 166 | 3 | 165 | 162 | 165 |
+
+On the held-back pages, 81 of the 102 books have every board right. The weakest of the
+books with three or more held-back boards are Leerboek van het schaakspel (1876, 1 of 5), Análisis del juego
+de ajedrez (1887, 1 of 4), Traité du jeu des échecs (1846, 1 of 3), Chess in
+Philadelphia (1898, 2 of 4) and Ajedrez (1990, 5 of 8). On the unseen books,
+18 of the 22 are all right, and no book has more than two boards wrong. On
+the typed book, v6's four misses were all a king's colour; v7's one miss is
+a black bishop on a dark square read as white.
+
+Against the other projects, each given the same board, cut out and upright:
+
+| Boards read exactly | Boards | v7 | v6 | v5 | v4 | ChessQ Lite V4 | Fenify | Fenshot |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Books never trained on | 454 | 449 | 449 | 442 | 401 | 418 | 397 | 246 |
+| Held-back pages, plain diagrams | 885 | 837 | 787 | 742 | 577 | 719 | 589 | 423 |
+| Held-back pages, diagrams with teaching marks | 91 | 79 | 71 | 45 | 39 | 36 | 22 | 36 |
+| All book diagrams kept out of training | 1,430 | 1,365 | 1,307 | 1,229 | 1,017 | 1,173 | 1,008 | 705 |
+| Clean boards in 33 Lichess piece sets | 1,650 | 1,626 | 1,611 | 1,617 | 1,539 | 1,064 | 930 | 1,498 |
+
+The split of the held-back pages follows the label files: three marked
+boards in set `fresh` are counted with the plain diagrams. On the 454
+unseen-book diagrams v7 got 11 squares wrong, v6 10, ChessQ 103,
+Fenify 119 and Fenshot 603. Given the part of the page round the diagram
+instead, with the finder, v7 read 450 of the 454 and ChessQ 294. The
+numbers behind these tables are in
+[`results/comparison-v4/`](results/comparison-v4), by book.
+
+**The other tests** ([`results/scoreboard/`](results/scoreboard)):
+
+| Test | Boards | v6 | v7 |
+| --- | ---: | ---: | ---: |
+| Last round's books, held-back pages, outline given | 228 | 210 | 210 |
+| Private photos | 548 | 548 | 548 |
+| Wikisource | 306 | 304 | 302 |
+| Internet Archive scans | 802 | 799 | 798 |
+| chess.com app | 28 | 28 | 28 |
+| Lichess | 48 | 48 | 48 |
+| Rendered boards, 33 Lichess sets | 1,650 | 1,610 | 1,622 |
+| Chess Positions set, held-out part | 20,061 | 19,934 | 19,959 |
+
+Two totals got worse. On Wikisource, Staunton's Text Book fell from 50 to
+47 of 50, while My Chess Career rose from 88 to 89. Two Internet Archive boards were lost and one gained. On last round's
+held-back pages the total is the same, but books moved: the 1818 Stamma in
+red and black ink fell from 1 to 0 of 6, the Chess Teaching Manual from 6
+to 4, and three more books lost one board each, while five gained. On the
+rendered boards letter went from 34 to 48 of 50 and pirouetti from 36 to
+34. On the synthetic test crops v6 reads 75% exactly and v7 76%.
+
+A reader with a 384-pixel input was also tried on v6's data, and dropped.
+It read 211 of the 228 held-back boards at four turns in the training
+run's own scoring, against 209 for v6 by the same measure: too small a gain
+to change the input size.
+
+Limits:
+
+- **Only the unseen books are new to v7.** For the two held-back tests it
+  trained on other pages of the same books. On the 454 unseen-book diagrams
+  v7 and v6 are level: 448 and 447 from the page, 449 each cut out.
+- **The unseen books are mostly ordinary modern print**, 1978 to 2015, the
+  kind v6 already read well. They do not show how v7 reads an unusual style
+  it has never seen.
+- **The labels began as the readings of v6, ChessQ and Fenify.** Every test
+  board was then checked by eye twice. An error that all three readers make
+  and both checks missed would count in their favour.
+- **The other projects trained on none of these books**, as far as we know.
+- **Weak spots remain.** The 1818 book in red and black ink (0 of 6; no
+  model reads more than one of the six), some 19th-century engraved styles, and diagrams that
+  print letters for pieces, which were left out and are not measured.
+  Diagrams with teaching marks are now mostly right: 79 of 91 (v6 71, v5
+  45).
+- **The finder was not retrained**, a page with several diagrams still gives
+  one board, and speed on a phone is not measured.
 
 ## Board finder
 
@@ -605,10 +746,10 @@ Runtime.
 
 ```sh
 python -m boardscan --finder boardfinder-v1-int8.onnx \
-    --reader boardnet-v6-int8.onnx photo.jpg
+    --reader boardnet-v7-int8.onnx photo.jpg
 ```
 
-The two model files are in the [models release](https://github.com/Dash1971/open-board-scanner/releases/tag/models-v3).
+The two model files are in the [models release](https://github.com/Dash1971/open-board-scanner/releases/tag/models-v4).
 For putting the scanner in an app, see [docs/INTEGRATION.md](docs/INTEGRATION.md).
 
 The steps are the ones an app has to repeat:
@@ -761,3 +902,6 @@ came from; [THIRD_PARTY.md](THIRD_PARTY.md) and
 BoardNet v6 is also trained on scanned pages of 36 more books, many of them
 in copyright. The pages are not distributed; the positions we labelled on
 them are.
+
+BoardNet v7 is also trained on pages of 105 more books and
+magazines, on the same terms.
