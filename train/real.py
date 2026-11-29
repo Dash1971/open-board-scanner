@@ -77,7 +77,7 @@ def around_board(image: np.ndarray, corners: np.ndarray, margin: float = 0.2, ma
     return part, moved
 
 
-def load_labelled(labels: str | Path, photos: str | Path, boards_only: bool = False) -> list[RealBoard]:
+def load_labelled(labels: str | Path, photos: str | Path, boards_only: bool = False, kept_side: int = BOARD_SIDE_KEPT, margin: float = 0.2) -> list[RealBoard]:
     """Every board marked as labelled, in the order of the label file.
 
     With boards_only, each board keeps just its own part of the photo (see
@@ -96,7 +96,7 @@ def load_labelled(labels: str | Path, photos: str | Path, boards_only: bool = Fa
             cache[photo] = cv2.cvtColor(loaded, cv2.COLOR_BGR2RGB)
         image, corners = cache[photo], np.asarray(record["corners"], np.float32)
         if boards_only:
-            image, corners = around_board(image, corners, max_side=BOARD_SIDE_KEPT)
+            image, corners = around_board(image, corners, margin, kept_side)
             cache = {photo: cache[photo]}  # boards of one photo follow each other; let earlier pages go
         counted = None
         if record.get("unsure"):  # squares named as the board is displayed, like "d1"
@@ -136,14 +136,14 @@ def turn_crops(images: np.ndarray, squares: np.ndarray, quarter_turns: np.ndarra
     return images, squares, (quarter_turns - extras) % 4
 
 
-def load_labelled_sets(labels: list[str], photos: list[str], boards_only: bool = False) -> list[RealBoard]:
+def load_labelled_sets(labels: list[str], photos: list[str], boards_only: bool = False, kept_side: int = BOARD_SIDE_KEPT, margin: float = 0.2) -> list[RealBoard]:
     """Labelled boards from several label files, each paired with its photo folder."""
     if len(labels) != len(photos):
         raise SystemExit("give one --photos folder for every --labels file")
-    return [board for pair in zip(labels, photos) for board in load_labelled(*pair, boards_only=boards_only)]
+    return [board for pair in zip(labels, photos) for board in load_labelled(*pair, boards_only=boards_only, kept_side=kept_side, margin=margin)]
 
 
-def real_batch(boards: list[RealBoard], count: int, rng: np.random.Generator):
+def real_batch(boards: list[RealBoard], count: int, rng: np.random.Generator, size: int = 256):
     """`count` jittered crops, with each source drawn in proportion to the square root of its size.
 
     Drawing by board would let a large book drown a small one; drawing evenly
@@ -156,13 +156,13 @@ def real_batch(boards: list[RealBoard], count: int, rng: np.random.Generator):
     crops = []
     for choice in rng.choice(len(sources), size=count, p=weights / weights.sum()):
         pool = by_source[sources[int(choice)]]
-        crops.append(pool[int(rng.integers(len(pool)))].crop(rng))
+        crops.append(pool[int(rng.integers(len(pool)))].crop(rng, size))
     images, squares, white, turns = zip(*crops)
     return np.stack(images), np.stack(squares).astype(np.int64), np.array(white, np.float32), np.array(turns, np.int64)
 
 
 @torch.no_grad()
-def read_boards(model: BoardNet, boards: list[RealBoard], device: torch.device, turns: tuple[int, ...] = (0,)):
+def read_boards(model: BoardNet, boards: list[RealBoard], device: torch.device, turns: tuple[int, ...] = (0,), size: int = 256):
     """Read real boards cut at their labelled outlines.
 
     Returns the predicted classes (N x 64, as each board lies) and quarter
@@ -172,7 +172,7 @@ def read_boards(model: BoardNet, boards: list[RealBoard], device: torch.device, 
     model.eval()
     read_squares, read_turns = [], []
     for start in range(0, len(boards), 32):  # in small parts: scoring should need no more of the GPU than training does
-        images = torch.from_numpy(np.stack([board.crop()[0] for board in boards[start : start + 32]])).to(device).permute(0, 3, 1, 2).float()
+        images = torch.from_numpy(np.stack([board.crop(size=size)[0] for board in boards[start : start + 32]])).to(device).permute(0, 3, 1, 2).float()
         squares, rotation = 0.0, 0.0
         for extra in turns:
             logits, _, turn_logits = model(torch.rot90(images, extra, dims=(2, 3)))
@@ -180,6 +180,8 @@ def read_boards(model: BoardNet, boards: list[RealBoard], device: torch.device, 
             rotation = rotation + torch.roll(torch.softmax(turn_logits, dim=1), extra, dims=1)
         read_squares.append(squares.argmax(dim=1).flatten(1).cpu().numpy())
         read_turns.append(rotation.argmax(dim=1).cpu().numpy())
+    if device.type == "mps":
+        torch.mps.empty_cache()  # scoring should not leave the GPU holding more than training needs
     if not boards:
         return np.zeros((0, 64), np.int64), np.zeros(0, np.int64)
     return np.concatenate(read_squares), np.concatenate(read_turns)
@@ -204,11 +206,11 @@ def _real_summary(boards: list[RealBoard], predicted: np.ndarray, turns: np.ndar
     }
 
 
-def score_real(model: BoardNet, boards: list[RealBoard], device: torch.device, turns: tuple[int, ...] = (0,)) -> dict:
+def score_real(model: BoardNet, boards: list[RealBoard], device: torch.device, turns: tuple[int, ...] = (0,), size: int = 256) -> dict:
     """Score a model on real boards, overall and for each source."""
     if not boards:
         return {"boards": 0}
-    predicted, read_turns = read_boards(model, boards, device, turns)
+    predicted, read_turns = read_boards(model, boards, device, turns, size)
     report = _real_summary(boards, predicted, read_turns)
     report["wrong_by_board"] = {board.board_id: int(count) for board, count in zip(boards, _wrong(boards, predicted).sum(axis=1)) if count}
     report["by_source"] = {}

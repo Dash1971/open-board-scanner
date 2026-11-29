@@ -51,12 +51,15 @@ class BoardNet(nn.Module):
     # from 256 to 64; the stages then run at 64, 32, 16 and 8, one cell per square.
     STAGES = ((32, 2, 1), (64, 2, 2), (128, 2, 2), (192, 2, 2))
 
-    def __init__(self, classes: int = 13) -> None:
+    def __init__(self, classes: int = 13, stem: tuple[int, int] = (2, 2)) -> None:
+        """`stem` is the stride of the two stem convolutions. (2, 2) takes a 256-pixel
+        crop and (2, 3) a 384-pixel one; both reach the stages at 64, with the same weights' shapes."""
         super().__init__()
+        self.side = 64 * stem[0] * stem[1]
         self.register_buffer("mean", torch.tensor([127.5, 127.5, 127.5]).view(1, 3, 1, 1))
         self.register_buffer("std", torch.tensor([64.0, 64.0, 64.0]).view(1, 3, 1, 1))
         channels = 32
-        layers: list[nn.Module] = [_conv_bn_relu(3, 16, 3, 2), _conv_bn_relu(16, channels, 3, 2)]
+        layers: list[nn.Module] = [_conv_bn_relu(3, 16, 3, stem[0]), _conv_bn_relu(16, channels, 3, stem[1])]
         for stage_channels, blocks, stride in self.STAGES:
             for block in range(blocks):
                 layers.append(BasicBlock(channels, stage_channels, stride if block == 0 else 1))
