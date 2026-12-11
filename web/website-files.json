@@ -1,0 +1,106 @@
+{
+  "files": [
+    {
+      "source": "web/article-body.html",
+      "target": "research-source/board-scanner/article-body.html",
+      "bytes": 11538,
+      "sha256": "fafe05bef0fb9a89bf79f0b30ee347615546ee03ee42de537ffa10742d74fee3"
+    },
+    {
+      "source": "web/figures/book-photo-found.webp",
+      "target": "site/research/board-scanner/figures/book-photo-found.webp",
+      "bytes": 67364,
+      "sha256": "ac670516d75fe02cca75c2415c254509e345902cf0a220f572c2e82fa0f96c49"
+    },
+    {
+      "source": "web/figures/book-photo-read.png",
+      "target": "site/research/board-scanner/figures/book-photo-read.png",
+      "bytes": 21643,
+      "sha256": "c33cb66e13a09530a70f8009a478f2338c7fa002400dd9861dc7e2f6045cae77"
+    },
+    {
+      "source": "web/figures/book-photo-sideways-crop.webp",
+      "target": "site/research/board-scanner/figures/book-photo-sideways-crop.webp",
+      "bytes": 9636,
+      "sha256": "662ca36dde8c5ad2b6f949dfce902174f5b46269e415d36e53c410311e3d24ec"
+    },
+    {
+      "source": "web/figures/book-photo-sideways-found.webp",
+      "target": "site/research/board-scanner/figures/book-photo-sideways-found.webp",
+      "bytes": 101706,
+      "sha256": "755bd2683afcb3151794792017a66c85c0bba3f9985810cc4a2cdd1236c58e80"
+    },
+    {
+      "source": "web/figures/book-photo-sideways-read.png",
+      "target": "site/research/board-scanner/figures/book-photo-sideways-read.png",
+      "bytes": 28289,
+      "sha256": "8312aeec6cebc56c0e5553d771cf1033971110a40596c25fd865d87aed3d972b"
+    },
+    {
+      "source": "web/figures/hero.webp",
+      "target": "site/research/board-scanner/figures/hero.webp",
+      "bytes": 44210,
+      "sha256": "05696332e54113eb42fa839091ac18b81de2cb3577fd521f28b3a9a9d6c41c78"
+    },
+    {
+      "source": "web/figures/screenshot-found.webp",
+      "target": "site/research/board-scanner/figures/screenshot-found.webp",
+      "bytes": 9066,
+      "sha256": "9e3c06853ff14b77683920ae9dc6795cd932521fe8127a93158ef6e4a7d2fc67"
+    },
+    {
+      "source": "web/figures/screenshot-read.png",
+      "target": "site/research/board-scanner/figures/screenshot-read.png",
+      "bytes": 21643,
+      "sha256": "c33cb66e13a09530a70f8009a478f2338c7fa002400dd9861dc7e2f6045cae77"
+    },
+    {
+      "source": "web/figures/set-cburnett.png",
+      "target": "site/research/board-scanner/figures/set-cburnett.png",
+      "bytes": 16649,
+      "sha256": "2b80fc97f9f9ea6e19833444fd00d4b266593f41bfa15cc8f1799732151f5328"
+    },
+    {
+      "source": "web/figures/set-fantasy.png",
+      "target": "site/research/board-scanner/figures/set-fantasy.png",
+      "bytes": 24906,
+      "sha256": "deb3b535f9a1e98268c5a5c1e1f72c5d5a57dc46ee1132b23e943441d9041195"
+    },
+    {
+      "source": "web/figures/set-merida.png",
+      "target": "site/research/board-scanner/figures/set-merida.png",
+      "bytes": 20011,
+      "sha256": "adac7434504034e89f63884d9c56d6661b0cd0d7a52b2081bbe1da48e2efd25f"
+    },
+    {
+      "source": "web/figures/set-mpchess.png",
+      "target": "site/research/board-scanner/figures/set-mpchess.png",
+      "bytes": 13554,
+      "sha256": "200c567a0776c1ce560aba4eff0f80d91a474107c97c8f02308092803c9650c1"
+    },
+    {
+      "source": "web/figures/set-pixel.png",
+      "target": "site/research/board-scanner/figures/set-pixel.png",
+      "bytes": 3116,
+      "sha256": "0739731d0ad7434a2d0559acbf5081a6f942858e461e5e5991e4d90d74aefbe6"
+    },
+    {
+      "source": "web/figures/set-shapes.png",
+      "target": "site/research/board-scanner/figures/set-shapes.png",
+      "bytes": 15574,
+      "sha256": "980bfd5d787603809d8c206db45f487ad57050410216d3535c85e6f225dfb2cd"
+    },
+    {
+      "source": "web/index-card.json",
+      "target": "research-source/board-scanner/index-card.json",
+      "bytes": 230,
+      "sha256": "e2ab4e62f62c36c22bb279860cf0f4f7ba8dd41c25d7ae4ab6766797542ed39a"
+    },
+    {
+      "source": "web/scanner.css",
+      "target": "site/research/board-scanner/scanner.css",
+      "bytes": 5515,
+      "sha256": "9cdaa31e439f907dbdd3dfaf4445fb131c73bee93afdd5fb13e7b2e247a3959b"
+    }
+  ]
+}

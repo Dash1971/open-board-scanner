@@ -26,8 +26,8 @@ mostly ordinary modern print. Unusual old styles and diagrams that print
 letters for pieces are still open, and speed on a phone is not measured. The
 models were trained partly on noncommercial artwork
 ([provenance](MODEL-LICENSE.md)), the model files are published as a
-[release](https://github.com/Dash1971/open-board-scanner/releases/tag/models-v4), and inclusion in
-Mobile Maia is pending a licensing review. Work is
+[release](https://github.com/Dash1971/open-board-scanner/releases/tag/models-v4), and the scanner is
+part of Mobile Maia from version 2.7.0. Work is
 tracked in [Issues](../../issues).
 
 ## Why

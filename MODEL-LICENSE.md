@@ -61,4 +61,4 @@ openly licensed sets only.
 
 ## Status
 
-Inclusion in Mobile Maia is pending a review of the licensing implications.
+The models are part of Mobile Maia from version 2.7.0.

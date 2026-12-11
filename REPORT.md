@@ -51,8 +51,7 @@ more real boards, 5,315 in all. Added since: old books from Wikisource and the
 Internet Archive, then 36 more books, then 105 more books and magazines. It is now
 also tested on 22 books that no version trained on.
 
-**Inclusion in Mobile Maia is pending while we review the licensing
-implications.**
+**The scanner is part of Mobile Maia from version 2.7.0.**
 
 ## Read these numbers with care
 
